@@ -1303,6 +1303,42 @@ html[data-contrast="high"] .about-version {
 }
 
 /* Reduced Motion */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes cael-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .tb-btn.spinning svg {
+    animation: cael-spin 0.45s linear 1;
+  }
+}
+
+.cael-popover.cael-menu-popover {
+  padding: 6px;
+}
+
+.menu-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 2px;
+}
+
+.menu-item.active,
+.menu-item[aria-checked="true"] {
+  color: var(--accent);
+}
+
+.tb-btn.tb-menu-btn.active {
+  background: var(--bg-active);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

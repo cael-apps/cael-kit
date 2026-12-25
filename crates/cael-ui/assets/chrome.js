@@ -1575,7 +1575,522 @@
     };
   }
 
+  // --- Shared Icons (canonical 16x16 currentColor SVGs from CaelMark) ---
+  const ICONS = {
+    back: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06Z"/></svg>',
+    fwd: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg>',
+    reload: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z"/></svg>',
+    toc: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm3.75-1.5a.75.75 0 0 0 0 1.5h8.5a.75.75 0 0 0 0-1.5h-8.5Zm0 5a.75.75 0 0 0 0 1.5h8.5a.75.75 0 0 0 0-1.5h-8.5Zm0 5a.75.75 0 0 0 0 1.5h8.5a.75.75 0 0 0 0-1.5h-8.5ZM3 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm-1 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>',
+    code: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"/></svg>',
+    sun: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm5.657-8.157a.75.75 0 0 1 0 1.061l-1.061 1.06a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734l1.06-1.06a.75.75 0 0 1 1.061 0Zm-9.193 9.193a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.06-1.061a.75.75 0 0 1 1.061 0ZM8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0ZM3 8a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 3 8Zm13 0a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 16 8Zm-8 5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13Z"/></svg>',
+    pin: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4.456.734a1.75 1.75 0 0 1 2.826.504l.613 1.327a3.081 3.081 0 0 0 2.084 1.707l2.454.584c1.332.317 1.8 1.972.832 2.94L11.06 10l3.72 3.72a.75.75 0 1 1-1.06 1.06L10 11.06l-2.204 2.205c-.968.968-2.623.5-2.94-.832l-.584-2.454a3.081 3.081 0 0 0-1.707-2.084l-1.327-.613a1.75 1.75 0 0 1-.504-2.826L4.456.734ZM5.92 1.866a.25.25 0 0 0-.404-.072L1.794 5.516a.25.25 0 0 0 .072.404l1.327.613A4.582 4.582 0 0 1 5.73 9.63l.584 2.454a.25.25 0 0 0 .42.119L9.47 9.47l.53-.53 2.203-2.204a.25.25 0 0 0-.119-.42l-2.454-.584a4.582 4.582 0 0 1-3.098-2.539L5.92 1.866Z"/></svg>',
+    search: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/></svg>',
+    folder: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75ZM1.5 2.75a.25.25 0 0 1 .25-.25H5a.25.25 0 0 1 .2.1l.9 1.2c.33.44.85.7 1.4.7h6.75a.25.25 0 0 1 .25.25v8.5a.25.25 0 0 1-.25.25H1.75a.25.25 0 0 1-.25-.25V2.75Z"/></svg>',
+    up: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.47 7.78a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0l4.25 4.25a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018L9 4.81v7.44a.75.75 0 0 1-1.5 0V4.81L4.53 7.78a.75.75 0 0 1-1.06 0Z"/></svg>',
+    chevronRight: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z"/></svg>',
+    chevronDown: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.78 5.22a.749.749 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.06 0L3.22 6.28a.749.749 0 1 1 1.06-1.06L8 8.939l3.72-3.719a.749.749 0 0 1 1.06 0Z"/></svg>',
+    expandAll: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="m8.177.677 2.896 2.896a.25.25 0 0 1-.177.427H8.75v1.25a.75.75 0 0 1-1.5 0V4H5.104a.25.25 0 0 1-.177-.427L7.823.677a.25.25 0 0 1 .354 0ZM7.25 10.75a.75.75 0 0 1 1.5 0V12h2.146a.25.25 0 0 1 .177.427l-2.896 2.896a.25.25 0 0 1-.354 0l-2.896-2.896A.25.25 0 0 1 5.104 12H7.25v-1.25Zm-5-2a.75.75 0 0 0 0-1.5h-.5a.75.75 0 0 0 0 1.5h.5ZM6 8a.75.75 0 0 1-.75.75h-.5a.75.75 0 0 1 0-1.5h.5A.75.75 0 0 1 6 8Zm2.25.75a.75.75 0 0 0 0-1.5h-.5a.75.75 0 0 0 0 1.5h.5ZM12 8a.75.75 0 0 1-.75.75h-.5a.75.75 0 0 1 0-1.5h.5A.75.75 0 0 1 12 8Zm2.25.75a.75.75 0 0 0 0-1.5h-.5a.75.75 0 0 0 0 1.5h.5Z"/></svg>',
+    collapseAll: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M9 1a.75.75 0 0 0-1.5 0v2.19L5.53 1.22a.75.75 0 0 0-1.06 1.06l3.25 3.25a.75.75 0 0 0 1.06 0l3.25-3.25a.75.75 0 0 0-1.06-1.06L9 3.19V1Zm-1.5 14a.75.75 0 0 0 1.5 0v-2.19l1.97 1.97a.75.75 0 1 0 1.06-1.06l-3.25-3.25a.75.75 0 0 0-1.06 0l-3.25 3.25a.75.75 0 0 0 1.06 1.06l1.97-1.97V15Z"/></svg>',
+    filter: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.75 3h14.5a.75.75 0 0 1 0 1.5H.75a.75.75 0 0 1 0-1.5ZM3 7.75A.75.75 0 0 1 3.75 7h8.5a.75.75 0 0 1 0 1.5h-8.5A.75.75 0 0 1 3 7.75Zm3 4a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"/></svg>',
+    export: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg>',
+    copy: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>',
+  };
+
+  // --- Shared Menu Popover & Standard Toolbar / Status Bar Chrome ---
+  let activeMenuPopover = null;
+  let popoverOutsideListener = null;
+  let popoverMenuCycle = [];
+  let popoverOnOpenMenu = null;
+
+  function getActivePopover() {
+    return activeMenuPopover ? { kind: activeMenuPopover.kind, anchorId: activeMenuPopover.anchorId } : null;
+  }
+
+  function syncMenuBtnExpanded(anchorId, expanded) {
+    if (!anchorId) return;
+    const btn = document.getElementById(anchorId);
+    if (!btn) return;
+    btn.classList.toggle("active", expanded);
+    btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+  }
+
+  function closeMenuPopover(restoreFocus = false) {
+    const prev = activeMenuPopover;
+    activeMenuPopover = null;
+    if (popoverOutsideListener) {
+      document.removeEventListener("mousedown", popoverOutsideListener, true);
+      popoverOutsideListener = null;
+    }
+    const root = document.getElementById("popover-root");
+    if (root) {
+      root.innerHTML = "";
+    }
+    if (prev) {
+      syncMenuBtnExpanded(prev.anchorId, false);
+      if (restoreFocus) {
+        const target = prev.anchorId ? document.getElementById(prev.anchorId) : prev.returnFocus;
+        if (target && target.isConnected && typeof target.focus === "function") {
+          target.focus({ preventScroll: true });
+        }
+      }
+    }
+  }
+
+  function openMenuPopover(opts = {}) {
+    const kind = String(opts.kind || "");
+    const anchorId = String(opts.anchorId || "");
+    const items = Array.isArray(opts.items) ? opts.items : [];
+    const ariaLabel = String(opts.ariaLabel || "Menu");
+    const focusFirst = opts.focusFirst !== false;
+    const anchor = anchorId ? document.getElementById(anchorId) : null;
+    if (!anchor) return;
+
+    const root = ensureElement("popover-root", () => {
+      const div = document.createElement("div");
+      return div;
+    });
+    if (activeMenuPopover) {
+      closeMenuPopover(false);
+    }
+
+    const returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : anchor;
+    const pop = document.createElement("div");
+    pop.className = "cael-popover popover cael-menu-popover";
+    pop.setAttribute("role", "menu");
+    pop.setAttribute("aria-label", ariaLabel);
+
+    items.forEach((entry) => {
+      if (!entry) return;
+      if (entry.type === "divider") {
+        const div = document.createElement("div");
+        div.className = "menu-divider";
+        div.setAttribute("role", "separator");
+        pop.appendChild(div);
+        return;
+      }
+      if (entry.type === "section") {
+        const row = document.createElement("div");
+        row.className = "menu-section-row";
+        const title = document.createElement("span");
+        title.className = "menu-section-title";
+        title.textContent = String(entry.label || "");
+        row.appendChild(title);
+        if (entry.hint) {
+          const hint = document.createElement("span");
+          hint.className = "menu-shortcut";
+          hint.setAttribute("aria-hidden", "true");
+          hint.textContent = String(entry.hint);
+          row.appendChild(hint);
+        }
+        pop.appendChild(row);
+        return;
+      }
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "menu-item";
+      if (entry.id) btn.id = String(entry.id);
+      const role = entry.role === "menuitemcheckbox" || entry.role === "menuitemradio" ? entry.role : "menuitem";
+      btn.setAttribute("role", role);
+      if (role !== "menuitem") {
+        btn.setAttribute("aria-checked", entry.checked ? "true" : "false");
+      }
+      if (entry.shortcutAria) btn.setAttribute("aria-keyshortcuts", String(entry.shortcutAria));
+      if (entry.title) btn.title = String(entry.title);
+      if (entry.disabled) btn.disabled = true;
+
+      const labelSpan = document.createElement("span");
+      labelSpan.textContent = String(entry.label || "");
+      btn.appendChild(labelSpan);
+
+      const trailing = entry.shortcut || (role !== "menuitem" && entry.checked ? "✓" : "");
+      if (trailing) {
+        const scSpan = document.createElement("span");
+        scSpan.className = "menu-shortcut";
+        scSpan.setAttribute("aria-hidden", "true");
+        scSpan.textContent = String(trailing);
+        btn.appendChild(scSpan);
+      }
+
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+        const keepOpen = entry.keepOpen === true;
+        if (!keepOpen) closeMenuPopover(entry.restoreFocus !== false);
+        if (typeof entry.onClick === "function") entry.onClick();
+      });
+      pop.appendChild(btn);
+    });
+
+    root.innerHTML = "";
+    root.appendChild(pop);
+
+    const rect = anchor.getBoundingClientRect();
+    const maxLeft = Math.max(8, window.innerWidth - 260);
+    pop.style.left = `${Math.max(8, Math.min(Math.round(rect.left), maxLeft))}px`;
+    pop.style.top = `${Math.round(rect.bottom + 4)}px`;
+
+    syncMenuBtnExpanded(anchorId, true);
+    activeMenuPopover = { kind, anchorId, returnFocus };
+
+    const getMenuButtons = () =>
+      Array.from(pop.querySelectorAll('button[role^="menuitem"]:not([disabled])'));
+
+    pop.addEventListener("keydown", (e) => {
+      const buttons = getMenuButtons();
+      const idx = buttons.indexOf(document.activeElement);
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        closeMenuPopover(true);
+        return;
+      }
+      if (e.key === "ArrowDown" && buttons.length > 0) {
+        e.preventDefault();
+        buttons[(idx + 1) % buttons.length]?.focus();
+        return;
+      }
+      if (e.key === "ArrowUp" && buttons.length > 0) {
+        e.preventDefault();
+        buttons[(idx - 1 + buttons.length) % buttons.length]?.focus();
+        return;
+      }
+      if (e.key === "Home" && buttons.length > 0) {
+        e.preventDefault();
+        buttons[0]?.focus();
+        return;
+      }
+      if (e.key === "End" && buttons.length > 0) {
+        e.preventDefault();
+        buttons[buttons.length - 1]?.focus();
+        return;
+      }
+      if (
+        (e.key === "ArrowLeft" || e.key === "ArrowRight") &&
+        popoverMenuCycle.length > 1 &&
+        typeof popoverOnOpenMenu === "function"
+      ) {
+        const curIdx = popoverMenuCycle.findIndex((m) => m.kind === kind);
+        if (curIdx >= 0) {
+          e.preventDefault();
+          const delta = e.key === "ArrowRight" ? 1 : -1;
+          const next = popoverMenuCycle[(curIdx + delta + popoverMenuCycle.length) % popoverMenuCycle.length];
+          popoverOnOpenMenu(next.kind, next.anchorId, true);
+        }
+      }
+    });
+
+    popoverOutsideListener = (e) => {
+      const target = e.target;
+      if (!(target instanceof Node)) return;
+      if (pop.contains(target)) return;
+      if (anchor.contains(target)) return;
+      closeMenuPopover(false);
+    };
+    document.addEventListener("mousedown", popoverOutsideListener, true);
+
+    if (focusFirst) {
+      const buttons = getMenuButtons();
+      if (buttons.length > 0) buttons[0].focus({ preventScroll: true });
+    }
+  }
+
+  function spinIconButton(btn) {
+    if (!btn || prefersReducedMotion()) return;
+    btn.classList.remove("spinning");
+    void btn.offsetWidth;
+    btn.classList.add("spinning");
+    const clear = () => btn.classList.remove("spinning");
+    btn.addEventListener("animationend", clear, { once: true });
+    setTimeout(clear, 500);
+  }
+
+  function createToolbarButton(spec) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tb-btn";
+    if (spec.extraClass) {
+      String(spec.extraClass)
+        .split(/\s+/)
+        .filter(Boolean)
+        .forEach((cls) => {
+          btn.classList.add(cls);
+        });
+    }
+    if (spec.id) btn.id = String(spec.id);
+    if (spec.title) btn.title = String(spec.title);
+    if (spec.ariaLabel) btn.setAttribute("aria-label", String(spec.ariaLabel));
+    if (spec.ariaHasPopup) btn.setAttribute("aria-haspopup", String(spec.ariaHasPopup));
+    if (spec.ariaExpanded !== undefined) {
+      btn.setAttribute("aria-expanded", spec.ariaExpanded ? "true" : "false");
+    }
+    if (spec.ariaPressed !== undefined) {
+      btn.setAttribute("aria-pressed", spec.ariaPressed ? "true" : "false");
+    }
+    if (spec.active) btn.classList.add("active");
+    if (spec.disabled) btn.disabled = true;
+    if (spec.icon && Object.hasOwn(ICONS, spec.icon)) {
+      btn.innerHTML = ICONS[spec.icon];
+    }
+    if (spec.label) {
+      const span = document.createElement("span");
+      span.textContent = String(spec.label);
+      btn.appendChild(span);
+    }
+    if (typeof spec.onClick === "function") {
+      btn.addEventListener("click", spec.onClick);
+    }
+    return btn;
+  }
+
+  function renderStandardToolbar(toolbarEl, opts = {}) {
+    if (!toolbarEl) return;
+    const focusedId =
+      document.activeElement instanceof HTMLElement && toolbarEl.contains(document.activeElement)
+        ? document.activeElement.id
+        : null;
+
+    const menus = Array.isArray(opts.menus) ? opts.menus : [];
+    const quickActions = Array.isArray(opts.quickActions) ? opts.quickActions : [];
+    const rightControls = Array.isArray(opts.rightControls) ? opts.rightControls : [];
+    const onOpenMenu = typeof opts.onOpenMenu === "function" ? opts.onOpenMenu : null;
+
+    popoverMenuCycle = menus.map((m) => ({
+      kind: String(m.kind || `menu_${m.id}`),
+      anchorId: String(m.anchorId || `btn-menu-${m.id}`),
+    }));
+    popoverOnOpenMenu = onOpenMenu;
+
+    const leftGroup = document.createElement("div");
+    leftGroup.className = "tb-group";
+
+    menus.forEach((m) => {
+      const kind = String(m.kind || `menu_${m.id}`);
+      const anchorId = String(m.anchorId || `btn-menu-${m.id}`);
+      const isOpen = activeMenuPopover?.kind === kind;
+      const btn = createToolbarButton({
+        id: anchorId,
+        extraClass: "tb-menu-btn",
+        label: m.label,
+        title: m.title,
+        ariaHasPopup: "menu",
+        ariaExpanded: isOpen,
+        active: isOpen,
+        onClick: (e) => {
+          e.stopPropagation();
+          if (activeMenuPopover?.kind === kind) {
+            closeMenuPopover(false);
+          } else if (onOpenMenu) {
+            onOpenMenu(kind, anchorId, true);
+          }
+        },
+      });
+      btn.addEventListener("mouseenter", () => {
+        if (activeMenuPopover && activeMenuPopover.kind !== kind && onOpenMenu) {
+          onOpenMenu(kind, anchorId, false);
+        }
+      });
+      leftGroup.appendChild(btn);
+    });
+
+    if (typeof opts.onCommands === "function") {
+      leftGroup.appendChild(
+        createToolbarButton({
+          id: "btn-menu-commands",
+          extraClass: "tb-menu-btn",
+          label: "Commands",
+          title: "Command Palette (Ctrl+K)",
+          ariaHasPopup: "dialog",
+          onClick: () => {
+            closeMenuPopover(false);
+            opts.onCommands();
+          },
+        })
+      );
+    }
+
+    if (typeof opts.onAbout === "function") {
+      leftGroup.appendChild(
+        createToolbarButton({
+          id: "btn-menu-about",
+          extraClass: "tb-menu-btn",
+          label: "About",
+          ariaHasPopup: "dialog",
+          onClick: () => {
+            closeMenuPopover(false);
+            opts.onAbout();
+          },
+        })
+      );
+    }
+
+    if (quickActions.length > 0) {
+      const sep = document.createElement("span");
+      sep.className = "tb-sep";
+      sep.setAttribute("aria-hidden", "true");
+      leftGroup.appendChild(sep);
+      quickActions.forEach((act) => {
+        if (!act) return;
+        leftGroup.appendChild(createToolbarButton(act));
+      });
+    }
+
+    const rightGroup = document.createElement("div");
+    rightGroup.className = "tb-group";
+
+    rightControls.forEach((ctrl) => {
+      if (!ctrl) return;
+      if (ctrl instanceof Node) {
+        rightGroup.appendChild(ctrl);
+      } else {
+        rightGroup.appendChild(createToolbarButton(ctrl));
+      }
+    });
+
+    if (opts.zoom && typeof opts.zoom === "object") {
+      const pct = Math.max(50, Math.min(250, safeInt(opts.zoom.percent, 100)));
+      const zoomGroup = document.createElement("div");
+      zoomGroup.className = "zoom-group";
+      zoomGroup.setAttribute("role", "group");
+      zoomGroup.setAttribute("aria-label", "Zoom");
+      zoomGroup.appendChild(
+        createToolbarButton({
+          id: "btn-zoom-out",
+          label: "−",
+          title: "Zoom Out (Ctrl+-)",
+          ariaLabel: "Zoom out",
+          onClick: opts.zoom.onOut,
+        })
+      );
+      zoomGroup.appendChild(
+        createToolbarButton({
+          id: "btn-zoom-reset",
+          label: `${pct}%`,
+          title: "Reset Zoom (Ctrl+0)",
+          ariaLabel: `Reset zoom, ${pct}%`,
+          onClick: opts.zoom.onReset,
+        })
+      );
+      zoomGroup.appendChild(
+        createToolbarButton({
+          id: "btn-zoom-in",
+          label: "+",
+          title: "Zoom In (Ctrl+=)",
+          ariaLabel: "Zoom in",
+          onClick: opts.zoom.onIn,
+        })
+      );
+      rightGroup.appendChild(zoomGroup);
+    }
+
+    if (opts.theme && typeof opts.theme === "object") {
+      const mode = String(opts.theme.mode || "system");
+      const label = mode === "light" ? "Light" : mode === "dark" ? "Dark" : "System";
+      rightGroup.appendChild(
+        createToolbarButton({
+          id: "btn-theme",
+          icon: "sun",
+          label,
+          title: "Cycle Theme (Ctrl+Shift+T)",
+          ariaLabel: `Theme: ${label}. Cycle theme mode`,
+          onClick: opts.theme.onCycle,
+        })
+      );
+    }
+
+    if (opts.pin && typeof opts.pin === "object") {
+      const pinned = Boolean(opts.pin.active);
+      rightGroup.appendChild(
+        createToolbarButton({
+          id: "btn-pin",
+          icon: "pin",
+          active: pinned,
+          title: "Always on Top (Ctrl+Shift+P)",
+          ariaLabel: "Always on top",
+          ariaPressed: pinned,
+          onClick: opts.pin.onToggle,
+        })
+      );
+    }
+
+    toolbarEl.innerHTML = "";
+    toolbarEl.appendChild(leftGroup);
+    toolbarEl.appendChild(rightGroup);
+
+    if (focusedId && !activeMenuPopover) {
+      const target = document.getElementById(focusedId);
+      if (target && !target.disabled && typeof target.focus === "function") {
+        target.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function renderStandardStatusBar(barEl, opts = {}) {
+    if (!barEl) return;
+    const showMetrics = Boolean(opts.showMetrics);
+    const leftItems = Array.isArray(opts.leftItems) ? opts.leftItems.filter(Boolean) : [];
+    const rightItems = Array.isArray(opts.rightItems) ? opts.rightItems.filter(Boolean) : [];
+
+    if (!showMetrics && leftItems.length === 0 && rightItems.length === 0) {
+      barEl.classList.add("hidden");
+      barEl.innerHTML = "";
+      return;
+    }
+
+    barEl.classList.remove("hidden");
+    const leftZone = document.createElement("div");
+    leftZone.className = "sb-left-zone";
+
+    if (showMetrics) {
+      const m = document.createElement("span");
+      m.id = "sb-metrics";
+      m.className = "sb-item sb-metrics sb-mono";
+      if (opts.metricsText) m.textContent = String(opts.metricsText);
+      leftZone.appendChild(m);
+    }
+
+    const appendItems = (zone, list) => {
+      list.forEach((item, idx) => {
+        if (item instanceof Node) {
+          zone.appendChild(item);
+          return;
+        }
+        if (item.sep || (idx > 0 && item.sepBefore)) {
+          const sep = document.createElement("span");
+          sep.className = "sb-sep";
+          sep.setAttribute("aria-hidden", "true");
+          zone.appendChild(sep);
+          if (item.sep) return;
+        }
+        const span = document.createElement("span");
+        span.className = "sb-item";
+        if (item.mono) span.classList.add("sb-mono");
+        if (item.extraClass) {
+          String(item.extraClass)
+            .split(/\s+/)
+            .filter(Boolean)
+            .forEach((cls) => {
+              span.classList.add(cls);
+            });
+        }
+        if (item.id) span.id = String(item.id);
+        if (item.title) span.title = String(item.title);
+        span.textContent = String(item.text || "");
+        zone.appendChild(span);
+      });
+    };
+
+    appendItems(leftZone, leftItems);
+
+    const rightZone = document.createElement("div");
+    rightZone.className = "sb-right-zone";
+    appendItems(rightZone, rightItems);
+
+    barEl.innerHTML = "";
+    barEl.appendChild(leftZone);
+    barEl.appendChild(rightZone);
+  }
+
   window.CaelUI = {
+    ICONS,
     escapeHtml,
     prefersReducedMotion,
     announce,
@@ -1592,6 +2107,12 @@
     closeAboutModal,
     openCommandPalette,
     closeCommandPalette,
+    openMenuPopover,
+    closeMenuPopover,
+    getActivePopover,
+    renderStandardToolbar,
+    renderStandardStatusBar,
+    spinIconButton,
     renderTabBar,
     showToast,
     wireGlobalShortcuts,

@@ -5,6 +5,16 @@ All notable changes to `cael-kit` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-25
+
+### Added
+- **`cael-ui` Standardized Chrome Helpers:** Extracted CaelMark's canonical desktop chrome into `window.CaelUI`:
+  - `ICONS`: Shared 16×16 `currentColor` SVGs (`back`, `fwd`, `reload`, `toc`, `code`, `sun`, `pin`, `search`, `folder`, `up`, `chevronRight`, `chevronDown`, `expandAll`, `collapseAll`, `filter`, `export`, `copy`).
+  - `openMenuPopover`, `closeMenuPopover`, `getActivePopover`: Anchored `#popover-root` menu popovers with hover switching, Left/Right menu cycling, keyboard navigation (Arrow Up, Arrow Down, Home, End, and Esc), focus restore, and outside-click dismissal.
+  - `renderStandardToolbar`: Left-anchored menu bar (`File`, optional `Edit`, `View`, `Commands`, `About`) + icon quick actions, and right-aligned app controls + optional zoom group (`− 100% +`) + theme cycle + Always-on-Top pushpin icon button.
+  - `renderStandardStatusBar`: Two-zone `#status-bar` placing opt-in RAM metrics, encoding, line endings, and diagnostics on the left and primary counts/size on the right.
+  - `spinIconButton`: Reduced-motion-safe spin helper for Reload / Rescan icon buttons.
+
 ## [0.1.0] - 2026-12-25
 
 ### Added

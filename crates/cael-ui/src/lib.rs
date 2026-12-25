@@ -113,9 +113,19 @@ mod tests {
         let js = get_asset("/cael/chrome.js").expect("chrome.js missing");
         assert_eq!(js.mime, "application/javascript; charset=utf-8");
         assert_eq!(js.bytes, CHROME_JS.as_bytes());
-        assert!(std::str::from_utf8(js.bytes)
-            .unwrap()
-            .contains("window.CaelUI"));
+        let js_str = std::str::from_utf8(js.bytes).unwrap();
+        assert!(js_str.contains("window.CaelUI"));
+        for sym in [
+            "ICONS",
+            "openMenuPopover",
+            "closeMenuPopover",
+            "getActivePopover",
+            "renderStandardToolbar",
+            "renderStandardStatusBar",
+            "spinIconButton",
+        ] {
+            assert!(js_str.contains(sym), "missing chrome.js export {sym}");
+        }
 
         assert!(get_asset("/cael/unknown.js").is_none());
         assert!(get_asset("/viewer.js").is_none());
