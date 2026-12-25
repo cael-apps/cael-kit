@@ -1,0 +1,120 @@
+# CaelKit (`cael-kit`)
+
+**Shared Rust foundation, `tao`/`wry` desktop shell, and accessible vanilla UI chrome for CaelApps.**
+
+`cael-kit` extracts the core offline-first, low-memory, and security-hardened infrastructure used across CaelApps into a three-crate Cargo workspace with zero Node.js or Electron runtime overhead.
+
+---
+
+## Crate Overview
+
+| Crate | Purpose | Key Capabilities |
+| --- | --- | --- |
+| **`cael-core`** | Stack-agnostic foundation (CLI, TUI, Tauri v2, `tao`/`wry`, native GUI) | Parameterized `AppMeta` runtime paths, atomic `storage` (`CRLF`/`LF` + UTF-8 BOM preservation, 128-bit content fingerprinting, pre-open path/symlink validation), owner-only `single_instance` IPC, 12 WCAG-verified built-in `themes` + user CSS loading, debounced `watcher`, opt-in `updater`, on-demand `metrics`, per-user `windows_assoc`, and BiDi/escaping `util` helpers |
+| **`cael-shell`** | `tao` + `wry` desktop runtime | Zero-flash window bootstrap, monitor-clamped geometry restore, Always-on-Top, DWM/GTK `appearance` sync, ephemeral/GPU-off `webview` defaults with `SetMemoryUsageTargetLevel(LOW)` (Windows) and pre-thread `WEBKIT_DISABLE_COMPOSITING_MODE` (Linux), fresh 128-bit per-render `csp` nonces, debounced off-UI-thread `config_store` with exit flush, and `(nav_version, tab_id)` `dialog` guards |
+| **`cael-ui`** | Embedded zero-build vanilla JS/CSS assets (`biome`-linted) | Shared `base-tokens.css` (27-token contract, `:focus-visible`, `forced-colors`, `prefers-reduced-motion`), `chrome.css`, and `chrome.js` (`#skip-link`, `#sr-announcer`, focus-trapped themed dialogs, Preferences and About modal shells, `Ctrl+K` Command Palette, roving-tabindex tab bar, and toast/shortcut helpers) |
+
+---
+
+## Security Model
+
+`cael-kit` treats opened files, paths, IPC messages, and rendered inputs as untrusted by default:
+
+1. **Pre-Open Path & Symlink Validation:** UNC shares, raw device paths (`\\server\share\...`, `\\?\GLOBALROOT\...`, `\\.\...`), NTFS Alternate Data Stream colons, Windows reserved device names, and disallowed symlinks/reparse points are rejected **before** `std::fs::canonicalize()` or file open (`IO_REPARSE_TAG_WOF` and `IO_REPARSE_TAG_CLOUD*` allowlisted on Windows; `O_NOFOLLOW` enforced on Unix).
+2. **Atomic File Writes:** `cael_core::storage` and `cael_shell::config_store` write via same-directory `create_new` temporary files (`0o600` on Unix), flush and `sync_all()`, re-verify the target before replace, clean up temp files on drop, and enforce explicit byte caps.
+3. **Owner-Only Single-Instance IPC:** Windows named pipes enforce `PIPE_REJECT_REMOTE_CLIENTS`, `FILE_FLAG_FIRST_PIPE_INSTANCE`, current-user SID DACLs, server PID/SID checks, and 1 s overlapped read timeouts. Linux Unix domain sockets use `$XDG_RUNTIME_DIR` (or an owner-verified cache directory) with `0600` permissions.
+4. **Strict Per-Render CSP:** `cael_shell::csp` generates a fresh 128-bit cryptographic nonce per render (`default-src 'none'`; no `'unsafe-inline'` or `'unsafe-eval'` in `script-src`), rejects malformed origin strings containing whitespace or `;`, and escapes JSON embedded inside `<script>` tags.
+5. **Ephemeral, Low-Memory WebView Defaults:** WebView hardware acceleration defaults to off (`WebView2` vs `WebView2-gpu` separate User Data Folders on Windows; pre-thread `WEBKIT_DISABLE_COMPOSITING_MODE=1` scrubbed from child processes on Linux), and profiles default to ephemeral/incognito with stale profile cleanup.
+6. **BiDi & State Continuation Guards:** Unicode bidirectional control characters are stripped from error messages, URLs, and dialogs, while `PendingDialogGuard` binds responses to `(nav_version, tab_id)` so stale replies cannot mutate active state.
+
+---
+
+## Usage & Tag Pinning
+
+Downstream repositories **MUST** pin `cael-kit` by an immutable git tag (such as `v0.1.0`), never by relative `path = "..."` in tracked `Cargo.toml`:
+
+```toml
+[dependencies]
+cael-core = { git = "https://github.com/cael-apps/cael-kit", tag = "v0.1.0" }
+cael-shell = { git = "https://github.com/cael-apps/cael-kit", tag = "v0.1.0" }
+cael-ui = { git = "https://github.com/cael-apps/cael-kit", tag = "v0.1.0" }
+```
+
+For simultaneous local development across repositories, use an untracked `.cargo/config.toml` `[patch]` override rather than modifying tracked `Cargo.toml` files:
+
+```toml
+# Untracked local override (.cargo/config.toml)
+[patch."https://github.com/cael-apps/cael-kit"]
+cael-core = { path = "../cael-kit/crates/cael-core" }
+cael-shell = { path = "../cael-kit/crates/cael-shell" }
+cael-ui = { path = "../cael-kit/crates/cael-ui" }
+```
+
+---
+
+## Data Locations
+
+Host applications parameterized via `cael_core::AppMeta` store configuration and cache files under the CaelApps publisher directory:
+
+- **Windows:**
+  - Config, custom themes, and `custom.css`: `%APPDATA%\Cael\Cael<Tool>\`
+  - WebView2 User Data Folders: `%LOCALAPPDATA%\Cael\Cael<Tool>\WebView2` (and `WebView2-gpu` when GPU acceleration is enabled)
+- **Linux:**
+  - Config, custom themes, and `custom.css`: `~/.config/cael/cael<tool>/`
+  - WebKitGTK data directory: `~/.local/share/cael/cael<tool>/WebKit`
+
+---
+
+## Building from Source
+
+### Windows
+**Requirements:** Windows 10/11 (`x86_64-pc-windows-msvc` or `aarch64-pc-windows-msvc`), Rust toolchain (`rustfmt`, `clippy`), Visual Studio 2022 C++ Build Tools (`vcvars64.bat`), and optional standalone Biome CLI (`winget install biomejs.biome`).
+
+```powershell
+Set-Location C:\path\to\cael-kit
+powershell -ExecutionPolicy Bypass -File scripts\setup-local.ps1
+cargo fmt --all -- --check
+cargo clippy --all-targets -- -D warnings
+cargo test --workspace
+biome lint crates/cael-ui/assets/base-tokens.css crates/cael-ui/assets/chrome.css crates/cael-ui/assets/chrome.js crates/cael-core/themes
+```
+
+### Linux
+**Requirements:** Stable Rust toolchain plus GTK 3, WebKitGTK 4.1, libsoup 3, pkg-config, and Fontconfig:
+
+```bash
+# Debian / Ubuntu
+sudo apt update && sudo apt install -y libgtk-3-dev libwebkit2gtk-4.1-dev libsoup-3.0-dev pkg-config fontconfig
+
+cd /path/to/cael-kit
+cargo fmt --all -- --check
+cargo clippy --all-targets -- -D warnings
+cargo test --workspace
+cargo build --workspace
+```
+
+---
+
+## Privacy Policy
+
+`cael-kit` performs no analytics, telemetry, crash reporting, or background/startup network requests.
+
+- **User-initiated network requests only:** `cael_core::updater::check_for_updates` sends a single HTTPS request to the GitHub Releases API (`https://api.github.com/repos/<owner>/<repo>/releases/latest`) only when explicitly invoked by a host application in response to a user action.
+
+---
+
+## Code Signing Policy
+
+Official `cael-kit` source releases and tags are maintained in [https://github.com/cael-apps/cael-kit](https://github.com/cael-apps/cael-kit) and verified in CI via GitHub Actions. Downstream CaelApps applications consuming tagged `cael-kit` releases build official release binaries exclusively via GitHub Actions with SLSA build-provenance attestations.
+
+### Team Roles
+- **Committers and Reviewers:** Repository administrators of `cael-apps/cael-kit` (`@vrabant`). All external pull requests are reviewed by a maintainer before merging.
+- **Approvers:** Repository administrators of `cael-apps/cael-kit` (`@vrabant`), responsible for approving tagged releases.
+
+All accounts with commit, review, or release-approval privileges enforce two-factor authentication (2FA).
+
+---
+
+## License
+
+MIT License — see [LICENSE](LICENSE).

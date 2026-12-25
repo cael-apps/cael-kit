@@ -1,0 +1,9 @@
+[package]
+name = "cael-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Embedded zero-build vanilla JS/CSS chrome and accessible HTML helpers for CaelApps"
+
+[dependencies]

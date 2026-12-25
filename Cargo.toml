@@ -1,0 +1,28 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/cael-core",
+    "crates/cael-shell",
+    "crates/cael-ui",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/cael-apps/cael-kit"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1.2"
+dirs = "7"
+notify = "9"
+getrandom = "0.4"
+base64 = "0.23"
+percent-encoding = "2"
+tao = "0.38"
+wry = "0.58"
+webview2-com = "0.39"
+windows = "0.62"
+tempfile = "3"

@@ -1,0 +1,447 @@
+use crate::AppMeta;
+use serde::{Deserialize, Serialize};
+
+const MAX_RESPONSE_BYTES: usize = 512 * 1024;
+
+#[derive(Debug, Clone, Serialize)]
+pub struct UpdateCheckResult {
+    pub status: &'static str,
+    pub current_version: String,
+    pub latest_version: Option<String>,
+    pub release_url: Option<String>,
+    pub message: String,
+}
+
+#[derive(Deserialize)]
+struct GitHubRelease {
+    tag_name: Option<String>,
+    html_url: Option<String>,
+}
+
+pub fn parse_semver(raw: &str) -> Option<(u64, u64, u64, bool)> {
+    let trimmed = raw.trim();
+    let no_v = trimmed
+        .strip_prefix('v')
+        .or_else(|| trimmed.strip_prefix('V'))
+        .unwrap_or(trimmed);
+    let (core, is_prerelease) = match no_v.split_once('-') {
+        Some((c, _pre)) => (c, true),
+        None => (no_v, false),
+    };
+    let mut parts = core.split('.');
+    let major = parts.next()?.parse::<u64>().ok()?;
+    let minor = parts.next()?.parse::<u64>().ok()?;
+    let patch = parts.next()?.parse::<u64>().ok()?;
+    if parts.next().is_some() {
+        return None;
+    }
+    Some((major, minor, patch, is_prerelease))
+}
+
+pub fn is_newer_version(current: &str, latest: &str) -> bool {
+    let Some((cmaj, cmin, cpat, cpre)) = parse_semver(current) else {
+        return false;
+    };
+    let Some((lmaj, lmin, lpat, lpre)) = parse_semver(latest) else {
+        return false;
+    };
+    (lmaj, lmin, lpat, !lpre) > (cmaj, cmin, cpat, !cpre)
+}
+
+fn release_url_matches_repo(url: &str, expected_repo_url_prefix: &str) -> bool {
+    let base = expected_repo_url_prefix.trim().trim_end_matches('/');
+    if base.is_empty() {
+        return false;
+    }
+    let normalized_prefix = format!("{base}/");
+    url == base || url.starts_with(&normalized_prefix)
+}
+
+pub fn parse_github_release_json(
+    body: &str,
+    current_version: &str,
+    expected_repo_url_prefix: &str,
+) -> UpdateCheckResult {
+    let Ok(rel) = serde_json::from_str::<GitHubRelease>(body) else {
+        return UpdateCheckResult {
+            status: "error",
+            current_version: current_version.to_string(),
+            latest_version: None,
+            release_url: None,
+            message: "Received unexpected response format from GitHub.".to_string(),
+        };
+    };
+
+    let Some(tag) = rel.tag_name.filter(|t| !t.trim().is_empty()) else {
+        return UpdateCheckResult {
+            status: "error",
+            current_version: current_version.to_string(),
+            latest_version: None,
+            release_url: None,
+            message: "Latest release tag was missing in GitHub response.".to_string(),
+        };
+    };
+
+    let release_url = rel
+        .html_url
+        .filter(|u| release_url_matches_repo(u, expected_repo_url_prefix));
+
+    if is_newer_version(current_version, &tag) {
+        UpdateCheckResult {
+            status: "update_available",
+            current_version: current_version.to_string(),
+            latest_version: Some(tag.clone()),
+            release_url,
+            message: format!("Update available: {tag} (current: v{current_version})."),
+        }
+    } else {
+        UpdateCheckResult {
+            status: "up_to_date",
+            current_version: current_version.to_string(),
+            latest_version: Some(tag),
+            release_url,
+            message: format!("You are up to date (v{current_version})."),
+        }
+    }
+}
+
+#[cfg(target_os = "windows")]
+fn fetch_https_json(host: &str, path: &str, user_agent: &str) -> Result<String, String> {
+    use crate::util::to_wide_null;
+    use std::ffi::c_void;
+    use windows::core::{w, PCWSTR};
+    use windows::Win32::Networking::WinHttp::{
+        WinHttpCloseHandle, WinHttpConnect, WinHttpOpen, WinHttpOpenRequest,
+        WinHttpQueryDataAvailable, WinHttpQueryHeaders, WinHttpReadData, WinHttpReceiveResponse,
+        WinHttpSendRequest, WinHttpSetTimeouts, INTERNET_DEFAULT_HTTPS_PORT,
+        WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
+        WINHTTP_FLAG_SECURE, WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_QUERY_STATUS_CODE,
+    };
+
+    struct WinHttpHandle(*mut c_void);
+
+    impl Drop for WinHttpHandle {
+        fn drop(&mut self) {
+            if !self.0.is_null() {
+                unsafe {
+                    let _ = WinHttpCloseHandle(self.0);
+                }
+            }
+        }
+    }
+
+    let ua = to_wide_null(user_agent);
+    let mut raw_session = unsafe {
+        WinHttpOpen(
+            PCWSTR(ua.as_ptr()),
+            WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
+            PCWSTR::null(),
+            PCWSTR::null(),
+            0,
+        )
+    };
+    if raw_session.is_null() {
+        raw_session = unsafe {
+            WinHttpOpen(
+                PCWSTR(ua.as_ptr()),
+                WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
+                PCWSTR::null(),
+                PCWSTR::null(),
+                0,
+            )
+        };
+    }
+    if raw_session.is_null() {
+        return Err("Unable to initialize WinHTTP session.".to_string());
+    }
+    let session = WinHttpHandle(raw_session);
+
+    let _ = unsafe { WinHttpSetTimeouts(session.0, 5000, 5000, 5000, 8000) };
+
+    let host_w = to_wide_null(host);
+    let raw_conn = unsafe {
+        WinHttpConnect(
+            session.0,
+            PCWSTR(host_w.as_ptr()),
+            INTERNET_DEFAULT_HTTPS_PORT,
+            0,
+        )
+    };
+    if raw_conn.is_null() {
+        return Err("Could not connect to GitHub API.".to_string());
+    }
+    let conn = WinHttpHandle(raw_conn);
+
+    let path_w = to_wide_null(path);
+    let raw_req = unsafe {
+        WinHttpOpenRequest(
+            conn.0,
+            w!("GET"),
+            PCWSTR(path_w.as_ptr()),
+            PCWSTR::null(),
+            PCWSTR::null(),
+            std::ptr::null(),
+            WINHTTP_FLAG_SECURE,
+        )
+    };
+    if raw_req.is_null() {
+        return Err("Could not open HTTPS request.".to_string());
+    }
+    let req = WinHttpHandle(raw_req);
+
+    let headers: Vec<u16> = "Accept: application/vnd.github+json\r\n"
+        .encode_utf16()
+        .collect();
+    unsafe {
+        WinHttpSendRequest(req.0, Some(&headers), None, 0, 0, 0)
+            .map_err(|_| "Network request failed (offline or blocked).".to_string())?;
+        WinHttpReceiveResponse(req.0, std::ptr::null_mut())
+            .map_err(|_| "No response received from GitHub.".to_string())?;
+    }
+
+    let mut status_code = 0u32;
+    let mut len = std::mem::size_of::<u32>() as u32;
+    let mut index = 0u32;
+    unsafe {
+        WinHttpQueryHeaders(
+            req.0,
+            WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER,
+            PCWSTR::null(),
+            Some(&mut status_code as *mut u32 as *mut c_void),
+            &mut len,
+            &mut index,
+        )
+        .map_err(|_| "Failed to read HTTP response status.".to_string())?;
+    }
+
+    if status_code == 404 {
+        return Err("No published GitHub releases found yet.".to_string());
+    }
+    if status_code == 403 {
+        return Err("GitHub API rate limit reached; try again later.".to_string());
+    }
+    if status_code != 200 {
+        return Err(format!("GitHub returned HTTP {status_code}."));
+    }
+
+    let mut body = Vec::new();
+    while body.len() < MAX_RESPONSE_BYTES {
+        let mut avail = 0u32;
+        unsafe {
+            WinHttpQueryDataAvailable(req.0, &mut avail)
+                .map_err(|_| "Failed while reading response stream.".to_string())?;
+        }
+        if avail == 0 {
+            break;
+        }
+        let to_read = (avail as usize).min(MAX_RESPONSE_BYTES - body.len());
+        let mut chunk = vec![0u8; to_read];
+        let mut read = 0u32;
+        unsafe {
+            WinHttpReadData(
+                req.0,
+                chunk.as_mut_ptr() as *mut c_void,
+                to_read as u32,
+                &mut read,
+            )
+            .map_err(|_| "Failed while reading response body.".to_string())?;
+        }
+        if read == 0 {
+            break;
+        }
+        body.extend_from_slice(&chunk[..read as usize]);
+    }
+
+    String::from_utf8(body).map_err(|_| "Response was not valid UTF-8.".to_string())
+}
+
+#[cfg(any(not(target_os = "windows"), test))]
+pub(crate) fn parse_curl_response(raw: &str) -> Result<String, String> {
+    let trimmed = raw.trim_end_matches(['\r', '\n']);
+    let (body, status_str) = match trimmed.rsplit_once('\n') {
+        Some((b, s)) => (b, s.trim()),
+        None => ("", trimmed.trim()),
+    };
+    let status_code = status_str
+        .parse::<u16>()
+        .map_err(|_| "Failed to read HTTP response status.".to_string())?;
+    if status_code == 404 {
+        return Err("No published GitHub releases found yet.".to_string());
+    }
+    if status_code == 403 {
+        return Err("GitHub API rate limit reached; try again later.".to_string());
+    }
+    if status_code != 200 {
+        return Err(format!("GitHub returned HTTP {status_code}."));
+    }
+    if body.len() > MAX_RESPONSE_BYTES {
+        return Err("GitHub response exceeded size limit.".to_string());
+    }
+    Ok(body.to_string())
+}
+
+#[cfg(not(target_os = "windows"))]
+fn fetch_https_json(host: &str, path: &str, user_agent: &str) -> Result<String, String> {
+    use std::io::Read;
+    use std::process::Stdio;
+    let url = format!("https://{host}{path}");
+    let max_size = MAX_RESPONSE_BYTES.to_string();
+    let mut cmd = std::process::Command::new("curl");
+    crate::util::scrub_child_env(&mut cmd);
+    let mut child = cmd
+        .args([
+            "-sS",
+            "--proto",
+            "=https",
+            "--tlsv1.2",
+            "--connect-timeout",
+            "5",
+            "--max-time",
+            "10",
+            "--max-filesize",
+            &max_size,
+            "-H",
+            "Accept: application/vnd.github+json",
+            "-H",
+            "X-GitHub-Api-Version: 2022-11-28",
+            "-A",
+            user_agent,
+            "-w",
+            "\n%{http_code}",
+            &url,
+        ])
+        .stdout(Stdio::piped())
+        .stderr(Stdio::null())
+        .spawn()
+        .map_err(|_| "Unable to run curl to check for updates.".to_string())?;
+
+    let cap = (MAX_RESPONSE_BYTES + 64) as u64;
+    let mut stdout_bytes = Vec::new();
+    if let Some(stdout) = child.stdout.take() {
+        let _ = stdout.take(cap + 1).read_to_end(&mut stdout_bytes);
+    }
+    if stdout_bytes.len() as u64 > cap {
+        let _ = child.kill();
+        let _ = child.wait();
+        return Err("GitHub response exceeded size limit.".to_string());
+    }
+    let status = child
+        .wait()
+        .map_err(|_| "Unable to wait for curl update check.".to_string())?;
+
+    if !status.success() && stdout_bytes.is_empty() {
+        return Err("Network request failed (offline or blocked).".to_string());
+    }
+
+    let text =
+        String::from_utf8(stdout_bytes).map_err(|_| "Response was not valid UTF-8.".to_string())?;
+    parse_curl_response(&text)
+}
+
+fn is_valid_slug_segment(s: &str) -> bool {
+    !s.is_empty()
+        && s.bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_' || b == b'.')
+        && s != "."
+        && s != ".."
+}
+
+pub fn check_for_updates(meta: &AppMeta, current_version: &str) -> UpdateCheckResult {
+    if meta.repo_owner == "OWNER"
+        || !is_valid_slug_segment(meta.repo_owner)
+        || !is_valid_slug_segment(meta.repo_slug)
+    {
+        return UpdateCheckResult {
+            status: "not_configured",
+            current_version: current_version.to_string(),
+            latest_version: None,
+            release_url: Some(meta.repo_url()),
+            message: "GitHub repository is not configured yet.".to_string(),
+        };
+    }
+
+    let path = format!(
+        "/repos/{}/{}/releases/latest",
+        meta.repo_owner, meta.repo_slug
+    );
+    let user_agent = meta.user_agent(current_version);
+    let expected_prefix = format!("{}/", meta.repo_url().trim_end_matches('/'));
+    match fetch_https_json("api.github.com", &path, &user_agent) {
+        Ok(body) => parse_github_release_json(&body, current_version, &expected_prefix),
+        Err(msg) => UpdateCheckResult {
+            status: "error",
+            current_version: current_version.to_string(),
+            latest_version: None,
+            release_url: None,
+            message: msg,
+        },
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const SAMPLE_META: AppMeta = AppMeta {
+        display_name: "CaelJson",
+        slug: "caeljson",
+        winget_id: "Cael.CaelJson",
+        repo_owner: "OWNER",
+        repo_slug: "caeljson",
+        description: "Test",
+        prog_id: "CaelJson.Document",
+        file_type_name: "JSON Document",
+        file_extensions: &[".json"],
+        mime_types: &["application/json"],
+        desktop_categories: "Utility;",
+    };
+
+    #[test]
+    fn test_semver_comparison() {
+        assert!(is_newer_version("0.1.0", "v0.2.0"));
+        assert!(is_newer_version("0.1.0", "0.1.1"));
+        assert!(is_newer_version("0.1.0", "1.0.0"));
+        assert!(is_newer_version("0.1.0-beta.1", "0.1.0"));
+        assert!(!is_newer_version("0.1.0", "v0.1.0"));
+        assert!(!is_newer_version("0.2.0", "v0.1.9"));
+        assert!(!is_newer_version("0.1.0", "0.1.0-rc.1"));
+        assert!(!is_newer_version("0.1.0", "not-a-version"));
+    }
+
+    #[test]
+    fn test_parse_github_release_json_blocks_lookalike_repos() {
+        let prefix = "https://github.com/cael-apps/caeljson";
+        let newer = r#"{"tag_name": "v0.2.0", "html_url": "https://github.com/cael-apps/caeljson/releases/tag/v0.2.0"}"#;
+        let res = parse_github_release_json(newer, "0.1.0", prefix);
+        assert_eq!(res.status, "update_available");
+        assert_eq!(
+            res.release_url.as_deref(),
+            Some("https://github.com/cael-apps/caeljson/releases/tag/v0.2.0")
+        );
+
+        let lookalike = r#"{"tag_name": "v0.2.0", "html_url": "https://github.com/cael-apps/caeljson-evil/releases/tag/v0.2.0"}"#;
+        let res_lookalike = parse_github_release_json(lookalike, "0.1.0", prefix);
+        assert_eq!(res_lookalike.release_url, None);
+    }
+
+    #[test]
+    fn test_check_for_updates_when_owner_placeholder_does_no_network() {
+        let res = check_for_updates(&SAMPLE_META, "0.1.0");
+        assert_eq!(res.status, "not_configured");
+    }
+
+    #[test]
+    fn test_parse_curl_response_handles_status_codes() {
+        assert_eq!(
+            parse_curl_response("{\"tag_name\":\"v0.2.0\"}\n200").unwrap(),
+            "{\"tag_name\":\"v0.2.0\"}"
+        );
+        assert!(parse_curl_response("not found\n404")
+            .unwrap_err()
+            .contains("No published"));
+        assert!(parse_curl_response("rate limit\n403")
+            .unwrap_err()
+            .contains("rate limit"));
+        assert!(parse_curl_response("err\n502").unwrap_err().contains("502"));
+    }
+}

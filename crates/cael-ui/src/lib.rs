@@ -1,0 +1,250 @@
+//! Embedded zero-build vanilla JS/CSS chrome and accessible HTML helpers for CaelApps.
+
+/// Embedded static web asset served over the application's custom protocol.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Asset {
+    pub bytes: &'static [u8],
+    pub mime: &'static str,
+}
+
+/// Shared CSS design tokens, accessibility baselines, and `.cael-*` overlay primitives.
+pub const BASE_TOKENS_CSS: &str = include_str!("../assets/base-tokens.css");
+
+/// Shared UI chrome stylesheet (toolbar, tab bar, status bar, modals, command palette).
+pub const CHROME_CSS: &str = include_str!("../assets/chrome.css");
+
+/// Shared vanilla JS UI chrome (`window.CaelUI`).
+pub const CHROME_JS: &str = include_str!("../assets/chrome.js");
+
+/// Look up an embedded shared UI asset by custom-protocol request path.
+pub fn get_asset(path: &str) -> Option<Asset> {
+    let clean = path.split('?').next().unwrap_or(path);
+    match clean {
+        "/cael/base-tokens.css" => Some(Asset {
+            bytes: BASE_TOKENS_CSS.as_bytes(),
+            mime: "text/css; charset=utf-8",
+        }),
+        "/cael/chrome.css" => Some(Asset {
+            bytes: CHROME_CSS.as_bytes(),
+            mime: "text/css; charset=utf-8",
+        }),
+        "/cael/chrome.js" => Some(Asset {
+            bytes: CHROME_JS.as_bytes(),
+            mime: "application/javascript; charset=utf-8",
+        }),
+        _ => None,
+    }
+}
+
+fn escape_html_attr_or_text(input: &str) -> String {
+    let mut out = String::with_capacity(input.len());
+    for ch in input.chars() {
+        match ch {
+            '&' => out.push_str("&amp;"),
+            '<' => out.push_str("&lt;"),
+            '>' => out.push_str("&gt;"),
+            '"' => out.push_str("&quot;"),
+            '\'' => out.push_str("&#39;"),
+            _ => out.push(ch),
+        }
+    }
+    out
+}
+
+/// Render the accessible skip-to-content link placed as the first focusable element in `#app-root`.
+pub fn render_skip_link_html(target_id: &str, label: &str) -> String {
+    let clean_target = target_id.strip_prefix('#').unwrap_or(target_id);
+    let escaped_target = escape_html_attr_or_text(clean_target);
+    let escaped_label = escape_html_attr_or_text(label);
+    format!(
+        "<a id=\"skip-link\" class=\"skip-link\" href=\"#{escaped_target}\">{escaped_label}</a>"
+    )
+}
+
+/// Render the visually hidden polite screen-reader live region (`#sr-announcer`).
+pub fn render_sr_announcer_html() -> &'static str {
+    "<div id=\"sr-announcer\" class=\"sr-only\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+}
+
+/// Render the shared overlay and modal mount containers used by `window.CaelUI`.
+pub fn render_shared_overlays_html() -> &'static str {
+    concat!(
+        "<div id=\"popover-root\"></div>\n",
+        "<div id=\"context-menu\" class=\"cael-popover hidden\" role=\"menu\" aria-label=\"Context menu\"></div>\n",
+        "<div id=\"about-modal\" class=\"cael-modal-backdrop hidden\" aria-modal=\"true\" role=\"dialog\" aria-labelledby=\"about-modal-title\"></div>\n",
+        "<div id=\"prefs-modal\" class=\"cael-modal-backdrop hidden\" aria-modal=\"true\" role=\"dialog\" aria-labelledby=\"prefs-modal-title\"></div>\n",
+        "<div id=\"palette-modal\" class=\"cael-modal-backdrop hidden\" aria-modal=\"true\" role=\"dialog\" aria-label=\"Command Palette\"></div>\n",
+        "<div id=\"app-dialog-modal\" class=\"cael-modal-backdrop hidden\" aria-modal=\"true\" role=\"dialog\" aria-labelledby=\"app-dialog-title\"></div>"
+    )
+}
+
+/// Render the `<html>` root attribute string for theme, contrast, and backdrop blur settings.
+pub fn render_html_root_attrs(
+    effective_theme: &str,
+    theme_mode: &str,
+    boost_contrast: bool,
+    backdrop_blur: bool,
+) -> String {
+    let eff = escape_html_attr_or_text(effective_theme);
+    let mode = escape_html_attr_or_text(theme_mode);
+    let contrast = if boost_contrast { "high" } else { "standard" };
+    let blur = if backdrop_blur { "on" } else { "off" };
+    format!(
+        "lang=\"en\" data-theme=\"{eff}\" data-theme-mode=\"{mode}\" data-contrast=\"{contrast}\" data-backdrop-blur=\"{blur}\""
+    )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_get_asset_lookup() {
+        let tokens = get_asset("/cael/base-tokens.css").expect("base-tokens.css missing");
+        assert_eq!(tokens.mime, "text/css; charset=utf-8");
+        assert_eq!(tokens.bytes, BASE_TOKENS_CSS.as_bytes());
+        assert!(!tokens.bytes.is_empty());
+
+        let css = get_asset("/cael/chrome.css?v=123").expect("chrome.css missing");
+        assert_eq!(css.mime, "text/css; charset=utf-8");
+        assert_eq!(css.bytes, CHROME_CSS.as_bytes());
+        assert!(!css.bytes.is_empty());
+
+        let js = get_asset("/cael/chrome.js").expect("chrome.js missing");
+        assert_eq!(js.mime, "application/javascript; charset=utf-8");
+        assert_eq!(js.bytes, CHROME_JS.as_bytes());
+        assert!(std::str::from_utf8(js.bytes)
+            .unwrap()
+            .contains("window.CaelUI"));
+
+        assert!(get_asset("/cael/unknown.js").is_none());
+        assert!(get_asset("/viewer.js").is_none());
+    }
+
+    #[test]
+    fn test_render_skip_link_html_escapes_hostile_input() {
+        let clean = render_skip_link_html("#main-pane", "Skip to main content");
+        assert_eq!(
+            clean,
+            "<a id=\"skip-link\" class=\"skip-link\" href=\"#main-pane\">Skip to main content</a>"
+        );
+
+        let hostile = render_skip_link_html(
+            "main\" onclick=\"alert(1)",
+            "<script>alert('xss')</script> & more",
+        );
+        assert!(!hostile.contains("<script>"));
+        assert!(!hostile.contains("onclick=\"alert"));
+        assert!(hostile.contains("&quot;"));
+        assert!(hostile.contains("&lt;script&gt;"));
+        assert!(hostile.contains("&#39;"));
+        assert!(hostile.contains("&amp;"));
+    }
+
+    #[test]
+    fn test_render_html_root_attrs_escapes_hostile_input() {
+        let normal = render_html_root_attrs("dark", "system", true, false);
+        assert_eq!(
+            normal,
+            "lang=\"en\" data-theme=\"dark\" data-theme-mode=\"system\" data-contrast=\"high\" data-backdrop-blur=\"off\""
+        );
+
+        let hostile =
+            render_html_root_attrs("dark\" onload=\"alert(1)", "sys'<script>&", false, true);
+        assert!(!hostile.contains("<script>"));
+        assert!(!hostile.contains("onload=\"alert"));
+        assert!(hostile.contains("data-contrast=\"standard\""));
+        assert!(hostile.contains("data-backdrop-blur=\"on\""));
+        assert!(hostile.contains("&quot;"));
+        assert!(hostile.contains("&#39;"));
+        assert!(hostile.contains("&lt;script&gt;"));
+        assert!(hostile.contains("&amp;"));
+    }
+
+    #[test]
+    fn test_render_sr_announcer_and_overlays() {
+        let sr = render_sr_announcer_html();
+        assert!(sr.contains("id=\"sr-announcer\""));
+        assert!(sr.contains("role=\"status\""));
+        assert!(sr.contains("aria-live=\"polite\""));
+        assert!(sr.contains("aria-atomic=\"true\""));
+
+        let overlays = render_shared_overlays_html();
+        for id in [
+            "popover-root",
+            "context-menu",
+            "about-modal",
+            "prefs-modal",
+            "palette-modal",
+            "app-dialog-modal",
+        ] {
+            assert!(
+                overlays.contains(&format!("id=\"{id}\"")),
+                "missing overlay id {id}"
+            );
+        }
+        assert!(overlays.contains("aria-modal=\"true\""));
+    }
+
+    #[test]
+    fn test_chrome_css_zero_hardcoded_hex_colors() {
+        // Strip CSS /* ... */ comments, then verify no hex color (#RGB..#RRGGBBAA)
+        // appears inside any declaration block `{ ... }`.
+        let mut no_comments = String::with_capacity(CHROME_CSS.len());
+        let mut rest = CHROME_CSS;
+        while let Some(start) = rest.find("/*") {
+            no_comments.push_str(&rest[..start]);
+            if let Some(end) = rest[start + 2..].find("*/") {
+                rest = &rest[start + 2 + end + 2..];
+            } else {
+                rest = "";
+                break;
+            }
+        }
+        no_comments.push_str(rest);
+
+        let bytes = no_comments.as_bytes();
+        let mut brace_depth = 0usize;
+        let mut i = 0usize;
+        while i < bytes.len() {
+            match bytes[i] {
+                b'{' => {
+                    brace_depth += 1;
+                    i += 1;
+                }
+                b'}' => {
+                    brace_depth = brace_depth.saturating_sub(1);
+                    i += 1;
+                }
+                b'#' if brace_depth > 0 => {
+                    let mut hex_len = 0usize;
+                    while i + 1 + hex_len < bytes.len()
+                        && bytes[i + 1 + hex_len].is_ascii_hexdigit()
+                    {
+                        hex_len += 1;
+                    }
+                    let next_is_ident = i + 1 + hex_len < bytes.len()
+                        && (bytes[i + 1 + hex_len].is_ascii_alphanumeric()
+                            || bytes[i + 1 + hex_len] == b'-'
+                            || bytes[i + 1 + hex_len] == b'_');
+                    // Inside a rule block, a `#` followed by 3..=8 hex digits (not an ID selector
+                    // inside a nested @media selector) would be a hardcoded hex color.
+                    if (3..=8).contains(&hex_len) && !next_is_ident {
+                        // Allow `#id` selectors inside `@media ... { #foo { ... } }`:
+                        // only flag if we appear inside a property value (a `:` occurred since the last `{` or `;`).
+                        let slice_before = &no_comments[..i];
+                        let last_delim = slice_before.rfind(['{', ';', '}']).unwrap_or(0);
+                        if slice_before[last_delim..].contains(':') {
+                            panic!(
+                                "Hardcoded hex color found in chrome.css: {}",
+                                &no_comments[i..i + 1 + hex_len]
+                            );
+                        }
+                    }
+                    i += 1;
+                }
+                _ => i += 1,
+            }
+        }
+    }
+}
