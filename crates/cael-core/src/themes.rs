@@ -346,6 +346,7 @@ pub fn find_theme_block(theme_css: &str, dark: bool) -> Option<&str> {
         }
         if theme_css[i..].starts_with(needle) {
             let mut j = i + needle.len();
+            let mut hit_sep = false;
             while j < bytes.len() {
                 if let Some(next) = skip_css_comment(bytes, j) {
                     j = next;
@@ -361,11 +362,17 @@ pub fn find_theme_block(theme_css: &str, dark: bool) -> Option<&str> {
                     return Some(&rest[..close]);
                 }
                 if bytes[j] == b';' || bytes[j] == b'}' {
+                    hit_sep = true;
                     break;
                 }
                 let ch = theme_css[j..].chars().next().unwrap();
                 j += ch.len_utf8();
             }
+            if !hit_sep {
+                return None;
+            }
+            i = j + 1;
+            continue;
         }
         if let Some(next) = skip_css_string(theme_css, i) {
             i = next;
