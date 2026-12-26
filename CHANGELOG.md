@@ -5,6 +5,14 @@ All notable changes to `cael-kit` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.2] - 2026-12-25
+
+### Added
+- **`cael-core::updater` Throttling & In-Flight Guard:** Added a process-wide RAII in-flight guard and response cache (**5 min** for `up_to_date` / `update_available`, **60 s** for `error`) returning `retry_after_secs` so repeated clicks never hammer GitHub's Releases API.
+
+### Changed
+- **`cael-ui` About Modal:** Simplified the default license footer to just the linked **`MIT License`** (`https://opensource.org/license/mit`), removing the offline tagline. Added persistent frontend update-check state with a 30-second countdown cooldown across modal close/reopen.
+
 ## [0.2.1] - 2026-12-25
 
 ### Changed

@@ -1,7 +1,12 @@
 use crate::AppMeta;
 use serde::{Deserialize, Serialize};
+use std::collections::{HashMap, HashSet};
+use std::sync::{Mutex, OnceLock};
+use std::time::{Duration, Instant};
 
 const MAX_RESPONSE_BYTES: usize = 512 * 1024;
+pub const SUCCESS_COOLDOWN: Duration = Duration::from_secs(300);
+pub const ERROR_COOLDOWN: Duration = Duration::from_secs(60);
 
 #[derive(Debug, Clone, Serialize)]
 pub struct UpdateCheckResult {
@@ -10,6 +15,144 @@ pub struct UpdateCheckResult {
     pub latest_version: Option<String>,
     pub release_url: Option<String>,
     pub message: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub retry_after_secs: Option<u64>,
+}
+
+struct CachedEntry {
+    result: UpdateCheckResult,
+    expires_at: Instant,
+}
+
+#[derive(Default)]
+struct ThrottleState {
+    in_flight: HashSet<String>,
+    cache: HashMap<String, CachedEntry>,
+}
+
+#[derive(Default)]
+pub(crate) struct UpdateThrottle {
+    state: Mutex<ThrottleState>,
+}
+
+struct InFlightGuard<'a> {
+    throttle: &'a UpdateThrottle,
+    key: String,
+    active: bool,
+}
+
+impl Drop for InFlightGuard<'_> {
+    fn drop(&mut self) {
+        if self.active {
+            let mut st = self
+                .throttle
+                .state
+                .lock()
+                .unwrap_or_else(|e| e.into_inner());
+            st.in_flight.remove(&self.key);
+        }
+    }
+}
+
+impl UpdateThrottle {
+    pub(crate) fn check_with_throttle<F>(
+        &self,
+        key: &str,
+        current_version: &str,
+        now: Instant,
+        fetch: F,
+    ) -> UpdateCheckResult
+    where
+        F: FnOnce() -> UpdateCheckResult,
+    {
+        {
+            let st = self.state.lock().unwrap_or_else(|e| e.into_inner());
+            if let Some(entry) = st.cache.get(key) {
+                if entry.expires_at > now {
+                    let mut res = entry.result.clone();
+                    res.retry_after_secs = Some(
+                        entry
+                            .expires_at
+                            .saturating_duration_since(now)
+                            .as_secs()
+                            .max(1),
+                    );
+                    return res;
+                }
+            }
+            if st.in_flight.contains(key) {
+                return UpdateCheckResult {
+                    status: "in_progress",
+                    current_version: current_version.to_string(),
+                    latest_version: None,
+                    release_url: None,
+                    message: "Update check already in progress…".to_string(),
+                    retry_after_secs: Some(5),
+                };
+            }
+        }
+
+        {
+            let mut st = self.state.lock().unwrap_or_else(|e| e.into_inner());
+            if let Some(entry) = st.cache.get(key) {
+                if entry.expires_at > now {
+                    let mut res = entry.result.clone();
+                    res.retry_after_secs = Some(
+                        entry
+                            .expires_at
+                            .saturating_duration_since(now)
+                            .as_secs()
+                            .max(1),
+                    );
+                    return res;
+                }
+            }
+            if !st.in_flight.insert(key.to_string()) {
+                return UpdateCheckResult {
+                    status: "in_progress",
+                    current_version: current_version.to_string(),
+                    latest_version: None,
+                    release_url: None,
+                    message: "Update check already in progress…".to_string(),
+                    retry_after_secs: Some(5),
+                };
+            }
+        }
+
+        let mut guard = InFlightGuard {
+            throttle: self,
+            key: key.to_string(),
+            active: true,
+        };
+
+        let mut result = fetch();
+
+        let ttl = match result.status {
+            "up_to_date" | "update_available" => Some(SUCCESS_COOLDOWN),
+            "error" => Some(ERROR_COOLDOWN),
+            _ => None,
+        };
+
+        let mut st = self.state.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some(ttl) = ttl {
+            result.retry_after_secs = Some(ttl.as_secs());
+            st.cache.insert(
+                key.to_string(),
+                CachedEntry {
+                    result: result.clone(),
+                    expires_at: now + ttl,
+                },
+            );
+        }
+        st.in_flight.remove(key);
+        guard.active = false;
+        result
+    }
+}
+
+fn global_throttle() -> &'static UpdateThrottle {
+    static GLOBAL: OnceLock<UpdateThrottle> = OnceLock::new();
+    GLOBAL.get_or_init(UpdateThrottle::default)
 }
 
 #[derive(Deserialize)]
@@ -69,6 +212,7 @@ pub fn parse_github_release_json(
             latest_version: None,
             release_url: None,
             message: "Received unexpected response format from GitHub.".to_string(),
+            retry_after_secs: None,
         };
     };
 
@@ -79,6 +223,7 @@ pub fn parse_github_release_json(
             latest_version: None,
             release_url: None,
             message: "Latest release tag was missing in GitHub response.".to_string(),
+            retry_after_secs: None,
         };
     };
 
@@ -93,6 +238,7 @@ pub fn parse_github_release_json(
             latest_version: Some(tag.clone()),
             release_url,
             message: format!("Update available: {tag} (current: v{current_version})."),
+            retry_after_secs: None,
         }
     } else {
         UpdateCheckResult {
@@ -101,6 +247,7 @@ pub fn parse_github_release_json(
             latest_version: Some(tag),
             release_url,
             message: format!("You are up to date (v{current_version})."),
+            retry_after_secs: None,
         }
     }
 }
@@ -357,25 +504,30 @@ pub fn check_for_updates(meta: &AppMeta, current_version: &str) -> UpdateCheckRe
             latest_version: None,
             release_url: Some(meta.repo_url()),
             message: "GitHub repository is not configured yet.".to_string(),
+            retry_after_secs: None,
         };
     }
 
+    let key = format!("{}/{}/{}", meta.repo_owner, meta.repo_slug, current_version);
     let path = format!(
         "/repos/{}/{}/releases/latest",
         meta.repo_owner, meta.repo_slug
     );
     let user_agent = meta.user_agent(current_version);
     let expected_prefix = format!("{}/", meta.repo_url().trim_end_matches('/'));
-    match fetch_https_json("api.github.com", &path, &user_agent) {
-        Ok(body) => parse_github_release_json(&body, current_version, &expected_prefix),
-        Err(msg) => UpdateCheckResult {
-            status: "error",
-            current_version: current_version.to_string(),
-            latest_version: None,
-            release_url: None,
-            message: msg,
-        },
-    }
+    global_throttle().check_with_throttle(&key, current_version, Instant::now(), || {
+        match fetch_https_json("api.github.com", &path, &user_agent) {
+            Ok(body) => parse_github_release_json(&body, current_version, &expected_prefix),
+            Err(msg) => UpdateCheckResult {
+                status: "error",
+                current_version: current_version.to_string(),
+                latest_version: None,
+                release_url: None,
+                message: msg,
+                retry_after_secs: None,
+            },
+        }
+    })
 }
 
 #[cfg(test)]
@@ -443,5 +595,149 @@ mod tests {
             .unwrap_err()
             .contains("rate limit"));
         assert!(parse_curl_response("err\n502").unwrap_err().contains("502"));
+    }
+
+    #[test]
+    fn test_update_throttle_caches_success_and_expires() {
+        let throttle = UpdateThrottle::default();
+        let t0 = Instant::now();
+        let mut calls = 0usize;
+
+        let r1 = throttle.check_with_throttle("org/app/0.1.0", "0.1.0", t0, || {
+            calls += 1;
+            UpdateCheckResult {
+                status: "up_to_date",
+                current_version: "0.1.0".to_string(),
+                latest_version: Some("v0.1.0".to_string()),
+                release_url: None,
+                message: "ok".to_string(),
+                retry_after_secs: None,
+            }
+        });
+        assert_eq!(calls, 1);
+        assert_eq!(r1.retry_after_secs, Some(300));
+
+        let r2 = throttle.check_with_throttle(
+            "org/app/0.1.0",
+            "0.1.0",
+            t0 + Duration::from_secs(120),
+            || {
+                calls += 1;
+                unreachable!("should serve cached success")
+            },
+        );
+        assert_eq!(calls, 1);
+        assert_eq!(r2.status, "up_to_date");
+        assert_eq!(r2.retry_after_secs, Some(180));
+
+        let r3 = throttle.check_with_throttle(
+            "org/app/0.1.0",
+            "0.1.0",
+            t0 + Duration::from_secs(301),
+            || {
+                calls += 1;
+                UpdateCheckResult {
+                    status: "up_to_date",
+                    current_version: "0.1.0".to_string(),
+                    latest_version: Some("v0.1.0".to_string()),
+                    release_url: None,
+                    message: "ok2".to_string(),
+                    retry_after_secs: None,
+                }
+            },
+        );
+        assert_eq!(calls, 2);
+        assert_eq!(r3.message, "ok2");
+    }
+
+    #[test]
+    fn test_update_throttle_caches_errors_for_60s() {
+        let throttle = UpdateThrottle::default();
+        let t0 = Instant::now();
+        let mut calls = 0usize;
+
+        let r1 = throttle.check_with_throttle("org/app/0.1.0", "0.1.0", t0, || {
+            calls += 1;
+            UpdateCheckResult {
+                status: "error",
+                current_version: "0.1.0".to_string(),
+                latest_version: None,
+                release_url: None,
+                message: "offline".to_string(),
+                retry_after_secs: None,
+            }
+        });
+        assert_eq!(calls, 1);
+        assert_eq!(r1.retry_after_secs, Some(60));
+
+        let r2 = throttle.check_with_throttle(
+            "org/app/0.1.0",
+            "0.1.0",
+            t0 + Duration::from_secs(30),
+            || {
+                calls += 1;
+                unreachable!("should serve cached error")
+            },
+        );
+        assert_eq!(calls, 1);
+        assert_eq!(r2.status, "error");
+        assert_eq!(r2.retry_after_secs, Some(30));
+
+        let _r3 = throttle.check_with_throttle(
+            "org/app/0.1.0",
+            "0.1.0",
+            t0 + Duration::from_secs(61),
+            || {
+                calls += 1;
+                UpdateCheckResult {
+                    status: "up_to_date",
+                    current_version: "0.1.0".to_string(),
+                    latest_version: Some("v0.1.0".to_string()),
+                    release_url: None,
+                    message: "recovered".to_string(),
+                    retry_after_secs: None,
+                }
+            },
+        );
+        assert_eq!(calls, 2);
+    }
+
+    #[test]
+    fn test_update_throttle_blocks_concurrent_inflight_and_recovers_from_panic() {
+        let throttle = UpdateThrottle::default();
+        let t0 = Instant::now();
+
+        {
+            let mut st = throttle.state.lock().unwrap();
+            st.in_flight.insert("org/app/0.1.0".to_string());
+        }
+        let r_busy = throttle.check_with_throttle("org/app/0.1.0", "0.1.0", t0, || {
+            unreachable!("should block while in flight")
+        });
+        assert_eq!(r_busy.status, "in_progress");
+        assert_eq!(r_busy.retry_after_secs, Some(5));
+
+        {
+            let mut st = throttle.state.lock().unwrap();
+            st.in_flight.remove("org/app/0.1.0");
+        }
+        let panicked = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            throttle.check_with_throttle("org/app/0.1.0", "0.1.0", t0, || {
+                panic!("boom");
+            })
+        }));
+        assert!(panicked.is_err());
+
+        let r_after =
+            throttle.check_with_throttle("org/app/0.1.0", "0.1.0", t0, || UpdateCheckResult {
+                status: "up_to_date",
+                current_version: "0.1.0".to_string(),
+                latest_version: Some("v0.1.0".to_string()),
+                release_url: None,
+                message: "after panic".to_string(),
+                retry_after_secs: None,
+            });
+        assert_eq!(r_after.status, "up_to_date");
+        assert_eq!(r_after.message, "after panic");
     }
 }
