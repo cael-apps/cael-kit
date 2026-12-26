@@ -26,3 +26,9 @@ wry = "0.58"
 webview2-com = "0.39"
 windows = "0.62"
 tempfile = "3"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
