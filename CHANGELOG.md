@@ -5,6 +5,11 @@ All notable changes to `cael-kit` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-12-25
+
+### Changed
+- **`cael-ui` Standardized About Modal Footer:** Defaulted the About dialog license footer to `MIT License · Offline & zero telemetry.` with an inline link to the official OSI MIT License (`https://opensource.org/license/mit`), routed through the app's safe external-link confirmation handler. Hidden the separate `License` action button by default (opt-in via `showLicenseButton: true`).
+
 ## [0.2.0] - 2026-12-25
 
 ### Added

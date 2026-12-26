@@ -727,12 +727,14 @@
       return div;
     });
     aboutState = opts;
+    const OFFICIAL_MIT_LICENSE_URL = "https://opensource.org/license/mit";
     const name = String(opts.name || "CaelApp");
     const ver = String(opts.version || "0.1.0");
     const desc = String(opts.description || "");
-    const credits = String(opts.credits || "Licensed under MIT.");
     const repoUrl = isSafeExternalUrl(opts.repoUrl) ? opts.repoUrl.trim() : "";
-    const licenseUrl = isSafeExternalUrl(opts.licenseUrl) ? opts.licenseUrl.trim() : "";
+    const licenseUrl = isSafeExternalUrl(opts.licenseUrl)
+      ? opts.licenseUrl.trim()
+      : OFFICIAL_MIT_LICENSE_URL;
     const iconUrl = isSafeIconUrl(opts.iconUrl) ? opts.iconUrl.trim() : "";
     const hasUpdater = typeof opts.onCheckUpdates === "function";
 
@@ -743,9 +745,14 @@
     const repoBtnHtml = repoUrl
       ? '<button class="about-btn" id="btn-about-repo" type="button">GitHub Repository</button>'
       : "";
-    const licenseBtnHtml = licenseUrl
-      ? '<button class="about-btn" id="btn-about-license" type="button">License</button>'
-      : "";
+    const licenseBtnHtml =
+      opts.showLicenseButton === true && licenseUrl
+        ? '<button class="about-btn" id="btn-about-license" type="button">License</button>'
+        : "";
+    const creditsHtml =
+      typeof opts.credits === "string" && opts.credits.trim().length > 0
+        ? escapeHtml(opts.credits)
+        : `<a class="about-license-link" id="link-about-license" href="${escapeHtml(licenseUrl)}">MIT License</a> · Offline &amp; zero telemetry.`;
 
     modal.classList.add("cael-modal-backdrop");
     modal.setAttribute("role", "dialog");
@@ -768,7 +775,7 @@
           ${licenseBtnHtml}
         </div>
         <div class="about-update-status hidden" id="about-update-status" role="status" aria-atomic="true"></div>
-        <div class="about-credits">${escapeHtml(credits)}</div>
+        <div class="about-credits">${creditsHtml}</div>
       </div>
     `;
     modal.classList.remove("hidden");
@@ -788,6 +795,10 @@
     modal.querySelector("#about-close")?.addEventListener("click", () => closeAboutModal(true));
     modal.querySelector("#btn-about-repo")?.addEventListener("click", () => openUrl(repoUrl));
     modal.querySelector("#btn-about-license")?.addEventListener("click", () => openUrl(licenseUrl));
+    modal.querySelector("#link-about-license")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      openUrl(licenseUrl);
+    });
     modal.querySelector("#btn-check-updates")?.addEventListener("click", () => {
       const btn = modal.querySelector("#btn-check-updates");
       const statusBox = modal.querySelector("#about-update-status");
