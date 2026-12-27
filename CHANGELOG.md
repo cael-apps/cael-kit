@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-27
+
+### Added
+- **Shared Playwright UI Conformance Suite (`scripts/ci/cael_ui_conformance.py`, `ui-test/`):**
+  - Added reusable stdlib-first conformance module (`LocalAssetServer`, `UiConformanceSession`, locale chain merging, raw-key leak and BiDi detectors, and shared assertions for 47 locales, RTL/LTR isolation, CLDR plurals, 12 themes, Atkinson/drop-in fonts, focus traps, `forced-colors`, and `prefers-reduced-motion`).
+  - Added Tier 1 fixture shell (`ui-test/fixture.{html,js}`) and runner (`ui-test/run_ui_test.py`) wired into Forgejo CI as a deduplicated `ui` job with failure screenshot uploads.
+
+### Fixed
+- **Modal Focus Trap (`cael-ui/assets/chrome.js`):** Excluded elements with `tabIndex < 0` (such as Command Palette `role="option"` buttons with `tabindex="-1"`) from `getFocusableElements()` so `Tab` and `Shift+Tab` stay trapped inside `#palette-modal` and other modals instead of escaping to browser chrome.
+
 ## [0.6.0] - 2026-12-27
 
 ### Added

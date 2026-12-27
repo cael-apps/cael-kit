@@ -44,7 +44,7 @@ jobs:
           version: "2.6.12"
 
       - name: Lint frontend assets with Biome
-        run: biome lint crates/cael-ui/assets/base-tokens.css crates/cael-ui/assets/fonts.css crates/cael-ui/assets/chrome.css crates/cael-ui/assets/chrome.js crates/cael-ui/assets/i18n.js crates/cael-core/themes
+        run: biome lint crates/cael-ui/assets/base-tokens.css crates/cael-ui/assets/fonts.css crates/cael-ui/assets/chrome.css crates/cael-ui/assets/chrome.js crates/cael-ui/assets/i18n.js crates/cael-core/themes ui-test/fixture.js
 
   check-and-test-linux:
     runs-on: ubuntu-latest

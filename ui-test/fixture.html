@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-US" dir="ltr" data-theme="light" data-theme-mode="system" data-contrast="standard" data-backdrop-blur="off">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-caelkit-ui-test'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CaelKit UI Conformance Fixture</title>
+  <link rel="stylesheet" href="/cael/base-tokens.css">
+  <link rel="stylesheet" href="/cael/fonts.css">
+  <link rel="stylesheet" href="/cael/chrome.css">
+  <style id="cael-theme-css"></style>
+  <style>
+    body, #toolbar, #tab-bar, #status-bar {
+      font-family: var(--ui-font);
+    }
+    #main-content {
+      flex: 1 1 auto;
+      overflow: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    #content-pane {
+      font-family: var(--content-font);
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+    }
+    #code-sample {
+      font-family: var(--code-font);
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+    }
+    #tech-pane {
+      font-family: var(--code-font);
+      background: var(--code-bg);
+      border: 1px solid var(--border-muted);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+    }
+  </style>
+</head>
+<body>
+  <div id="app-root">
+    <a id="skip-link" class="skip-link" href="#main-content" data-i18n="common.a11y.skip_to_content">Skip to content</a>
+    <header id="toolbar"></header>
+    <div id="tab-bar" role="tablist"></div>
+    <main id="main-content" tabindex="-1">
+      <div id="content-pane">
+        <p id="content-sample">Atkinson Hyperlegible reading sample.</p>
+        <p><code id="code-sample">fn main() { println!("01lI O0"); }</code></p>
+      </div>
+      <div id="tech-pane" dir="ltr" class="cael-ltr-isolate">0x7FF6A1001234 -> /cael/fonts/AtkinsonHyperlegibleNext-Variable.woff2</div>
+      <div>
+        <button id="btn-open-alert" class="about-btn" type="button">Open Alert</button>
+        <span id="dir-icon-sample" class="cael-ltr-isolate">v0.6.1</span>
+        <span id="dir-arrow-sample" aria-hidden="true"></span>
+      </div>
+    </main>
+    <footer id="status-bar"></footer>
+  </div>
+  <div id="sr-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="popover-root"></div>
+  <div id="context-menu" class="cael-popover hidden" role="menu" aria-label="Context menu"></div>
+  <div id="about-modal" class="cael-modal-backdrop hidden" aria-modal="true" role="dialog" aria-labelledby="about-modal-title"></div>
+  <div id="prefs-modal" class="cael-modal-backdrop hidden" aria-modal="true" role="dialog" aria-labelledby="prefs-modal-title"></div>
+  <div id="palette-modal" class="cael-modal-backdrop hidden" aria-modal="true" role="dialog" aria-label="Command Palette"></div>
+  <div id="app-dialog-modal" class="cael-modal-backdrop hidden" aria-modal="true" role="dialog" aria-labelledby="app-dialog-title"></div>
+  <script nonce="caelkit-ui-test" src="/cael/i18n.js"></script>
+  <script nonce="caelkit-ui-test" src="/cael/chrome.js"></script>
+  <script nonce="caelkit-ui-test" src="/fixture.js"></script>
+</body>
+</html>

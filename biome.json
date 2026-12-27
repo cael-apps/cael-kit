@@ -5,7 +5,8 @@
     "includes": [
       "crates/cael-ui/assets/*.js",
       "crates/cael-ui/assets/*.css",
-      "crates/cael-core/themes/*.css"
+      "crates/cael-core/themes/*.css",
+      "ui-test/*.js"
     ]
   },
   "formatter": {
