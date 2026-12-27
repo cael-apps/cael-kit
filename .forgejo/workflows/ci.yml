@@ -132,7 +132,8 @@ jobs:
           # Skip tests that fail only under Wine because Wine handles Windows symlinks
           # and very deep folders differently; these pass on real Windows on GitHub.
           cargo test --workspace --target x86_64-pc-windows-gnu -- \
-            --skip hostile_symlinks_and_unc_targets_blocked
+            --skip hostile_symlinks_and_unc_targets_blocked \
+            --skip test_ensure_safe_dir_rejects_symlinks_in_tail_and_leaf
 
   ui:
     name: ui
@@ -150,7 +151,7 @@ jobs:
         if: env.ALREADY_PASSED != '1'
         run: |
           DEBIAN_FRONTEND=noninteractive apt-get update -q
-          DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends python3-pip
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends python3-pip libatomic1 ca-certificates
           python3 -m pip install --break-system-packages --quiet playwright
           python3 -m playwright install --with-deps chromium
 
