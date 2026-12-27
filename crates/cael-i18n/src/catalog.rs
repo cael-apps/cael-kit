@@ -97,17 +97,16 @@ pub fn parse_and_sanitize_catalog(bytes: &[u8], fallback_tag: &str) -> Result<Ra
 
     meta.code = if meta.code.trim().is_empty() {
         sanitize_locale_tag(fallback_tag)
-            .ok_or_else(|| format!("invalid fallback locale tag: '{fallback_tag}'"))?
+            .ok_or_else(|| "invalid fallback locale tag".to_string())?
     } else {
-        sanitize_locale_tag(&meta.code)
-            .ok_or_else(|| format!("invalid '_meta.code': '{}'", meta.code))?
+        sanitize_locale_tag(&meta.code).ok_or_else(|| "invalid '_meta.code'".to_string())?
     };
     meta.name = sanitize_value_string(&meta.name, "_meta.name")?;
     meta.native_name = sanitize_value_string(&meta.native_name, "_meta.native_name")?;
     meta.fallback = match meta.fallback.take() {
-        Some(fb) if !fb.trim().is_empty() => Some(
-            sanitize_locale_tag(&fb).ok_or_else(|| format!("invalid '_meta.fallback': '{fb}'"))?,
-        ),
+        Some(fb) if !fb.trim().is_empty() => {
+            Some(sanitize_locale_tag(&fb).ok_or_else(|| "invalid '_meta.fallback'".to_string())?)
+        }
         _ => None,
     };
 
@@ -210,6 +209,46 @@ mod tests {
             "en-US"
         )
         .is_err());
+    }
+
+    #[test]
+    fn test_parse_catalog_invalid_tags_omit_untrusted_text() {
+        let hostile_payload = format!("\u{202E}\x1b[31mEVIL{}", "x".repeat(500));
+        let assert_safe_err = |err: String| {
+            assert!(
+                !err.chars().any(is_unsafe_bidi_control),
+                "error leaked unsafe BiDi control: {err:?}"
+            );
+            assert!(
+                !err.chars().any(char::is_control),
+                "error leaked control character: {err:?}"
+            );
+            assert!(
+                err.len() <= 64,
+                "error unexpectedly long ({} bytes)",
+                err.len()
+            );
+            assert!(!err.contains("EVIL"), "error echoed untrusted payload");
+        };
+
+        // Invalid fallback_tag (when _meta.code is absent)
+        let err = parse_and_sanitize_catalog(b"{}", &hostile_payload).unwrap_err();
+        assert_safe_err(err);
+
+        // Invalid _meta.code
+        let bad_code = serde_json::json!({ "_meta": { "code": hostile_payload } })
+            .to_string()
+            .into_bytes();
+        let err = parse_and_sanitize_catalog(&bad_code, "en-US").unwrap_err();
+        assert_safe_err(err);
+
+        // Invalid _meta.fallback
+        let bad_fb =
+            serde_json::json!({ "_meta": { "code": "fr-FR", "fallback": hostile_payload } })
+                .to_string()
+                .into_bytes();
+        let err = parse_and_sanitize_catalog(&bad_fb, "en-US").unwrap_err();
+        assert_safe_err(err);
     }
 
     #[test]
