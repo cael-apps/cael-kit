@@ -1,3 +1,4 @@
+use cael_core::i18n::{build_boot_payload, load_dropin_dir, BUILTIN_COMMON_LOCALES};
 use cael_core::storage::{
     atomic_write_text, compute_fingerprint, read_text_file_detailed, LineEnding,
 };
@@ -18,7 +19,8 @@ use cael_shell::dialog::{AppDialogSpec, PendingDialogGuard};
 use cael_shell::webview::custom_protocol_origin;
 use cael_shell::window::WindowGeometry;
 use cael_ui::{
-    get_asset, render_html_root_attrs, render_shared_overlays_html, render_skip_link_html,
+    get_asset, render_html_root_attrs, render_html_root_attrs_with_locale,
+    render_shared_overlays_html, render_shared_overlays_html_i18n, render_skip_link_html,
     render_sr_announcer_html,
 };
 use serde::{Deserialize, Serialize};
@@ -559,4 +561,70 @@ fn acceptance_wave1_app_meta_paths_and_windows_assoc_seams() {
         unregister_desktop_entry_in(tmp.path(), &meta).unwrap();
         assert!(!is_desktop_entry_registered_in(tmp.path(), &meta));
     }
+}
+
+#[test]
+fn acceptance_i18n_boot_payload_escapes_xss_and_bidi() {
+    let tmp = TempDir::new().unwrap();
+    let app_locales = tmp.path().join("locales");
+    std::fs::create_dir_all(&app_locales).unwrap();
+
+    let hostile_catalog = serde_json::json!({
+        "_meta": {
+            "code": "ar",
+            "name": "Arabic <img src=x onerror=alert(1)> \u{202E}",
+            "nativeName": "العربية </script>\u{202E}",
+            "dir": "rtl"
+        },
+        "strings": {
+            "common.status.ready": "<img src=x onerror=alert(1)></script>\u{202E}Ready"
+        }
+    });
+    std::fs::write(
+        app_locales.join("ar.json"),
+        serde_json::to_string(&hostile_catalog).unwrap(),
+    )
+    .unwrap();
+
+    let (app_dropins, warnings) = load_dropin_dir(&app_locales, "app-dropin");
+    let shared_dropins = BTreeMap::new();
+    let payload = build_boot_payload(
+        &CAEL_JSON_META,
+        "ar",
+        "en-US",
+        &[],
+        BUILTIN_COMMON_LOCALES,
+        &app_dropins,
+        &shared_dropins,
+        warnings,
+    );
+
+    let safe = safe_json_for_script_tag(&payload);
+    assert!(!safe.to_ascii_lowercase().contains("</script>"));
+    assert!(!safe.contains('<'));
+    assert!(!safe.contains('>'));
+    assert!(!safe.contains('\u{202E}'));
+    assert!(!contains_bidi_control(&safe));
+
+    let parsed: serde_json::Value = serde_json::from_str(&safe).unwrap();
+    let ready = parsed["strings"]["common.status.ready"].as_str().unwrap();
+    assert!(!ready.contains('\u{202E}'));
+    assert!(ready.contains("Ready"));
+
+    let root_attrs = render_html_root_attrs_with_locale(
+        &payload.active_locale,
+        payload.dir.as_str(),
+        "dark",
+        "system",
+        false,
+        false,
+    );
+    assert!(root_attrs.starts_with("lang=\"ar\" dir=\"rtl\" "));
+
+    let overlays = render_shared_overlays_html_i18n(
+        "<img src=x onerror=alert(1)>",
+        "</script><script>alert(1)</script>",
+    );
+    assert!(!overlays.contains("<img"));
+    assert!(!overlays.contains("</script>"));
 }

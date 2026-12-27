@@ -16,6 +16,9 @@ pub const CHROME_CSS: &str = include_str!("../assets/chrome.css");
 /// Shared vanilla JS UI chrome (`window.CaelUI`).
 pub const CHROME_JS: &str = include_str!("../assets/chrome.js");
 
+/// Shared vanilla JS localization runtime (`window.CaelI18n`).
+pub const I18N_JS: &str = include_str!("../assets/i18n.js");
+
 /// Look up an embedded shared UI asset by custom-protocol request path.
 pub fn get_asset(path: &str) -> Option<Asset> {
     let clean = path.split('?').next().unwrap_or(path);
@@ -30,6 +33,10 @@ pub fn get_asset(path: &str) -> Option<Asset> {
         }),
         "/cael/chrome.js" => Some(Asset {
             bytes: CHROME_JS.as_bytes(),
+            mime: "application/javascript; charset=utf-8",
+        }),
+        "/cael/i18n.js" => Some(Asset {
+            bytes: I18N_JS.as_bytes(),
             mime: "application/javascript; charset=utf-8",
         }),
         _ => None,
@@ -78,6 +85,45 @@ pub fn render_shared_overlays_html() -> &'static str {
     )
 }
 
+/// Render the shared overlay and modal mount containers with localized ARIA labels.
+pub fn render_shared_overlays_html_i18n(context_menu_label: &str, palette_label: &str) -> String {
+    let ctx_raw = if context_menu_label.trim().is_empty() {
+        "Context menu"
+    } else {
+        context_menu_label
+    };
+    let pal_raw = if palette_label.trim().is_empty() {
+        "Command Palette"
+    } else {
+        palette_label
+    };
+    let ctx_escaped = escape_html_attr_or_text(ctx_raw);
+    let pal_escaped = escape_html_attr_or_text(pal_raw);
+    format!(
+        "<div id=\"popover-root\"></div>\n\
+         <div id=\"context-menu\" class=\"cael-popover hidden\" role=\"menu\" aria-label=\"{ctx_escaped}\"></div>\n\
+         <div id=\"about-modal\" class=\"cael-modal-backdrop hidden\" aria-modal=\"true\" role=\"dialog\" aria-labelledby=\"about-modal-title\"></div>\n\
+         <div id=\"prefs-modal\" class=\"cael-modal-backdrop hidden\" aria-modal=\"true\" role=\"dialog\" aria-labelledby=\"prefs-modal-title\"></div>\n\
+         <div id=\"palette-modal\" class=\"cael-modal-backdrop hidden\" aria-modal=\"true\" role=\"dialog\" aria-label=\"{pal_escaped}\"></div>\n\
+         <div id=\"app-dialog-modal\" class=\"cael-modal-backdrop hidden\" aria-modal=\"true\" role=\"dialog\" aria-labelledby=\"app-dialog-title\"></div>"
+    )
+}
+
+fn sanitize_html_lang_attr(lang: &str) -> &str {
+    let trimmed = lang.trim();
+    if trimmed.is_empty() || trimmed.len() > 35 {
+        return "en-US";
+    }
+    let valid_subtags = trimmed
+        .split('-')
+        .all(|sub| !sub.is_empty() && sub.bytes().all(|b| b.is_ascii_alphanumeric()));
+    if valid_subtags {
+        trimmed
+    } else {
+        "en-US"
+    }
+}
+
 /// Render the `<html>` root attribute string for theme, contrast, and backdrop blur settings.
 pub fn render_html_root_attrs(
     effective_theme: &str,
@@ -91,6 +137,30 @@ pub fn render_html_root_attrs(
     let blur = if backdrop_blur { "on" } else { "off" };
     format!(
         "lang=\"en\" data-theme=\"{eff}\" data-theme-mode=\"{mode}\" data-contrast=\"{contrast}\" data-backdrop-blur=\"{blur}\""
+    )
+}
+
+/// Render the `<html>` root attribute string with sanitized `lang` and clamped `dir` (`"ltr"` | `"rtl"`).
+pub fn render_html_root_attrs_with_locale(
+    lang: &str,
+    dir: &str,
+    effective_theme: &str,
+    theme_mode: &str,
+    boost_contrast: bool,
+    backdrop_blur: bool,
+) -> String {
+    let safe_lang = sanitize_html_lang_attr(lang);
+    let safe_dir = if dir.trim().eq_ignore_ascii_case("rtl") {
+        "rtl"
+    } else {
+        "ltr"
+    };
+    let eff = escape_html_attr_or_text(effective_theme);
+    let mode = escape_html_attr_or_text(theme_mode);
+    let contrast = if boost_contrast { "high" } else { "standard" };
+    let blur = if backdrop_blur { "on" } else { "off" };
+    format!(
+        "lang=\"{safe_lang}\" dir=\"{safe_dir}\" data-theme=\"{eff}\" data-theme-mode=\"{mode}\" data-contrast=\"{contrast}\" data-backdrop-blur=\"{blur}\""
     )
 }
 
@@ -123,12 +193,100 @@ mod tests {
             "renderStandardToolbar",
             "renderStandardStatusBar",
             "spinIconButton",
+            "buildLanguagePrefsCategory",
         ] {
             assert!(js_str.contains(sym), "missing chrome.js export {sym}");
         }
 
+        let i18n = get_asset("/cael/i18n.js?v=1").expect("i18n.js missing");
+        assert_eq!(i18n.mime, "application/javascript; charset=utf-8");
+        assert_eq!(i18n.bytes, I18N_JS.as_bytes());
+        let i18n_str = std::str::from_utf8(i18n.bytes).unwrap();
+        assert!(i18n_str.contains("window.CaelI18n"));
+        for sym in [
+            "init",
+            "t",
+            "formatNumber",
+            "formatPercent",
+            "formatDate",
+            "formatBytes",
+            "formatCurrency",
+            "applyDom",
+            "getLocale",
+            "getDir",
+            "onChange",
+        ] {
+            assert!(i18n_str.contains(sym), "missing i18n.js export {sym}");
+        }
+
         assert!(get_asset("/cael/unknown.js").is_none());
         assert!(get_asset("/viewer.js").is_none());
+    }
+
+    #[test]
+    fn test_render_html_root_attrs_with_locale_clamps_dir_and_lang() {
+        let rtl = render_html_root_attrs_with_locale("ar", "rtl", "dark", "system", true, false);
+        assert_eq!(
+            rtl,
+            "lang=\"ar\" dir=\"rtl\" data-theme=\"dark\" data-theme-mode=\"system\" data-contrast=\"high\" data-backdrop-blur=\"off\""
+        );
+
+        let rtl_upper =
+            render_html_root_attrs_with_locale("he-IL", "RTL", "light", "light", false, true);
+        assert!(rtl_upper.starts_with("lang=\"he-IL\" dir=\"rtl\" "));
+
+        let hostile = render_html_root_attrs_with_locale(
+            "en\"><script>",
+            "rtl\" onclick=\"alert(1)",
+            "dark",
+            "system",
+            false,
+            false,
+        );
+        assert!(hostile.starts_with("lang=\"en-US\" dir=\"ltr\" "));
+        assert!(!hostile.contains("<script>"));
+        assert!(!hostile.contains("onclick=\"alert"));
+
+        let bad_lang_cases = [
+            "",
+            "   ",
+            "-en",
+            "en-",
+            "en--US",
+            "ar\u{202E}",
+            &"a".repeat(36),
+        ];
+        for bad in bad_lang_cases {
+            let attrs =
+                render_html_root_attrs_with_locale(bad, "ltr", "dark", "dark", false, false);
+            assert!(
+                attrs.starts_with("lang=\"en-US\" dir=\"ltr\" "),
+                "expected fallback for bad lang {bad:?}, got {attrs}"
+            );
+        }
+    }
+
+    #[test]
+    fn test_render_shared_overlays_html_i18n_escapes_labels() {
+        let html = render_shared_overlays_html_i18n("Context \"<menu>&", "Command 'Palette</div >");
+        assert!(html.contains("aria-label=\"Context &quot;&lt;menu&gt;&amp;\""));
+        assert!(html.contains("aria-label=\"Command &#39;Palette&lt;/div &gt;\""));
+        assert!(!html.contains("<menu>"));
+        assert!(!html.contains("</div >"));
+        for id in [
+            "popover-root",
+            "context-menu",
+            "about-modal",
+            "prefs-modal",
+            "palette-modal",
+            "app-dialog-modal",
+        ] {
+            assert!(html.contains(&format!("id=\"{id}\"")));
+        }
+
+        let fallback = render_shared_overlays_html_i18n("   ", "");
+        assert!(fallback.contains("aria-label=\"Context menu\""));
+        assert!(fallback.contains("aria-label=\"Command Palette\""));
     }
 
     #[test]

@@ -53,6 +53,20 @@
       .replace(/'/g, "&#39;");
   }
 
+  function tr(key, fallback, vars) {
+    const i18n = window.CaelI18n;
+    if (i18n && typeof i18n.t === "function") {
+      const val = i18n.t(key, vars);
+      if (typeof val === "string" && val !== key) return val;
+    }
+    if (typeof fallback === "string" && vars && typeof vars === "object") {
+      return fallback.replace(/\{([A-Za-z0-9_]+)\}/g, (match, name) =>
+        Object.hasOwn(vars, name) ? String(vars[name]) : match,
+      );
+    }
+    return fallback;
+  }
+
   function safeInt(val, fallback = 0) {
     const n = Math.trunc(Number(val));
     return Number.isFinite(n) ? n : fallback;
@@ -468,7 +482,7 @@
     const rawButtons =
       Array.isArray(spec.buttons) && spec.buttons.length > 0
         ? spec.buttons
-        : [{ id: "ok", label: "Close", variant: "primary" }];
+        : [{ id: "ok", label: tr("common.dialog.close", "Close"), variant: "primary" }];
     const defaultFocusId = String(spec.default_focus_id || rawButtons[0].id || "ok");
     activeAppDialogId = incomingId;
     activeAppDialogCancelId = String(spec.cancel_id || "cancel");
@@ -478,7 +492,7 @@
     const buttonsHtml = rawButtons
       .map((btn) => {
         const choiceId = String(btn.id || "ok");
-        const label = String(btn.label || "Close");
+        const label = String(btn.label || tr("common.dialog.close", "Close"));
         const cls =
           btn.variant === "primary"
             ? "about-btn about-btn-primary"
@@ -494,6 +508,8 @@
     const detailHtml = detailText
       ? `<div class="cael-dialog-detail app-dialog-detail" tabindex="0">${escapeHtml(detailText)}</div>`
       : "";
+    const closeDialogLabel = tr("common.a11y.close_dialog", "Close dialog");
+    const defaultNoticeTitle = tr("common.dialog.notice_title", "Notice");
 
     modal.classList.add("cael-modal-backdrop");
     modal.setAttribute("role", level === "error" || level === "warning" ? "alertdialog" : "dialog");
@@ -505,9 +521,9 @@
         <div class="app-dialog-header">
           <div class="app-dialog-title-wrap">
             <span class="app-dialog-icon level-${level}" aria-hidden="true">${iconSvg}</span>
-            <h2 id="app-dialog-title">${escapeHtml(spec.title || "Notice")}</h2>
+            <h2 id="app-dialog-title">${escapeHtml(spec.title || defaultNoticeTitle)}</h2>
           </div>
-          <button class="tb-btn" id="app-dialog-close" type="button" title="Close (Esc)" aria-label="Close dialog">✕</button>
+          <button class="tb-btn" id="app-dialog-close" type="button" title="${escapeHtml(closeDialogLabel)} (Esc)" aria-label="${escapeHtml(closeDialogLabel)}">✕</button>
         </div>
         <p class="app-dialog-message" id="app-dialog-message">${escapeHtml(spec.message || "")}</p>
         ${detailHtml}
@@ -547,8 +563,14 @@
       }
     };
     pushIfPresent("appearance");
+    pushIfPresent("language");
     list.forEach((c) => {
-      if (c.id !== "appearance" && !CANONICAL_PREFS_TRAILING.includes(c.id) && !used.has(c.id)) {
+      if (
+        c.id !== "appearance" &&
+        c.id !== "language" &&
+        !CANONICAL_PREFS_TRAILING.includes(c.id) &&
+        !used.has(c.id)
+      ) {
         used.add(c.id);
         ordered.push(c);
       }
@@ -557,6 +579,275 @@
       pushIfPresent(id);
     });
     return ordered;
+  }
+
+  function resolveLocaleNativeName(availableLocales, code) {
+    if (!code) return "";
+    const target = String(code).toLowerCase();
+    const exact = availableLocales.find(
+      (entry) => entry && typeof entry.code === "string" && entry.code.toLowerCase() === target,
+    );
+    if (exact) return String(exact.native_name || exact.name || exact.code);
+    const base = target.split("-")[0];
+    if (base) {
+      const prefix = availableLocales.find(
+        (entry) =>
+          entry &&
+          typeof entry.code === "string" &&
+          entry.code.toLowerCase().split("-")[0] === base,
+      );
+      if (prefix) return String(prefix.native_name || prefix.name || prefix.code);
+    }
+    return String(code);
+  }
+
+  function buildLanguagePrefsCategory(opts = {}) {
+    return {
+      id: "language",
+      label: tr("common.prefs.language.tab", "Language"),
+      render: (panel) => {
+        const i18nPayload = window.CaelI18n?.getPayload?.() || {};
+        const configLanguage = String(
+          opts.configLanguage ?? i18nPayload.config_language ?? "system",
+        );
+        const activeLocale = String(
+          opts.activeLocale ??
+            i18nPayload.active_locale ??
+            window.CaelI18n?.getLocale?.() ??
+            "en-US",
+        );
+        const systemLocale = String(opts.systemLocale ?? i18nPayload.system_locale ?? "en-US");
+        const availableLocales = Array.isArray(opts.availableLocales)
+          ? opts.availableLocales
+          : Array.isArray(i18nPayload.available_locales)
+            ? i18nPayload.available_locales
+            : [];
+        const localesDirDisplay = String(
+          opts.localesDirDisplay ?? i18nPayload.locales_dir_display ?? "",
+        );
+        const sharedLocalesDirDisplay = String(
+          opts.sharedLocalesDirDisplay ?? i18nPayload.shared_locales_dir_display ?? "",
+        );
+        const loadWarnings = Array.isArray(opts.loadWarnings)
+          ? opts.loadWarnings
+          : Array.isArray(i18nPayload.load_warnings)
+            ? i18nPayload.load_warnings
+            : [];
+
+        panel.textContent = "";
+
+        const heading = document.createElement("h3");
+        heading.className = "prefs-section-title";
+        heading.textContent = tr("common.prefs.language.heading", "Language");
+        panel.appendChild(heading);
+
+        const row = document.createElement("div");
+        row.className = "prefs-row";
+
+        const label = document.createElement("label");
+        label.className = "prefs-row-label";
+        label.setAttribute("for", "pref-language-select");
+        label.textContent = tr("common.prefs.language.label", "Display language");
+        row.appendChild(label);
+
+        const select = document.createElement("select");
+        select.id = "pref-language-select";
+        select.className = "pop-select";
+        select.setAttribute("data-pref-language", "select");
+
+        const resolvedSystemName = resolveLocaleNativeName(availableLocales, systemLocale);
+        const sysOpt = document.createElement("option");
+        sysOpt.value = "system";
+        sysOpt.textContent = tr(
+          "common.prefs.language.system_default",
+          "System default ({locale})",
+          { locale: resolvedSystemName },
+        );
+        select.appendChild(sysOpt);
+
+        availableLocales.forEach((entry) => {
+          if (!entry || typeof entry.code !== "string") return;
+          const opt = document.createElement("option");
+          opt.value = entry.code;
+          const nativeName = String(entry.native_name || entry.name || entry.code);
+          let suffix = "";
+          if (entry.source === "custom") {
+            suffix = ` (${tr("common.prefs.language.badge_custom", "Custom")})`;
+          } else if (entry.source === "modified") {
+            suffix = ` (${tr("common.prefs.language.badge_modified", "Modified")})`;
+          }
+          opt.textContent = `${nativeName}${suffix}`;
+          select.appendChild(opt);
+        });
+
+        const hasMatch = Array.from(select.options).some(
+          (opt) => opt.value.toLowerCase() === configLanguage.toLowerCase(),
+        );
+        if (hasMatch) {
+          const exactOpt = Array.from(select.options).find(
+            (opt) => opt.value.toLowerCase() === configLanguage.toLowerCase(),
+          );
+          select.value = exactOpt ? exactOpt.value : "system";
+        } else {
+          select.value = "system";
+        }
+        row.appendChild(select);
+
+        const desc = document.createElement("p");
+        desc.className = "prefs-desc";
+        desc.textContent = tr(
+          "common.prefs.language.description",
+          "Changes apply across windows after reloading. Drop customized .json catalogs into your locales folder to override or add languages.",
+        );
+        row.appendChild(desc);
+
+        if (localesDirDisplay) {
+          const dirWrap = document.createElement("div");
+          dirWrap.className = "prefs-desc";
+          const codeEl = document.createElement("code");
+          codeEl.className = "cael-ltr-isolate";
+          codeEl.textContent = localesDirDisplay;
+          dirWrap.appendChild(codeEl);
+          row.appendChild(dirWrap);
+        }
+
+        if (sharedLocalesDirDisplay && sharedLocalesDirDisplay !== localesDirDisplay) {
+          const sharedWrap = document.createElement("div");
+          sharedWrap.className = "prefs-desc";
+          const codeEl = document.createElement("code");
+          codeEl.className = "cael-ltr-isolate";
+          codeEl.textContent = sharedLocalesDirDisplay;
+          sharedWrap.appendChild(codeEl);
+          row.appendChild(sharedWrap);
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "prefs-actions-row";
+
+        const openFolderBtn = document.createElement("button");
+        openFolderBtn.id = "btn-lang-open-folder";
+        openFolderBtn.className = "about-btn";
+        openFolderBtn.type = "button";
+        openFolderBtn.setAttribute("data-pref-language", "open-folder");
+        openFolderBtn.textContent = tr("common.prefs.language.open_folder", "Open Locales Folder");
+        actions.appendChild(openFolderBtn);
+
+        const exportTemplateBtn = document.createElement("button");
+        exportTemplateBtn.id = "btn-lang-export-template";
+        exportTemplateBtn.className = "about-btn";
+        exportTemplateBtn.type = "button";
+        exportTemplateBtn.setAttribute("data-pref-language", "export-template");
+        exportTemplateBtn.textContent = tr(
+          "common.prefs.language.export_template",
+          "Export Translation Template…",
+        );
+        actions.appendChild(exportTemplateBtn);
+
+        const exportCurrentBtn = document.createElement("button");
+        exportCurrentBtn.id = "btn-lang-export-current";
+        exportCurrentBtn.className = "about-btn";
+        exportCurrentBtn.type = "button";
+        exportCurrentBtn.setAttribute("data-pref-language", "export-current");
+        exportCurrentBtn.textContent = tr(
+          "common.prefs.language.export_current",
+          "Export Current Locale…",
+        );
+        actions.appendChild(exportCurrentBtn);
+
+        const reloadBtn = document.createElement("button");
+        reloadBtn.id = "btn-lang-reload";
+        reloadBtn.className = "about-btn";
+        reloadBtn.type = "button";
+        reloadBtn.setAttribute("data-pref-language", "reload");
+        reloadBtn.textContent = tr("common.prefs.language.reload", "Reload Locales");
+        actions.appendChild(reloadBtn);
+
+        row.appendChild(actions);
+
+        const status = document.createElement("div");
+        status.id = "pref-language-status";
+        status.className = "prefs-notice";
+        status.setAttribute("role", "status");
+        status.setAttribute("aria-live", "polite");
+        row.appendChild(status);
+
+        if (loadWarnings.length > 0) {
+          const warnBox = document.createElement("div");
+          warnBox.className = "prefs-notice warn";
+          warnBox.setAttribute("role", "status");
+          const warnTitle = document.createElement("strong");
+          warnTitle.textContent = tr("common.prefs.language.warnings_title", "Locale warnings");
+          warnBox.appendChild(warnTitle);
+          const list = document.createElement("ul");
+          loadWarnings.forEach((w) => {
+            if (!w || typeof w !== "object") return;
+            const li = document.createElement("li");
+            if (typeof w.file === "string" && w.file) {
+              const fileEl = document.createElement("span");
+              fileEl.className = "cael-ltr-isolate";
+              fileEl.textContent = w.file;
+              li.appendChild(fileEl);
+              li.appendChild(document.createTextNode(": "));
+            }
+            li.appendChild(document.createTextNode(String(w.message || "")));
+            list.appendChild(li);
+          });
+          warnBox.appendChild(list);
+          row.appendChild(warnBox);
+        }
+
+        panel.appendChild(row);
+
+        select.addEventListener("change", () => {
+          const nextLang = select.value || "system";
+          const selectedOption = select.options[select.selectedIndex];
+          const chosenLabel = selectedOption ? selectedOption.textContent : nextLang;
+          if (typeof opts.onChange === "function") {
+            opts.onChange(nextLang);
+          } else {
+            postIpcFallback("set_language", { language: nextLang });
+          }
+          status.textContent = tr(
+            "common.prefs.language.changed",
+            "Language updated to {language}.",
+            { language: chosenLabel },
+          );
+        });
+
+        openFolderBtn.addEventListener("click", () => {
+          if (typeof opts.onOpenFolder === "function") {
+            opts.onOpenFolder();
+          } else {
+            postIpcFallback("open_locales_folder", {});
+          }
+        });
+
+        exportTemplateBtn.addEventListener("click", () => {
+          if (typeof opts.onExportTemplate === "function") {
+            opts.onExportTemplate();
+          } else {
+            postIpcFallback("export_locale_template", { locale: "en-US" });
+          }
+        });
+
+        exportCurrentBtn.addEventListener("click", () => {
+          if (typeof opts.onExportCurrent === "function") {
+            opts.onExportCurrent(activeLocale);
+          } else {
+            postIpcFallback("export_current_locale", { locale: activeLocale });
+          }
+        });
+
+        reloadBtn.addEventListener("click", () => {
+          if (typeof opts.onReload === "function") {
+            opts.onReload();
+          } else {
+            postIpcFallback("reload_locales", {});
+          }
+          status.textContent = tr("common.prefs.language.reloaded", "Locales reloaded.");
+        });
+      },
+    };
   }
 
   function capturePrefsFocusSelector(modal) {
@@ -610,6 +901,10 @@
       })
       .join("");
 
+    const closePrefsLabel = tr("common.a11y.close_preferences", "Close preferences");
+    const prefSectionsLabel = tr("common.a11y.pref_sections", "Preference sections");
+    const defaultPrefsTitle = tr("common.prefs.title", "Preferences");
+
     modal.classList.add("cael-modal-backdrop");
     modal.setAttribute("role", "dialog");
     modal.setAttribute("aria-modal", "true");
@@ -617,11 +912,11 @@
     modal.innerHTML = `
       <div class="cael-modal-card prefs-card">
         <div class="prefs-header">
-          <h2 id="prefs-modal-title">${escapeHtml(prefsState.title || "Preferences")}</h2>
-          <button class="tb-btn" id="prefs-close" title="Close (Esc)" aria-label="Close preferences" type="button">✕</button>
+          <h2 id="prefs-modal-title">${escapeHtml(prefsState.title || defaultPrefsTitle)}</h2>
+          <button class="tb-btn" id="prefs-close" title="${escapeHtml(closePrefsLabel)} (Esc)" aria-label="${escapeHtml(closePrefsLabel)}" type="button">✕</button>
         </div>
         <div class="prefs-body">
-          <nav class="prefs-nav" aria-label="Preference sections">${navHtml}</nav>
+          <nav class="prefs-nav" aria-label="${escapeHtml(prefSectionsLabel)}">${navHtml}</nav>
           <div class="prefs-panel" id="prefs-panel"></div>
         </div>
       </div>
@@ -701,7 +996,7 @@
     const categories = orderPrefsCategories(opts.categories || []);
     const activeTab = opts.activeTab || (categories[0] ? categories[0].id : "appearance");
     prefsState = {
-      title: opts.title || "Preferences",
+      title: opts.title || tr("common.prefs.title", "Preferences"),
       categories,
       activeTab,
       onClose: opts.onClose,
@@ -724,14 +1019,16 @@
     if (updateCheckInFlight) {
       stopUpdateCooldownTimer();
       btn.disabled = true;
-      btn.textContent = "Checking…";
+      btn.textContent = tr("common.about.checking", "Checking…");
       return;
     }
     const remMs = updateCooldownUntil - Date.now();
     if (remMs > 0) {
       const remSecs = Math.ceil(remMs / 1000);
       btn.disabled = true;
-      btn.textContent = `Checked (wait ${remSecs}s)`;
+      btn.textContent = tr("common.about.checked_wait", "Checked (wait {seconds}s)", {
+        seconds: remSecs,
+      });
       if (!updateCooldownTimer) {
         updateCooldownTimer = setInterval(() => {
           const openModal = document.getElementById("about-modal");
@@ -746,7 +1043,7 @@
     }
     stopUpdateCooldownTimer();
     btn.disabled = false;
-    btn.textContent = "Check for Updates…";
+    btn.textContent = tr("common.about.check_updates", "Check for Updates…");
   }
 
   function renderUpdateStatus(modal, res) {
@@ -763,9 +1060,11 @@
 
     if (res.status === "update_available" && isSafeExternalUrl(res.release_url)) {
       const relUrl = res.release_url.trim();
+      const availMsg = res.message || tr("common.about.update_available", "Update available.");
+      const viewReleaseLabel = tr("common.about.view_release", "View Release on GitHub");
       statusBox.innerHTML = `
-        <span>${escapeHtml(res.message || "Update available.")}</span>
-        <div><button class="about-btn about-btn-primary" id="btn-open-release" type="button">View Release on GitHub</button></div>
+        <span>${escapeHtml(availMsg)}</span>
+        <div><button class="about-btn about-btn-primary" id="btn-open-release" type="button">${escapeHtml(viewReleaseLabel)}</button></div>
       `;
       statusBox.querySelector("#btn-open-release")?.addEventListener("click", () => {
         if (aboutState && typeof aboutState.onOpenUrl === "function") {
@@ -775,7 +1074,8 @@
         }
       });
     } else {
-      statusBox.textContent = res.message || "Update check finished.";
+      statusBox.textContent =
+        res.message || tr("common.about.update_finished", "Update check finished.");
     }
   }
 
@@ -814,20 +1114,25 @@
     const hasUpdater = typeof opts.onCheckUpdates === "function";
 
     const iconHtml = iconUrl ? `<img class="about-icon" src="${escapeHtml(iconUrl)}" alt="">` : "";
+    const updateLabel = tr("common.about.check_updates", "Check for Updates…");
+    const repoLabel = tr("common.about.github_repo", "GitHub Repository");
+    const licenseLabel = tr("common.about.license", "License");
+    const mitLabel = tr("common.about.mit_license", "MIT License");
+    const closeAboutLabel = tr("common.a11y.close_about", "Close about dialog");
     const updateBtnHtml = hasUpdater
-      ? '<button class="about-btn about-btn-primary" id="btn-check-updates" type="button">Check for Updates…</button>'
+      ? `<button class="about-btn about-btn-primary" id="btn-check-updates" type="button">${escapeHtml(updateLabel)}</button>`
       : "";
     const repoBtnHtml = repoUrl
-      ? '<button class="about-btn" id="btn-about-repo" type="button">GitHub Repository</button>'
+      ? `<button class="about-btn" id="btn-about-repo" type="button">${escapeHtml(repoLabel)}</button>`
       : "";
     const licenseBtnHtml =
       opts.showLicenseButton === true && licenseUrl
-        ? '<button class="about-btn" id="btn-about-license" type="button">License</button>'
+        ? `<button class="about-btn" id="btn-about-license" type="button">${escapeHtml(licenseLabel)}</button>`
         : "";
     const creditsHtml =
       typeof opts.credits === "string" && opts.credits.trim().length > 0
         ? escapeHtml(opts.credits)
-        : `<a class="about-license-link" id="link-about-license" href="${escapeHtml(licenseUrl)}">MIT License</a>`;
+        : `<a class="about-license-link" id="link-about-license" href="${escapeHtml(licenseUrl)}">${escapeHtml(mitLabel)}</a>`;
 
     modal.classList.add("cael-modal-backdrop");
     modal.setAttribute("role", "dialog");
@@ -841,7 +1146,7 @@
             <h2 class="about-title" id="about-modal-title">${escapeHtml(name)}</h2>
             <span class="about-version">v${escapeHtml(ver)}</span>
           </div>
-          <button class="tb-btn" id="about-close" type="button" title="Close (Esc)" aria-label="Close about dialog">✕</button>
+          <button class="tb-btn" id="about-close" type="button" title="${escapeHtml(closeAboutLabel)} (Esc)" aria-label="${escapeHtml(closeAboutLabel)}">✕</button>
         </div>
         ${desc ? `<p class="about-desc">${escapeHtml(desc)}</p>` : ""}
         <div class="about-actions">
@@ -881,7 +1186,7 @@
       const statusBox = modal.querySelector("#about-update-status");
       if (statusBox) {
         statusBox.className = "about-update-status";
-        statusBox.textContent = "Checking GitHub Releases…";
+        statusBox.textContent = tr("common.about.checking_github", "Checking GitHub Releases…");
       }
       opts.onCheckUpdates();
     });
@@ -890,7 +1195,7 @@
       const statusBox = modal.querySelector("#about-update-status");
       if (statusBox) {
         statusBox.className = "about-update-status";
-        statusBox.textContent = "Checking GitHub Releases…";
+        statusBox.textContent = tr("common.about.checking_github", "Checking GitHub Releases…");
       }
     } else if (lastUpdateResult) {
       renderUpdateStatus(modal, lastUpdateResult);
@@ -1018,16 +1323,17 @@
     }
 
     if (items.length === 0) {
-      list.innerHTML = '<div class="palette-empty">No matching results.</div>';
+      list.innerHTML = `<div class="palette-empty">${escapeHtml(tr("common.palette.no_results", "No matching results."))}</div>`;
       input.removeAttribute("aria-activedescendant");
-      if (status) status.textContent = "No matching results";
+      if (status) status.textContent = tr("common.palette.no_results_status", "No matching results");
       return;
     }
 
+    const defaultCmdBadge = tr("common.palette.badge_cmd", "Cmd");
     list.innerHTML = items
       .map((item, idx) => {
         const selected = idx === paletteState.selectedIndex;
-        const badge = item.badge || "Cmd";
+        const badge = item.badge || defaultCmdBadge;
         return `<button class="palette-item ${selected ? "selected cael-active" : ""}" id="pal-opt-${idx}" type="button" role="option" tabindex="-1" aria-selected="${selected ? "true" : "false"}" data-pal-idx="${idx}">
           <span class="palette-item-main">
             <span class="palette-badge">${escapeHtml(badge)}</span>
@@ -1044,7 +1350,11 @@
       activeOpt.scrollIntoView({ block: "nearest" });
     }
     if (status) {
-      status.textContent = `${items.length} ${items.length === 1 ? "result" : "results"}`;
+      status.textContent = tr(
+        "common.palette.result_count",
+        items.length === 1 ? "{count} result" : "{count} results",
+        { count: items.length },
+      );
     }
 
     list.querySelectorAll(".palette-item").forEach((btn) => {
@@ -1084,24 +1394,26 @@
   }
 
   function openCommandPalette(provider, initialPrefix = "") {
+    const paletteLabel = tr("common.a11y.command_palette", "Command Palette");
+    const paletteResultsLabel = tr("common.a11y.command_palette_results", "Command palette results");
     const modal = ensureElement("palette-modal", () => {
       const div = document.createElement("div");
       div.className = "cael-modal-backdrop hidden";
       div.setAttribute("aria-modal", "true");
       div.setAttribute("role", "dialog");
-      div.setAttribute("aria-label", "Command Palette");
+      div.setAttribute("aria-label", paletteLabel);
       return div;
     });
     const placeholder =
       (provider && typeof provider === "object" && provider.placeholder) ||
-      "Type to search commands, themes, or headings…";
+      tr("common.palette.placeholder", "Type to search commands, themes, or headings…");
     const hints =
       provider && typeof provider === "object" && Array.isArray(provider.hints)
         ? provider.hints
         : [
-            { prefix: ">", label: "commands" },
-            { prefix: "@", label: "themes" },
-            { prefix: "#", label: "headings" },
+            { prefix: ">", label: tr("common.palette.hint_commands", "commands") },
+            { prefix: "@", label: tr("common.palette.hint_themes", "themes") },
+            { prefix: "#", label: tr("common.palette.hint_headings", "headings") },
           ];
     const hintsHtml = hints
       .map((h) => `<span><code>${escapeHtml(h.prefix)}</code> ${escapeHtml(h.label)}</span>`)
@@ -1116,14 +1428,14 @@
     modal.classList.add("cael-modal-backdrop");
     modal.setAttribute("role", "dialog");
     modal.setAttribute("aria-modal", "true");
-    modal.setAttribute("aria-label", "Command Palette");
+    modal.setAttribute("aria-label", paletteLabel);
     modal.innerHTML = `
       <div class="cael-modal-card palette-card">
         <div class="palette-input-wrap">
-          <input id="palette-input" type="text" placeholder="${escapeHtml(placeholder)}" value="${escapeHtml(initialPrefix)}" autocomplete="off" spellcheck="false" role="combobox" aria-label="Command palette" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
+          <input id="palette-input" type="text" placeholder="${escapeHtml(placeholder)}" value="${escapeHtml(initialPrefix)}" autocomplete="off" spellcheck="false" role="combobox" aria-label="${escapeHtml(paletteLabel)}" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
           <div class="palette-hint" aria-hidden="true">${hintsHtml}</div>
         </div>
-        <div class="palette-list" id="palette-list" role="listbox" aria-label="Command palette results"></div>
+        <div class="palette-list" id="palette-list" role="listbox" aria-label="${escapeHtml(paletteResultsLabel)}"></div>
         <div class="sr-only" id="palette-status" role="status" aria-live="polite" aria-atomic="true"></div>
       </div>
     `;
@@ -1664,8 +1976,8 @@
 
   // --- Shared Icons (canonical 16x16 currentColor SVGs from CaelMark) ---
   const ICONS = {
-    back: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06Z"/></svg>',
-    fwd: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg>',
+    back: '<svg class="cael-icon-directional" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06Z"/></svg>',
+    fwd: '<svg class="cael-icon-directional" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg>',
     reload: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z"/></svg>',
     toc: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm3.75-1.5a.75.75 0 0 0 0 1.5h8.5a.75.75 0 0 0 0-1.5h-8.5Zm0 5a.75.75 0 0 0 0 1.5h8.5a.75.75 0 0 0 0-1.5h-8.5Zm0 5a.75.75 0 0 0 0 1.5h8.5a.75.75 0 0 0 0-1.5h-8.5ZM3 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm-1 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>',
     code: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"/></svg>',
@@ -1674,7 +1986,7 @@
     search: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/></svg>',
     folder: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75ZM1.5 2.75a.25.25 0 0 1 .25-.25H5a.25.25 0 0 1 .2.1l.9 1.2c.33.44.85.7 1.4.7h6.75a.25.25 0 0 1 .25.25v8.5a.25.25 0 0 1-.25.25H1.75a.25.25 0 0 1-.25-.25V2.75Z"/></svg>',
     up: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.47 7.78a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0l4.25 4.25a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018L9 4.81v7.44a.75.75 0 0 1-1.5 0V4.81L4.53 7.78a.75.75 0 0 1-1.06 0Z"/></svg>',
-    chevronRight: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z"/></svg>',
+    chevronRight: '<svg class="cael-icon-directional" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z"/></svg>',
     chevronDown: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.78 5.22a.749.749 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.06 0L3.22 6.28a.749.749 0 1 1 1.06-1.06L8 8.939l3.72-3.719a.749.749 0 0 1 1.06 0Z"/></svg>',
     expandAll: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="m8.177.677 2.896 2.896a.25.25 0 0 1-.177.427H8.75v1.25a.75.75 0 0 1-1.5 0V4H5.104a.25.25 0 0 1-.177-.427L7.823.677a.25.25 0 0 1 .354 0ZM7.25 10.75a.75.75 0 0 1 1.5 0V12h2.146a.25.25 0 0 1 .177.427l-2.896 2.896a.25.25 0 0 1-.354 0l-2.896-2.896A.25.25 0 0 1 5.104 12H7.25v-1.25Zm-5-2a.75.75 0 0 0 0-1.5h-.5a.75.75 0 0 0 0 1.5h.5ZM6 8a.75.75 0 0 1-.75.75h-.5a.75.75 0 0 1 0-1.5h.5A.75.75 0 0 1 6 8Zm2.25.75a.75.75 0 0 0 0-1.5h-.5a.75.75 0 0 0 0 1.5h.5ZM12 8a.75.75 0 0 1-.75.75h-.5a.75.75 0 0 1 0-1.5h.5A.75.75 0 0 1 12 8Zm2.25.75a.75.75 0 0 0 0-1.5h-.5a.75.75 0 0 0 0 1.5h.5Z"/></svg>',
     collapseAll: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M9 1a.75.75 0 0 0-1.5 0v2.19L5.53 1.22a.75.75 0 0 0-1.06 1.06l3.25 3.25a.75.75 0 0 0 1.06 0l3.25-3.25a.75.75 0 0 0-1.06-1.06L9 3.19V1Zm-1.5 14a.75.75 0 0 0 1.5 0v-2.19l1.97 1.97a.75.75 0 1 0 1.06-1.06l-3.25-3.25a.75.75 0 0 0-1.06 0l-3.25 3.25a.75.75 0 0 0 1.06 1.06l1.97-1.97V15Z"/></svg>',
@@ -2130,7 +2442,11 @@
       const m = document.createElement("span");
       m.id = "sb-metrics";
       m.className = "sb-item sb-metrics sb-mono";
-      if (opts.metricsText) m.textContent = String(opts.metricsText);
+      if (opts.metricsText) {
+        m.textContent = String(opts.metricsText);
+      } else if (opts.defaultReady === true) {
+        m.textContent = tr("common.status.ready", "Ready");
+      }
       leftZone.appendChild(m);
     }
 
@@ -2189,6 +2505,7 @@
     closeAppDialog,
     openPrefsModal,
     closePrefsModal,
+    buildLanguagePrefsCategory,
     openAboutModal,
     setUpdateResult,
     closeAboutModal,
