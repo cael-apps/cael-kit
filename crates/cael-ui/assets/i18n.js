@@ -49,18 +49,33 @@
   }
 
   /**
-   * Single-pass `{var}` interpolation.
+   * Single-pass O(N) `{var}` interpolation matching `cael-i18n::format::interpolate`.
    * `{{` and `}}` emit literal braces. Replaced values are never re-scanned.
    */
   function interpolate(template, vars) {
     if (typeof template !== "string" || !template) return "";
-    if (!vars || typeof vars !== "object") {
-      if (!template.includes("{") && !template.includes("}")) return template;
-    }
+    if (!template.includes("{") && !template.includes("}")) return template;
+
     let out = "";
     const len = template.length;
     let i = 0;
-    let cachedClose = -2;
+    let nextOpen = -2;
+    let nextClose = -2;
+    const hasVars = Boolean(vars && typeof vars === "object");
+
+    const findOpen = (start) => {
+      if (nextOpen === -2 || (nextOpen !== -1 && nextOpen < start)) {
+        nextOpen = template.indexOf("{", start);
+      }
+      return nextOpen;
+    };
+    const findClose = (start) => {
+      if (nextClose === -2 || (nextClose !== -1 && nextClose < start)) {
+        nextClose = template.indexOf("}", start);
+      }
+      return nextClose;
+    };
+
     while (i < len) {
       const ch = template[i];
       if (ch === "{") {
@@ -69,43 +84,44 @@
           i += 2;
           continue;
         }
-        if (cachedClose === -2 || (cachedClose !== -1 && cachedClose <= i)) {
-          cachedClose = template.indexOf("}", i + 1);
+        const openIdx = findOpen(i + 1);
+        const closeIdx = findClose(i + 1);
+        if (openIdx !== -1 && (closeIdx === -1 || openIdx < closeIdx)) {
+          out += template.slice(i, openIdx);
+          i = openIdx;
+          continue;
         }
-        const closeIdx = cachedClose;
-        if (closeIdx > i + 1) {
+        if (closeIdx !== -1) {
           const name = template.slice(i + 1, closeIdx);
-          if (
-            vars &&
-            typeof vars === "object" &&
-            !FORBIDDEN_KEYS.has(name) &&
-            Object.hasOwn(vars, name)
-          ) {
+          if (hasVars && !FORBIDDEN_KEYS.has(name) && Object.hasOwn(vars, name)) {
             const val = vars[name];
             out += val === null || val === undefined ? "" : String(val);
-            i = closeIdx + 1;
-            continue;
+          } else {
+            out += template.slice(i, closeIdx + 1);
           }
+          i = closeIdx + 1;
+          continue;
         }
-        out += ch;
-        i += 1;
-      } else if (ch === "}") {
+        out += template.slice(i);
+        break;
+      }
+      if (ch === "}") {
         if (i + 1 < len && template[i + 1] === "}") {
           out += "}";
           i += 2;
           continue;
         }
-        out += ch;
+        out += "}";
         i += 1;
-      } else {
-        const nextOpen = template.indexOf("{", i);
-        const nextClose = template.indexOf("}", i);
-        let nextStop = len;
-        if (nextOpen !== -1 && nextOpen < nextStop) nextStop = nextOpen;
-        if (nextClose !== -1 && nextClose < nextStop) nextStop = nextClose;
-        out += template.slice(i, nextStop);
-        i = nextStop;
+        continue;
       }
+      const openIdx = findOpen(i);
+      const closeIdx = findClose(i);
+      let nextStop = len;
+      if (openIdx !== -1 && openIdx < nextStop) nextStop = openIdx;
+      if (closeIdx !== -1 && closeIdx < nextStop) nextStop = closeIdx;
+      out += template.slice(i, nextStop);
+      i = nextStop;
     }
     return out;
   }
