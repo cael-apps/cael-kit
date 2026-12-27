@@ -5,6 +5,11 @@ All notable changes to `cael-kit` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.3] - 2026-12-27
+
+### Added
+- **Preferences → Language Globe Icon (`cael-ui`):** Added `ICONS.globe` to `chrome.js`, wired `icon: "globe"` on `buildLanguagePrefsCategory`, allowlisted `c.icon` against `ICONS` inside `renderPrefsModal`, and added `.prefs-nav-icon` / `.prefs-nav-label` styling in `chrome.css` so users can recognize the Language tab regardless of the active UI language.
+
 ## [0.3.2] - 2026-12-27
 
 ### Added

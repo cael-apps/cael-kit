@@ -199,6 +199,15 @@ mod tests {
         ] {
             assert!(js_str.contains(sym), "missing chrome.js export {sym}");
         }
+        assert!(
+            js_str.contains("globe:"),
+            "missing ICONS.globe in chrome.js"
+        );
+        let css_str = std::str::from_utf8(css.bytes).unwrap();
+        assert!(
+            css_str.contains(".prefs-nav-icon"),
+            "missing .prefs-nav-icon in chrome.css"
+        );
 
         let i18n = get_asset("/cael/i18n.js?v=1").expect("i18n.js missing");
         assert_eq!(i18n.mime, "application/javascript; charset=utf-8");
