@@ -77,7 +77,7 @@ fn canonical_alias(tag: &str) -> Option<&'static str> {
     }
 }
 
-fn static_fallback(tag: &str) -> Option<&'static str> {
+fn static_fallback(tag: &str) -> Option<&str> {
     if let Some(alias) = canonical_alias(tag) {
         return Some(alias);
     }
@@ -91,18 +91,24 @@ fn static_fallback(tag: &str) -> Option<&'static str> {
         return Some("zh-CN");
     }
     match tag {
-        "en-AU" | "en-NZ" | "en-IE" | "en-ZA" | "en-IN" | "en-SG" | "en" => Some("en-GB"),
+        // Canonical base/regional targets must not strip back to bare <lang>
+        // (prevents self-loops like en-GB -> en -> en-GB and zh-TW -> zh -> zh-CN).
+        "en-GB" | "es-ES" | "pt-BR" | "fr-FR" | "de-DE" | "it-IT" | "nl-NL" | "zh-CN" | "zh-TW" => {
+            return None;
+        }
+        "en-AU" | "en-NZ" | "en-IE" | "en-ZA" | "en-IN" | "en-SG" | "en" => return Some("en-GB"),
         "es-MX" | "es-AR" | "es-CO" | "es-CL" | "es-PE" | "es-VE" | "es-EC" | "es-GT" | "es-CU"
         | "es-BO" | "es-DO" | "es-HN" | "es-PY" | "es-SV" | "es-NI" | "es-CR" | "es-PA"
-        | "es-UY" | "es-PR" | "es-US" => Some("es-419"),
-        "es-419" => Some("es-ES"),
-        "pt-PT" | "pt-AO" | "pt-MZ" | "pt" => Some("pt-BR"),
-        "fr-CA" | "fr-BE" | "fr-CH" | "fr-LU" | "fr" => Some("fr-FR"),
-        "de-AT" | "de-CH" | "de-LI" | "de-LU" | "de" => Some("de-DE"),
-        "it-CH" | "it" => Some("it-IT"),
-        "nl-BE" | "nl" => Some("nl-NL"),
-        _ => None,
+        | "es-UY" | "es-PR" | "es-US" => return Some("es-419"),
+        "es-419" | "es" => return Some("es-ES"),
+        "pt-PT" | "pt-AO" | "pt-MZ" | "pt" => return Some("pt-BR"),
+        "fr-CA" | "fr-BE" | "fr-CH" | "fr-LU" | "fr" => return Some("fr-FR"),
+        "de-AT" | "de-CH" | "de-LI" | "de-LU" | "de" => return Some("de-DE"),
+        "it-CH" | "it" => return Some("it-IT"),
+        "nl-BE" | "nl" => return Some("nl-NL"),
+        _ => {}
     }
+    tag.split_once('-').map(|(lang, _)| lang)
 }
 
 /// Sanitizes a configured language preference (`"system"` or a canonical locale tag).
@@ -224,7 +230,32 @@ mod tests {
             resolve_fallback_chain("de-CH", &empty),
             vec!["de-DE", "en-US"]
         );
+        assert_eq!(resolve_fallback_chain("en-GB", &empty), vec!["en-US"]);
+        assert_eq!(resolve_fallback_chain("zh-TW", &empty), vec!["en-US"]);
         assert!(resolve_fallback_chain("en-US", &empty).is_empty());
+    }
+
+    #[test]
+    fn test_fallback_chain_generic_subtag_stripping() {
+        let empty = HashMap::new();
+        assert_eq!(resolve_fallback_chain("ja-JP", &empty), vec!["ja", "en-US"]);
+        assert_eq!(resolve_fallback_chain("uk-UA", &empty), vec!["uk", "en-US"]);
+        assert_eq!(resolve_fallback_chain("ar-SA", &empty), vec!["ar", "en-US"]);
+        assert_eq!(resolve_fallback_chain("ar-EG", &empty), vec!["ar", "en-US"]);
+        assert_eq!(resolve_fallback_chain("nb-NO", &empty), vec!["nb", "en-US"]);
+        assert_eq!(resolve_fallback_chain("ko-KR", &empty), vec!["ko", "en-US"]);
+        assert_eq!(
+            resolve_fallback_chain("es-GQ", &empty),
+            vec!["es", "es-ES", "en-US"]
+        );
+        assert_eq!(
+            resolve_fallback_chain("fr-MA", &empty),
+            vec!["fr", "fr-FR", "en-US"]
+        );
+        assert_eq!(
+            resolve_fallback_chain("ar-Arab-SA", &empty),
+            vec!["ar", "en-US"]
+        );
     }
 
     #[test]

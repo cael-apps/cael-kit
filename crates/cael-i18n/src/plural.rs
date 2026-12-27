@@ -9,7 +9,7 @@ pub fn cldr_cardinal_category(tag: &str, count: f64) -> PluralCategory {
     }
 
     let n = count.abs();
-    if n > u64::MAX as f64 {
+    if n >= u64::MAX as f64 {
         return PluralCategory::Other;
     }
     let is_int = n.fract() == 0.0;
@@ -333,13 +333,17 @@ mod tests {
         assert_eq!(cldr_cardinal_category("ro", 19.0), PluralCategory::Few);
         assert_eq!(cldr_cardinal_category("ro", 20.0), PluralCategory::Other);
 
-        // Non-finite floats are always Other.
+        // Non-finite floats and values >= u64::MAX as f64 (2^64) are always Other.
         assert_eq!(
             cldr_cardinal_category("en", f64::NAN),
             PluralCategory::Other
         );
         assert_eq!(
             cldr_cardinal_category("ar", f64::INFINITY),
+            PluralCategory::Other
+        );
+        assert_eq!(
+            cldr_cardinal_category("ar", u64::MAX as f64),
             PluralCategory::Other
         );
     }

@@ -127,12 +127,11 @@
   }
 
   function selectPluralForm(entry, count) {
-    const safeCount = Number.isFinite(count) ? count : 0;
-    if (safeCount === 0 && Object.hasOwn(entry, "zero") && typeof entry.zero === "string") {
-      return entry.zero;
+    if (!Number.isFinite(count)) {
+      return Object.hasOwn(entry, "other") && typeof entry.other === "string" ? entry.other : "";
     }
     const rules = getPluralRules(activeLocale);
-    const category = rules ? rules.select(safeCount) : safeCount === 1 ? "one" : "other";
+    const category = rules ? rules.select(count) : count === 1 ? "one" : "other";
     if (Object.hasOwn(entry, category) && typeof entry[category] === "string") {
       return entry[category];
     }
@@ -142,6 +141,11 @@
     return "";
   }
 
+  /**
+   * Resolves a localized string or CLDR plural entry and interpolates `{var}` placeholders.
+   * For plural keys, `vars.count` MUST be a raw finite number (never a pre-formatted string
+   * returned by `formatNumber()`). Non-finite counts fall back to the `other` form.
+   */
   function t(key, vars) {
     if (typeof key !== "string" || !key || FORBIDDEN_KEYS.has(key)) return "";
     if (!Object.hasOwn(catalogStrings, key)) return key;
@@ -150,8 +154,15 @@
       return interpolate(entry, vars);
     }
     if (entry && typeof entry === "object") {
-      const rawCount =
-        vars && typeof vars === "object" && Object.hasOwn(vars, "count") ? Number(vars.count) : 0;
+      let rawCount = Number.NaN;
+      if (vars && typeof vars === "object" && Object.hasOwn(vars, "count")) {
+        const val = vars.count;
+        if (typeof val === "number") {
+          rawCount = val;
+        } else if (typeof val === "string" && val.trim() !== "") {
+          rawCount = Number(val);
+        }
+      }
       const form = selectPluralForm(entry, rawCount);
       if (!form) return key;
       return interpolate(form, vars);
@@ -159,6 +170,11 @@
     return key;
   }
 
+  /**
+   * Formats a finite number using `Intl.NumberFormat(activeLocale, opts)`.
+   * Do NOT pass the formatted string returned here as `vars.count` to `t()` for
+   * plural selection — `t()` requires a raw finite number.
+   */
   function formatNumber(n, opts) {
     const num = Number(n);
     if (!Number.isFinite(num)) return "";

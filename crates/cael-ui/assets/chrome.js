@@ -826,15 +826,19 @@
           if (typeof opts.onExportTemplate === "function") {
             opts.onExportTemplate();
           } else {
-            postIpcFallback("export_locale_template", { locale: "en-US" });
+            postIpcFallback("export_locale_template", { mode: "english" });
           }
         });
 
         exportCurrentBtn.addEventListener("click", () => {
+          const currentLocale =
+            typeof window.CaelI18n?.getLocale === "function"
+              ? window.CaelI18n.getLocale()
+              : activeLocale;
           if (typeof opts.onExportCurrent === "function") {
-            opts.onExportCurrent(activeLocale);
+            opts.onExportCurrent(currentLocale);
           } else {
-            postIpcFallback("export_current_locale", { locale: activeLocale });
+            postIpcFallback("export_locale_template", { mode: "current" });
           }
         });
 

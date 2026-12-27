@@ -1456,6 +1456,43 @@ mod tests {
                 );
             }
         }
+
+        // System regional locales resolve back to built-in base locales.
+        let (ar_sa, ar_sa_warn) = build_localizer(
+            "system",
+            "ar-SA",
+            &[],
+            BUILTIN_COMMON_LOCALES,
+            &empty,
+            &empty,
+        );
+        assert!(ar_sa_warn.is_empty(), "ar-SA warnings: {ar_sa_warn:?}");
+        assert_eq!(ar_sa.dir(), TextDir::Rtl);
+        assert_eq!(ar_sa.t("common.dialog.ok"), "موافق");
+
+        let (ja_jp, ja_jp_warn) = build_localizer(
+            "system",
+            "ja-JP",
+            &[],
+            BUILTIN_COMMON_LOCALES,
+            &empty,
+            &empty,
+        );
+        assert!(ja_jp_warn.is_empty(), "ja-JP warnings: {ja_jp_warn:?}");
+        assert_eq!(ja_jp.dir(), TextDir::Ltr);
+        assert_eq!(ja_jp.t("common.dialog.cancel"), "キャンセル");
+
+        let (uk_ua, uk_ua_warn) = build_localizer(
+            "system",
+            "uk-UA",
+            &[],
+            BUILTIN_COMMON_LOCALES,
+            &empty,
+            &empty,
+        );
+        assert!(uk_ua_warn.is_empty(), "uk-UA warnings: {uk_ua_warn:?}");
+        assert_eq!(uk_ua.dir(), TextDir::Ltr);
+        assert_eq!(uk_ua.t("common.dialog.ok"), "Гаразд");
     }
 
     #[test]

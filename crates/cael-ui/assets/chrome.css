@@ -210,6 +210,14 @@ body.toolbar-hidden #toolbar {
   box-shadow: inset -2px 0 0 var(--accent);
 }
 
+[dir="rtl"] .tab-wrapper.tab-drop-before {
+  box-shadow: inset -2px 0 0 var(--accent);
+}
+
+[dir="rtl"] .tab-wrapper.tab-drop-after {
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
 body.tabs-reordering #tab-bar,
 body.tabs-reordering .tab-item,
 body.tabs-reordering .tab-wrapper {
@@ -224,7 +232,8 @@ body.tabs-reordering .tab-wrapper {
   min-width: 0;
   flex: 1 1 auto;
   height: 100%;
-  padding: 0 4px 0 10px;
+  padding-block: 0;
+  padding-inline: 10px 4px;
   border: none;
   background: transparent;
   color: var(--text-muted);
