@@ -56,6 +56,30 @@ impl AppMeta {
         self.config_dir().join("themes")
     }
 
+    pub fn locales_dir(&self) -> PathBuf {
+        self.config_dir().join("locales")
+    }
+
+    pub fn locales_dir_with_base(&self, base: &Path) -> PathBuf {
+        self.config_dir_with_base(base).join("locales")
+    }
+
+    pub fn shared_locales_dir() -> PathBuf {
+        let base = dirs::config_dir().unwrap_or_else(|| PathBuf::from("."));
+        Self::shared_locales_dir_with_base(&base)
+    }
+
+    pub fn shared_locales_dir_with_base(base: &Path) -> PathBuf {
+        #[cfg(target_os = "windows")]
+        {
+            base.join("Cael").join("locales")
+        }
+        #[cfg(not(target_os = "windows"))]
+        {
+            base.join("cael").join("locales")
+        }
+    }
+
     pub fn custom_css_path(&self) -> PathBuf {
         self.config_dir().join("custom.css")
     }
@@ -173,5 +197,37 @@ mod tests {
         assert_eq!(SAMPLE_META.desktop_filename(), "caeljson.desktop");
         assert_eq!(SAMPLE_META.exe_fallback_name(), "caeljson.exe");
         assert_eq!(SAMPLE_META.user_agent("0.1.0"), "CaelJson/0.1.0");
+    }
+
+    #[test]
+    fn test_locales_dir_paths() {
+        let base = Path::new("base");
+        let meta = AppMeta {
+            display_name: "CaelFoo",
+            slug: "caelfoo",
+            ..SAMPLE_META
+        };
+        #[cfg(target_os = "windows")]
+        {
+            assert_eq!(
+                meta.locales_dir_with_base(base),
+                base.join("Cael").join("CaelFoo").join("locales")
+            );
+            assert_eq!(
+                AppMeta::shared_locales_dir_with_base(base),
+                base.join("Cael").join("locales")
+            );
+        }
+        #[cfg(not(target_os = "windows"))]
+        {
+            assert_eq!(
+                meta.locales_dir_with_base(base),
+                base.join("cael").join("caelfoo").join("locales")
+            );
+            assert_eq!(
+                AppMeta::shared_locales_dir_with_base(base),
+                base.join("cael").join("locales")
+            );
+        }
     }
 }

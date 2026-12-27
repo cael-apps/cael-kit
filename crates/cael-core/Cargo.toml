@@ -7,6 +7,7 @@ repository.workspace = true
 description = "Stack-agnostic Rust foundation for CaelApps desktop and CLI tools"
 
 [dependencies]
+cael-i18n = { path = "../cael-i18n" }
 serde = { workspace = true }
 serde_json = { workspace = true }
 dirs = { workspace = true }
@@ -19,6 +20,7 @@ percent-encoding = { workspace = true }
 [target.'cfg(target_os = "windows")'.dependencies]
 windows = { workspace = true, features = [
     "Win32_Foundation",
+    "Win32_Globalization",
     "Win32_Networking_WinHttp",
     "Win32_Security",
     "Win32_Storage_FileSystem",
@@ -33,4 +35,5 @@ windows = { workspace = true, features = [
 ] }
 
 [dev-dependencies]
+flate2 = { workspace = true }
 tempfile = { workspace = true }

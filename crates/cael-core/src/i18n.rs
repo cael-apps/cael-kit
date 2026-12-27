@@ -1,0 +1,1152 @@
+use std::collections::{BTreeMap, HashMap};
+use std::io::Read;
+use std::path::Path;
+
+use serde::{Deserialize, Serialize};
+use serde_json::{Map, Value};
+
+use crate::storage::{atomic_write_text, open_verified_local_file, LineEnding};
+use crate::util::{
+    has_ntfs_ads_colon, is_symlink_or_reparse_path, is_unc_or_device_path_str, strip_bidi_controls,
+    symlink_targets_unc,
+};
+use crate::AppMeta;
+
+pub use cael_i18n::*;
+
+/// Maximum allowed byte size for a single user drop-in locale JSON file.
+pub const MAX_DROPIN_BYTES: u64 = 512 * 1024;
+/// Maximum number of `.json` files loaded from a single drop-in directory.
+pub const MAX_DROPIN_FILES: usize = 64;
+
+const MAX_WARNING_FILE_LEN: usize = 128;
+
+/// Uncompressed metadata paired with a gzipped built-in locale catalog.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct EmbeddedLocale {
+    pub code: &'static str,
+    pub name: &'static str,
+    pub native_name: &'static str,
+    pub dir: TextDir,
+    pub fallback: Option<&'static str>,
+    pub gzip_json: &'static [u8],
+}
+
+/// Complete localization state sent to a frontend webview at startup.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct I18nBootPayload {
+    pub config_language: String,
+    pub active_locale: String,
+    pub system_locale: String,
+    pub dir: TextDir,
+    pub available_locales: Vec<LocaleSummary>,
+    pub strings: BTreeMap<String, CatalogValue>,
+    pub locales_dir_display: String,
+    pub shared_locales_dir_display: String,
+    pub load_warnings: Vec<LoadWarning>,
+}
+
+/// Parses a POSIX locale string (including colon-separated `LANGUAGE` lists)
+/// into a canonical BCP 47 tag.
+pub fn parse_posix_locale(raw: &str) -> Option<String> {
+    for segment in raw.split(':') {
+        let trimmed = segment.trim();
+        if trimmed.is_empty() {
+            continue;
+        }
+        let base = match trimmed.find(['.', '@']) {
+            Some(idx) => &trimmed[..idx],
+            None => trimmed,
+        }
+        .trim();
+        if base.is_empty() || base.eq_ignore_ascii_case("C") || base.eq_ignore_ascii_case("POSIX") {
+            continue;
+        }
+        if let Some(tag) = sanitize_locale_tag(base) {
+            return Some(tag);
+        }
+    }
+    None
+}
+
+/// Detects the current OS user locale as a canonical BCP 47 tag, falling back to `"en-US"`.
+#[cfg(target_os = "windows")]
+pub fn detect_system_locale() -> String {
+    use windows::Win32::Globalization::GetUserDefaultLocaleName;
+
+    // Win32 LOCALE_NAME_MAX_LENGTH (including terminating null).
+    const LOCALE_NAME_MAX_LENGTH: usize = 85;
+    let mut buf = [0u16; LOCALE_NAME_MAX_LENGTH];
+    let len = unsafe { GetUserDefaultLocaleName(&mut buf) };
+    if len <= 1 {
+        return DEFAULT_LOCALE.to_string();
+    }
+    let slice_len = (len as usize).min(buf.len()).saturating_sub(1);
+    let end = buf[..slice_len]
+        .iter()
+        .position(|&c| c == 0)
+        .unwrap_or(slice_len);
+    let raw = String::from_utf16_lossy(&buf[..end]);
+    sanitize_locale_tag(&raw).unwrap_or_else(|| DEFAULT_LOCALE.to_string())
+}
+
+/// Detects the current OS user locale as a canonical BCP 47 tag, falling back to `"en-US"`.
+#[cfg(not(target_os = "windows"))]
+pub fn detect_system_locale() -> String {
+    for var in ["LC_ALL", "LC_MESSAGES", "LANG", "LANGUAGE"] {
+        if let Ok(val) = std::env::var(var) {
+            if let Some(tag) = parse_posix_locale(&val) {
+                return tag;
+            }
+        }
+    }
+    DEFAULT_LOCALE.to_string()
+}
+
+fn sanitize_warning_text(raw: &str, max_chars: usize) -> String {
+    let stripped = strip_bidi_controls(raw);
+    stripped
+        .chars()
+        .filter(|c| !c.is_control())
+        .take(max_chars)
+        .collect()
+}
+
+fn warning_file_label(source_label: &str, file_name: &str) -> String {
+    let safe_source = sanitize_warning_text(source_label, 32);
+    let safe_name = sanitize_warning_text(file_name, MAX_WARNING_FILE_LEN);
+    if safe_source.is_empty() {
+        safe_name
+    } else if safe_name.is_empty() {
+        safe_source
+    } else {
+        format!("{safe_source}/{safe_name}")
+    }
+}
+
+fn safe_catalog_error_message(err: &str) -> String {
+    if err.contains("exceeds") || err.contains("limit") {
+        "Catalog exceeds allowed size, key, or length limit.".to_string()
+    } else if err.contains("not valid UTF-8") {
+        "Catalog is not valid UTF-8.".to_string()
+    } else if err.contains("invalid catalog JSON") {
+        "Catalog contains malformed JSON.".to_string()
+    } else if err.contains("root must be a JSON object") {
+        "Catalog root must be a JSON object.".to_string()
+    } else if err.contains("_meta") {
+        "Catalog contains an invalid '_meta' object.".to_string()
+    } else if err.contains("plural") {
+        "Catalog contains invalid plural forms.".to_string()
+    } else if err.contains("control characters") {
+        "Catalog key contains disallowed control characters.".to_string()
+    } else if err.contains("must not be empty") {
+        "Catalog key must not be empty.".to_string()
+    } else if err.contains("unsupported value type") {
+        "Catalog contains an unsupported value type.".to_string()
+    } else if err.contains("gzip") {
+        "Built-in gzip catalog failed to decompress.".to_string()
+    } else {
+        "Catalog failed validation.".to_string()
+    }
+}
+
+/// Safely loads user drop-in `*.json` locale catalogs from `dir`.
+///
+/// Rejects UNC/device/NTFS-ADS paths, symlinks/reparse points, files over
+/// [`MAX_DROPIN_BYTES`], invalid locale tags, malformed JSON, and directories with
+/// more than [`MAX_DROPIN_FILES`] JSON files. Warnings never echo raw file contents
+/// and strip BiDi/control characters from displayed file labels.
+pub fn load_dropin_dir(
+    dir: &Path,
+    source_label: &str,
+) -> (BTreeMap<String, RawCatalog>, Vec<LoadWarning>) {
+    let mut catalogs = BTreeMap::new();
+    let mut warnings = Vec::new();
+
+    let dir_str = dir.to_string_lossy();
+    if is_unc_or_device_path_str(&dir_str) || has_ntfs_ads_colon(dir) || symlink_targets_unc(dir) {
+        warnings.push(LoadWarning {
+            file: sanitize_warning_text(source_label, 32),
+            message: "Skipped unsafe locales directory path.".to_string(),
+        });
+        return (catalogs, warnings);
+    }
+
+    let dir_meta = match std::fs::symlink_metadata(dir) {
+        Ok(m) => m,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return (catalogs, warnings),
+        Err(_) => {
+            warnings.push(LoadWarning {
+                file: sanitize_warning_text(source_label, 32),
+                message: "Could not inspect locales directory.".to_string(),
+            });
+            return (catalogs, warnings);
+        }
+    };
+    if is_symlink_or_reparse_path(dir, &dir_meta) || !dir_meta.is_dir() {
+        warnings.push(LoadWarning {
+            file: sanitize_warning_text(source_label, 32),
+            message: "Skipped locales directory (not a regular local directory).".to_string(),
+        });
+        return (catalogs, warnings);
+    }
+
+    let Ok(read_dir) = std::fs::read_dir(dir) else {
+        warnings.push(LoadWarning {
+            file: sanitize_warning_text(source_label, 32),
+            message: "Could not read locales directory.".to_string(),
+        });
+        return (catalogs, warnings);
+    };
+
+    let mut entries = Vec::new();
+    for entry in read_dir.flatten() {
+        let is_json = entry
+            .path()
+            .extension()
+            .and_then(|e| e.to_str())
+            .is_some_and(|e| e.eq_ignore_ascii_case("json"));
+        if is_json {
+            entries.push(entry);
+        }
+    }
+    entries.sort_by_key(|e| e.file_name());
+
+    let mut json_count = 0usize;
+    for entry in entries {
+        let path = entry.path();
+
+        json_count += 1;
+        if json_count > MAX_DROPIN_FILES {
+            warnings.push(LoadWarning {
+                file: sanitize_warning_text(source_label, 32),
+                message: format!("Stopped loading after {MAX_DROPIN_FILES} locale files limit."),
+            });
+            break;
+        }
+
+        let file_name = entry.file_name().to_string_lossy().into_owned();
+        let label = warning_file_label(source_label, &file_name);
+
+        let Some(stem) = path.file_stem().and_then(|s| s.to_str()) else {
+            warnings.push(LoadWarning {
+                file: label,
+                message: "Skipped file with invalid locale tag filename.".to_string(),
+            });
+            continue;
+        };
+        let Some(tag) = sanitize_locale_tag(stem) else {
+            warnings.push(LoadWarning {
+                file: label,
+                message: "Skipped file with invalid locale tag filename.".to_string(),
+            });
+            continue;
+        };
+
+        let file = match open_verified_local_file(&path) {
+            Ok(f) => f,
+            Err(_) => {
+                warnings.push(LoadWarning {
+                    file: label,
+                    message: "Skipped unsafe or unreadable locale file.".to_string(),
+                });
+                continue;
+            }
+        };
+
+        let meta = match file.metadata() {
+            Ok(m) => m,
+            Err(_) => {
+                warnings.push(LoadWarning {
+                    file: label,
+                    message: "Could not read locale file metadata.".to_string(),
+                });
+                continue;
+            }
+        };
+        if !meta.file_type().is_file() {
+            warnings.push(LoadWarning {
+                file: label,
+                message: "Skipped non-regular locale file.".to_string(),
+            });
+            continue;
+        }
+        if meta.len() > MAX_DROPIN_BYTES {
+            warnings.push(LoadWarning {
+                file: label,
+                message: format!("Skipped file exceeding {MAX_DROPIN_BYTES} bytes limit."),
+            });
+            continue;
+        }
+
+        let mut buf = Vec::new();
+        if file
+            .take(MAX_DROPIN_BYTES.saturating_add(1))
+            .read_to_end(&mut buf)
+            .is_err()
+        {
+            warnings.push(LoadWarning {
+                file: label,
+                message: "Failed to read locale file.".to_string(),
+            });
+            continue;
+        }
+        if buf.len() as u64 > MAX_DROPIN_BYTES {
+            warnings.push(LoadWarning {
+                file: label,
+                message: format!("Skipped file exceeding {MAX_DROPIN_BYTES} bytes limit."),
+            });
+            continue;
+        }
+
+        match parse_and_sanitize_catalog(&buf, &tag) {
+            Ok(mut catalog) => {
+                // Scope catalog strictly to its filename tag so one drop-in cannot hijack another.
+                catalog.meta.code = tag.clone();
+                catalogs.insert(tag, catalog);
+            }
+            Err(err) => {
+                warnings.push(LoadWarning {
+                    file: label,
+                    message: safe_catalog_error_message(&err),
+                });
+            }
+        }
+    }
+
+    (catalogs, warnings)
+}
+
+fn find_embedded<'a>(list: &'a [EmbeddedLocale], tag: &str) -> Option<&'a EmbeddedLocale> {
+    list.iter()
+        .find(|entry| sanitize_locale_tag(entry.code).as_deref() == Some(tag))
+}
+
+fn dropin_has_explicit_meta(meta: &LocaleMeta) -> bool {
+    !meta.name.is_empty() || !meta.native_name.is_empty() || meta.dir == TextDir::Rtl
+}
+
+fn locale_exists(
+    tag: &str,
+    app_builtins: &[EmbeddedLocale],
+    common_builtins: &[EmbeddedLocale],
+    app_dropins: &BTreeMap<String, RawCatalog>,
+    shared_dropins: &BTreeMap<String, RawCatalog>,
+) -> bool {
+    app_dropins.contains_key(tag)
+        || shared_dropins.contains_key(tag)
+        || find_embedded(app_builtins, tag).is_some()
+        || find_embedded(common_builtins, tag).is_some()
+}
+
+fn load_embedded_catalog(
+    entry: &EmbeddedLocale,
+    source_label: &str,
+    warnings: &mut Vec<LoadWarning>,
+) -> Option<RawCatalog> {
+    let bytes = match decompress_catalog_gzip(entry.gzip_json, MAX_DECOMPRESSED_BYTES) {
+        Ok(b) => b,
+        Err(err) => {
+            warnings.push(LoadWarning {
+                file: warning_file_label(source_label, entry.code),
+                message: safe_catalog_error_message(&err),
+            });
+            return None;
+        }
+    };
+    match parse_and_sanitize_catalog(&bytes, entry.code) {
+        Ok(cat) => Some(cat),
+        Err(err) => {
+            warnings.push(LoadWarning {
+                file: warning_file_label(source_label, entry.code),
+                message: safe_catalog_error_message(&err),
+            });
+            None
+        }
+    }
+}
+
+fn collect_meta_fallbacks(
+    app_builtins: &[EmbeddedLocale],
+    common_builtins: &[EmbeddedLocale],
+    app_dropins: &BTreeMap<String, RawCatalog>,
+    shared_dropins: &BTreeMap<String, RawCatalog>,
+) -> HashMap<String, String> {
+    let mut fallbacks = HashMap::new();
+    for entry in common_builtins.iter().chain(app_builtins.iter()) {
+        if let (Some(code), Some(fb)) = (sanitize_locale_tag(entry.code), entry.fallback) {
+            if let Some(clean_fb) = sanitize_locale_tag(fb) {
+                fallbacks.insert(code, clean_fb);
+            }
+        }
+    }
+    for (code, cat) in shared_dropins.iter().chain(app_dropins.iter()) {
+        if let (Some(clean_code), Some(fb)) =
+            (sanitize_locale_tag(code), cat.meta.fallback.as_deref())
+        {
+            if let Some(clean_fb) = sanitize_locale_tag(fb) {
+                fallbacks.insert(clean_code, clean_fb);
+            }
+        }
+    }
+    fallbacks
+}
+
+fn resolve_locale_dir(
+    chain: &[String],
+    app_builtins: &[EmbeddedLocale],
+    common_builtins: &[EmbeddedLocale],
+    app_dropins: &BTreeMap<String, RawCatalog>,
+    shared_dropins: &BTreeMap<String, RawCatalog>,
+) -> TextDir {
+    for tag in chain {
+        if let Some(cat) = app_dropins.get(tag) {
+            if dropin_has_explicit_meta(&cat.meta) {
+                return cat.meta.dir;
+            }
+        }
+        if let Some(cat) = shared_dropins.get(tag) {
+            if dropin_has_explicit_meta(&cat.meta) {
+                return cat.meta.dir;
+            }
+        }
+        if let Some(entry) = find_embedded(app_builtins, tag) {
+            return entry.dir;
+        }
+        if let Some(entry) = find_embedded(common_builtins, tag) {
+            return entry.dir;
+        }
+        if let Some(cat) = app_dropins.get(tag).or_else(|| shared_dropins.get(tag)) {
+            return cat.meta.dir;
+        }
+    }
+    TextDir::Ltr
+}
+
+/// Builds a [`Localizer`] by merging layers in exact precedence order:
+/// `app drop-in > shared drop-in > app builtin > common builtin > fallback chain > en-US > raw key`.
+///
+/// Only built-in catalogs on the active fallback chain are decompressed.
+pub fn build_localizer(
+    config_language: &str,
+    system_locale: &str,
+    app_builtins: &[EmbeddedLocale],
+    common_builtins: &[EmbeddedLocale],
+    app_dropins: &BTreeMap<String, RawCatalog>,
+    shared_dropins: &BTreeMap<String, RawCatalog>,
+) -> (Localizer, Vec<LoadWarning>) {
+    let mut warnings = Vec::new();
+    let clean_cfg = sanitize_config_language(config_language);
+    let clean_sys =
+        sanitize_locale_tag(system_locale).unwrap_or_else(|| DEFAULT_LOCALE.to_string());
+    let requested = if clean_cfg == "system" {
+        clean_sys
+    } else {
+        clean_cfg
+    };
+
+    let meta_fallbacks =
+        collect_meta_fallbacks(app_builtins, common_builtins, app_dropins, shared_dropins);
+    let mut candidates = Vec::with_capacity(MAX_FALLBACK_HOPS + 1);
+    candidates.push(requested.clone());
+    for fb in resolve_fallback_chain(&requested, &meta_fallbacks) {
+        if !candidates.contains(&fb) {
+            candidates.push(fb);
+        }
+    }
+
+    let active_idx = candidates
+        .iter()
+        .position(|tag| {
+            locale_exists(
+                tag,
+                app_builtins,
+                common_builtins,
+                app_dropins,
+                shared_dropins,
+            )
+        })
+        .unwrap_or_else(|| candidates.len() - 1);
+    let merge_chain = &candidates[active_idx..];
+    let active_locale = merge_chain
+        .first()
+        .cloned()
+        .unwrap_or_else(|| DEFAULT_LOCALE.to_string());
+
+    let dir = resolve_locale_dir(
+        merge_chain,
+        app_builtins,
+        common_builtins,
+        app_dropins,
+        shared_dropins,
+    );
+
+    let mut strings = BTreeMap::new();
+    for tag in merge_chain.iter().rev() {
+        if let Some(entry) = find_embedded(common_builtins, tag) {
+            if let Some(cat) = load_embedded_catalog(entry, "common-builtin", &mut warnings) {
+                strings.extend(cat.strings);
+            }
+        }
+        if let Some(entry) = find_embedded(app_builtins, tag) {
+            if let Some(cat) = load_embedded_catalog(entry, "app-builtin", &mut warnings) {
+                strings.extend(cat.strings);
+            }
+        }
+        if let Some(cat) = shared_dropins.get(tag) {
+            for (k, v) in &cat.strings {
+                strings.insert(k.clone(), v.clone());
+            }
+        }
+        if let Some(cat) = app_dropins.get(tag) {
+            for (k, v) in &cat.strings {
+                strings.insert(k.clone(), v.clone());
+            }
+        }
+    }
+
+    (Localizer::new(active_locale, dir, strings), warnings)
+}
+
+/// Lists all available locales using only uncompressed [`EmbeddedLocale`] metadata
+/// and loaded drop-in metadata (zero gzip decompression).
+pub fn list_available_locales(
+    app_builtins: &[EmbeddedLocale],
+    common_builtins: &[EmbeddedLocale],
+    app_dropins: &BTreeMap<String, RawCatalog>,
+    shared_dropins: &BTreeMap<String, RawCatalog>,
+) -> Vec<LocaleSummary> {
+    let mut map: BTreeMap<String, LocaleSummary> = BTreeMap::new();
+
+    for entry in common_builtins.iter().chain(app_builtins.iter()) {
+        let Some(code) = sanitize_locale_tag(entry.code) else {
+            continue;
+        };
+        let name = if entry.name.is_empty() {
+            code.clone()
+        } else {
+            strip_bidi_controls(entry.name)
+        };
+        let native_name = if entry.native_name.is_empty() {
+            name.clone()
+        } else {
+            strip_bidi_controls(entry.native_name)
+        };
+        map.insert(
+            code.clone(),
+            LocaleSummary {
+                code,
+                name,
+                native_name,
+                dir: entry.dir,
+                source: "builtin".to_string(),
+            },
+        );
+    }
+
+    for (raw_code, cat) in shared_dropins.iter().chain(app_dropins.iter()) {
+        let Some(code) = sanitize_locale_tag(raw_code) else {
+            continue;
+        };
+        if let Some(existing) = map.get_mut(&code) {
+            if existing.source == "builtin" {
+                existing.source = "modified".to_string();
+            }
+            if !cat.meta.name.is_empty() {
+                existing.name = strip_bidi_controls(&cat.meta.name);
+            }
+            if !cat.meta.native_name.is_empty() {
+                existing.native_name = strip_bidi_controls(&cat.meta.native_name);
+            }
+            if dropin_has_explicit_meta(&cat.meta) {
+                existing.dir = cat.meta.dir;
+            }
+        } else {
+            let name = if cat.meta.name.is_empty() {
+                code.clone()
+            } else {
+                strip_bidi_controls(&cat.meta.name)
+            };
+            let native_name = if cat.meta.native_name.is_empty() {
+                name.clone()
+            } else {
+                strip_bidi_controls(&cat.meta.native_name)
+            };
+            map.insert(
+                code.clone(),
+                LocaleSummary {
+                    code,
+                    name,
+                    native_name,
+                    dir: cat.meta.dir,
+                    source: "custom".to_string(),
+                },
+            );
+        }
+    }
+
+    map.into_values().collect()
+}
+
+/// Builds the complete [`I18nBootPayload`] for frontend webview initialization.
+#[allow(clippy::too_many_arguments)]
+pub fn build_boot_payload(
+    meta: &AppMeta,
+    config_language: &str,
+    system_locale: &str,
+    app_builtins: &[EmbeddedLocale],
+    common_builtins: &[EmbeddedLocale],
+    app_dropins: &BTreeMap<String, RawCatalog>,
+    shared_dropins: &BTreeMap<String, RawCatalog>,
+    mut load_warnings: Vec<LoadWarning>,
+) -> I18nBootPayload {
+    let clean_config = sanitize_config_language(config_language);
+    let clean_system =
+        sanitize_locale_tag(system_locale).unwrap_or_else(|| DEFAULT_LOCALE.to_string());
+    let (localizer, mut build_warnings) = build_localizer(
+        &clean_config,
+        &clean_system,
+        app_builtins,
+        common_builtins,
+        app_dropins,
+        shared_dropins,
+    );
+    load_warnings.append(&mut build_warnings);
+
+    let available_locales =
+        list_available_locales(app_builtins, common_builtins, app_dropins, shared_dropins);
+    let locales_dir_display = strip_bidi_controls(&meta.locales_dir().to_string_lossy());
+    let shared_locales_dir_display =
+        strip_bidi_controls(&AppMeta::shared_locales_dir().to_string_lossy());
+
+    I18nBootPayload {
+        config_language: clean_config,
+        active_locale: localizer.active_locale().to_string(),
+        system_locale: clean_system,
+        dir: localizer.dir(),
+        available_locales,
+        strings: localizer.strings().clone(),
+        locales_dir_display,
+        shared_locales_dir_display,
+        load_warnings,
+    }
+}
+
+/// Serializes the active merged locale catalog as pretty-printed JSON including `_meta`,
+/// `common.*`, and app-specific keys.
+pub fn export_merged_locale_json(
+    localizer: &Localizer,
+    meta: &LocaleMeta,
+) -> Result<String, String> {
+    if localizer.strings().len() > MAX_CATALOG_KEYS {
+        return Err(format!(
+            "catalog exceeds maximum of {MAX_CATALOG_KEYS} keys"
+        ));
+    }
+
+    let raw_code = if meta.code.trim().is_empty() {
+        localizer.active_locale()
+    } else {
+        meta.code.as_str()
+    };
+    let code = sanitize_locale_tag(raw_code).ok_or_else(|| "invalid locale code".to_string())?;
+    let fallback = match meta.fallback.as_deref() {
+        Some(fb) if !fb.trim().is_empty() => {
+            Some(sanitize_locale_tag(fb).ok_or_else(|| "invalid fallback locale tag".to_string())?)
+        }
+        _ => None,
+    };
+
+    let clean_meta = LocaleMeta {
+        code,
+        name: strip_unsafe_bidi_controls(&meta.name),
+        native_name: strip_unsafe_bidi_controls(&meta.native_name),
+        dir: meta.dir,
+        fallback,
+    };
+
+    let mut root = Map::with_capacity(localizer.strings().len() + 1);
+    root.insert(
+        "_meta".to_string(),
+        serde_json::to_value(&clean_meta).map_err(|e| format!("failed to encode _meta: {e}"))?,
+    );
+    for (key, value) in localizer.strings() {
+        if key == "_meta" {
+            continue;
+        }
+        root.insert(
+            key.clone(),
+            serde_json::to_value(value).map_err(|e| format!("failed to encode entry: {e}"))?,
+        );
+    }
+
+    let mut json = serde_json::to_string_pretty(&Value::Object(root))
+        .map_err(|e| format!("failed to serialize locale JSON: {e}"))?;
+    json.push('\n');
+    Ok(json)
+}
+
+/// Atomically writes an exported locale JSON file using verified local-path checks,
+/// LF line endings, and a [`MAX_DROPIN_BYTES`] size cap so exported files remain
+/// safe to reload via [`load_dropin_dir`].
+pub fn write_exported_locale_atomic(target: &Path, json: &str) -> std::io::Result<()> {
+    atomic_write_text(target, None, json, LineEnding::Lf, false, MAX_DROPIN_BYTES)?;
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::collections::BTreeMap;
+    use std::path::Path;
+    use tempfile::TempDir;
+
+    fn make_catalog(meta: LocaleMeta, entries: &[(&str, &str)]) -> RawCatalog {
+        let mut strings = BTreeMap::new();
+        for (k, v) in entries {
+            strings.insert((*k).to_string(), CatalogValue::Text((*v).to_string()));
+        }
+        RawCatalog { meta, strings }
+    }
+
+    fn gz_static(json: &str) -> &'static [u8] {
+        use flate2::write::GzEncoder;
+        use flate2::Compression;
+        use std::io::Write;
+        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+        enc.write_all(json.as_bytes()).unwrap();
+        Box::leak(enc.finish().unwrap().into_boxed_slice())
+    }
+
+    #[test]
+    fn test_parse_posix_locale() {
+        assert_eq!(parse_posix_locale("en_GB.UTF-8"), Some("en-GB".to_string()));
+        assert_eq!(
+            parse_posix_locale("uk_UA.UTF-8@euro"),
+            Some("uk-UA".to_string())
+        );
+        assert_eq!(parse_posix_locale("zh_CN.UTF-8"), Some("zh-CN".to_string()));
+        assert_eq!(parse_posix_locale("C"), None);
+        assert_eq!(parse_posix_locale("POSIX"), None);
+        assert_eq!(parse_posix_locale("C.UTF-8"), None);
+        assert_eq!(parse_posix_locale(""), None);
+        assert_eq!(parse_posix_locale("fr_CA:fr:en"), Some("fr-CA".to_string()));
+        assert_eq!(parse_posix_locale("C:fr_CA:en"), Some("fr-CA".to_string()));
+    }
+
+    #[test]
+    fn test_detect_system_locale_returns_valid_tag() {
+        let detected = detect_system_locale();
+        assert_eq!(
+            sanitize_locale_tag(&detected).as_deref(),
+            Some(detected.as_str())
+        );
+    }
+
+    #[test]
+    fn test_dropin_loader_caps_and_hostile_files() {
+        let dir = TempDir::new().unwrap();
+
+        // 1. Valid file should load cleanly.
+        std::fs::write(
+            dir.path().join("fr-FR.json"),
+            r#"{"_meta":{"code":"fr-FR","name":"French","native_name":"Français"},"common.ok":"D'accord"}"#,
+        )
+        .unwrap();
+
+        // 2. Oversize (> 512 KiB) file should be skipped with warning.
+        let oversize = format!(
+            "{{\"common.ok\":\"{}\"}}",
+            "a".repeat((MAX_DROPIN_BYTES as usize) + 64)
+        );
+        std::fs::write(dir.path().join("de-DE.json"), oversize).unwrap();
+
+        // 3. Malformed JSON containing hostile payload should skip with warning without echoing content.
+        std::fs::write(
+            dir.path().join("es-ES.json"),
+            "{\"bad\": SECRET_HOSTILE_TOKEN\u{202E}",
+        )
+        .unwrap();
+
+        // 4. Invalid locale tag filename (with BiDi control) skipped with sanitized warning.
+        let bidi_name = "bad\u{202E}tag.json";
+        let _ = std::fs::write(dir.path().join(bidi_name), r#"{"a":"b"}"#);
+        std::fs::write(
+            dir.path().join("not_a_valid_locale_tag.json"),
+            r#"{"a":"b"}"#,
+        )
+        .unwrap();
+
+        // 5. Non-.json file ignored completely.
+        std::fs::write(dir.path().join("README.txt"), "ignore me").unwrap();
+
+        // 6. Optional symlink test (guarded when creating symlinks lacks privilege on Windows/Wine).
+        let outside = TempDir::new().unwrap();
+        let outside_file = outside.path().join("it-IT.json");
+        std::fs::write(&outside_file, r#"{"common.ok":"Va bene"}"#).unwrap();
+        let symlink_path = dir.path().join("it-IT.json");
+        #[cfg(unix)]
+        let symlink_created = std::os::unix::fs::symlink(&outside_file, &symlink_path).is_ok();
+        #[cfg(windows)]
+        let symlink_created =
+            std::os::windows::fs::symlink_file(&outside_file, &symlink_path).is_ok();
+
+        let (loaded, warnings) = load_dropin_dir(dir.path(), "app");
+        assert!(loaded.contains_key("fr-FR"), "valid fr-FR should load");
+        assert_eq!(
+            loaded["fr-FR"].strings.get("common.ok"),
+            Some(&CatalogValue::Text("D'accord".to_string()))
+        );
+        assert!(
+            !loaded.contains_key("de-DE"),
+            "oversize file must be skipped"
+        );
+        assert!(
+            !loaded.contains_key("es-ES"),
+            "malformed file must be skipped"
+        );
+        if symlink_created {
+            assert!(
+                !loaded.contains_key("it-IT"),
+                "symlink target must be rejected"
+            );
+        }
+        assert!(
+            warnings.len() >= 3,
+            "expected warnings for oversize, malformed, and invalid tag; got {warnings:?}"
+        );
+        for w in &warnings {
+            assert!(
+                !w.file.contains('\u{202E}'),
+                "warning file name leaked BiDi control: {w:?}"
+            );
+            assert!(
+                !w.message.contains("SECRET_HOSTILE_TOKEN"),
+                "warning leaked raw file content: {w:?}"
+            );
+            assert!(
+                !w.message.contains('\u{202E}'),
+                "warning message leaked BiDi control: {w:?}"
+            );
+        }
+
+        // 7. > MAX_DROPIN_FILES (64) .json files capped with warning.
+        let cap_dir = TempDir::new().unwrap();
+        let total = MAX_DROPIN_FILES + 5;
+        for i in 0..total {
+            let a = (b'a' + ((i / 26) as u8)) as char;
+            let b = (b'a' + ((i % 26) as u8)) as char;
+            let path = cap_dir.path().join(format!("x{a}{b}.json"));
+            std::fs::write(path, r#"{"common.ok":"ok"}"#).unwrap();
+        }
+        let (capped, cap_warnings) = load_dropin_dir(cap_dir.path(), "cap");
+        assert_eq!(capped.len(), MAX_DROPIN_FILES);
+        assert!(
+            cap_warnings.iter().any(|w| w.message.contains("64")),
+            "expected cap warning mentioning 64, got {cap_warnings:?}"
+        );
+
+        // Missing directory returns empty without warning.
+        let missing = dir.path().join("does-not-exist");
+        let (empty, empty_warnings) = load_dropin_dir(&missing, "missing");
+        assert!(empty.is_empty());
+        assert!(empty_warnings.is_empty());
+    }
+
+    #[test]
+    fn test_dropin_mismatched_meta_code_scoped_to_filename() {
+        let dir = TempDir::new().unwrap();
+        std::fs::write(
+            dir.path().join("fr-FR.json"),
+            r#"{"_meta":{"code":"en-US","name":"Hijack"},"common.ok":"Bonjour"}"#,
+        )
+        .unwrap();
+        let (loaded, warnings) = load_dropin_dir(dir.path(), "app");
+        assert!(warnings.is_empty());
+        assert!(!loaded.contains_key("en-US"));
+        assert_eq!(loaded["fr-FR"].meta.code, "fr-FR");
+    }
+
+    #[test]
+    fn test_merge_precedence_all_layers() {
+        let common_builtins = [
+            EmbeddedLocale {
+                code: "en-US",
+                name: "English (US)",
+                native_name: "English (US)",
+                dir: TextDir::Ltr,
+                fallback: None,
+                gzip_json: gz_static(
+                    r#"{"k_en":"en-common","k_fb":"en-common","k_cb":"en-common","k_ab":"en-common","k_sd":"en-common","k_ad":"en-common"}"#,
+                ),
+            },
+            EmbeddedLocale {
+                code: "fr-FR",
+                name: "French",
+                native_name: "Français",
+                dir: TextDir::Ltr,
+                fallback: None,
+                gzip_json: gz_static(r#"{"k_fb":"fr-common"}"#),
+            },
+            EmbeddedLocale {
+                code: "fr-CA",
+                name: "French (Canada)",
+                native_name: "Français (Canada)",
+                dir: TextDir::Ltr,
+                fallback: Some("fr-FR"),
+                gzip_json: gz_static(
+                    r#"{"k_cb":"ca-common","k_ab":"ca-common","k_sd":"ca-common","k_ad":"ca-common"}"#,
+                ),
+            },
+        ];
+
+        let app_builtins = [EmbeddedLocale {
+            code: "fr-CA",
+            name: "French (Canada)",
+            native_name: "Français (Canada)",
+            dir: TextDir::Ltr,
+            fallback: Some("fr-FR"),
+            gzip_json: gz_static(
+                r#"{"k_ab":"ca-app-builtin","k_sd":"ca-app-builtin","k_ad":"ca-app-builtin"}"#,
+            ),
+        }];
+
+        let mut shared_dropins = BTreeMap::new();
+        shared_dropins.insert(
+            "fr-CA".to_string(),
+            make_catalog(
+                LocaleMeta {
+                    code: "fr-CA".to_string(),
+                    ..LocaleMeta::default()
+                },
+                &[("k_sd", "ca-shared-dropin"), ("k_ad", "ca-shared-dropin")],
+            ),
+        );
+
+        let mut app_dropins = BTreeMap::new();
+        app_dropins.insert(
+            "fr-CA".to_string(),
+            make_catalog(
+                LocaleMeta {
+                    code: "fr-CA".to_string(),
+                    ..LocaleMeta::default()
+                },
+                &[("k_ad", "ca-app-dropin")],
+            ),
+        );
+
+        let (loc, warnings) = build_localizer(
+            "fr-CA",
+            "en-US",
+            &app_builtins,
+            &common_builtins,
+            &app_dropins,
+            &shared_dropins,
+        );
+        assert!(warnings.is_empty(), "unexpected warnings: {warnings:?}");
+        assert_eq!(loc.active_locale(), "fr-CA");
+        assert_eq!(loc.dir(), TextDir::Ltr);
+        assert_eq!(loc.t("k_ad"), "ca-app-dropin");
+        assert_eq!(loc.t("k_sd"), "ca-shared-dropin");
+        assert_eq!(loc.t("k_ab"), "ca-app-builtin");
+        assert_eq!(loc.t("k_cb"), "ca-common");
+        assert_eq!(loc.t("k_fb"), "fr-common");
+        assert_eq!(loc.t("k_en"), "en-common");
+        assert_eq!(loc.t("k_missing"), "k_missing");
+    }
+
+    #[test]
+    fn test_list_available_locales_lazy_and_sources() {
+        // Corrupt gzip_json proves list_available_locales never decompresses.
+        let common_builtins = [
+            EmbeddedLocale {
+                code: "en-US",
+                name: "English (US)",
+                native_name: "English (US)",
+                dir: TextDir::Ltr,
+                fallback: None,
+                gzip_json: b"not-gzip",
+            },
+            EmbeddedLocale {
+                code: "ar",
+                name: "Arabic",
+                native_name: "العربية",
+                dir: TextDir::Rtl,
+                fallback: None,
+                gzip_json: b"not-gzip",
+            },
+        ];
+        let mut shared_dropins = BTreeMap::new();
+        shared_dropins.insert(
+            "ar".to_string(),
+            make_catalog(
+                LocaleMeta {
+                    code: "ar".to_string(),
+                    ..LocaleMeta::default()
+                },
+                &[("common.ok", "حسناً")],
+            ),
+        );
+        let mut app_dropins = BTreeMap::new();
+        app_dropins.insert(
+            "tlh".to_string(),
+            make_catalog(
+                LocaleMeta {
+                    code: "tlh".to_string(),
+                    name: "Klingon".to_string(),
+                    native_name: "tlhIngan Hol".to_string(),
+                    dir: TextDir::Ltr,
+                    fallback: None,
+                },
+                &[("common.ok", "luq")],
+            ),
+        );
+
+        let list = list_available_locales(&[], &common_builtins, &app_dropins, &shared_dropins);
+        let by_code: BTreeMap<_, _> = list.into_iter().map(|s| (s.code.clone(), s)).collect();
+        assert_eq!(by_code["en-US"].source, "builtin");
+        assert_eq!(by_code["ar"].source, "modified");
+        assert_eq!(by_code["ar"].dir, TextDir::Rtl);
+        assert_eq!(by_code["tlh"].source, "custom");
+        assert_eq!(by_code["tlh"].native_name, "tlhIngan Hol");
+    }
+
+    #[test]
+    fn test_minimal_rtl_dropin_preserves_builtin_rtl_dir() {
+        let common_builtins = [EmbeddedLocale {
+            code: "ar",
+            name: "Arabic",
+            native_name: "العربية",
+            dir: TextDir::Rtl,
+            fallback: None,
+            gzip_json: gz_static(r#"{"common.ok":"حسناً"}"#),
+        }];
+        let mut app_dropins = BTreeMap::new();
+        app_dropins.insert(
+            "ar".to_string(),
+            make_catalog(
+                LocaleMeta {
+                    code: "ar".to_string(),
+                    ..LocaleMeta::default()
+                },
+                &[("common.ok", "موافق")],
+            ),
+        );
+
+        let (loc, warnings) = build_localizer(
+            "ar",
+            "en-US",
+            &[],
+            &common_builtins,
+            &app_dropins,
+            &BTreeMap::new(),
+        );
+        assert!(warnings.is_empty());
+        assert_eq!(loc.dir(), TextDir::Rtl);
+        assert_eq!(loc.t("common.ok"), "موافق");
+    }
+
+    #[test]
+    fn test_export_merged_locale_json_roundtrip() {
+        let mut strings = BTreeMap::new();
+        strings.insert(
+            "common.ok".to_string(),
+            CatalogValue::Text("OK".to_string()),
+        );
+        strings.insert(
+            "caeljson.title".to_string(),
+            CatalogValue::Text("CaelJson".to_string()),
+        );
+        strings.insert(
+            "common.items".to_string(),
+            CatalogValue::Plural(PluralForms {
+                one: Some("1 item".to_string()),
+                other: "{count} items".to_string(),
+                ..PluralForms::default()
+            }),
+        );
+        let loc = Localizer::new("fr-FR".to_string(), TextDir::Ltr, strings);
+        let meta = LocaleMeta {
+            code: "fr-FR".to_string(),
+            name: "French".to_string(),
+            native_name: "Français".to_string(),
+            dir: TextDir::Ltr,
+            fallback: Some("en-US".to_string()),
+        };
+
+        let json = export_merged_locale_json(&loc, &meta).unwrap();
+        let reparsed = parse_and_sanitize_catalog(json.as_bytes(), "en-US").unwrap();
+        assert_eq!(reparsed.meta, meta);
+        assert_eq!(
+            reparsed.strings.get("common.ok"),
+            Some(&CatalogValue::Text("OK".to_string()))
+        );
+        assert_eq!(
+            reparsed.strings.get("caeljson.title"),
+            Some(&CatalogValue::Text("CaelJson".to_string()))
+        );
+        assert_eq!(
+            reparsed.strings.get("common.items"),
+            loc.strings().get("common.items")
+        );
+
+        let dir = TempDir::new().unwrap();
+        let target = dir.path().join("fr-FR.json");
+        write_exported_locale_atomic(&target, &json).unwrap();
+        let disk = std::fs::read_to_string(&target).unwrap();
+        assert_eq!(disk, json);
+        assert!(
+            write_exported_locale_atomic(Path::new(r"\\server\share\fr-FR.json"), &json).is_err()
+        );
+    }
+
+    #[test]
+    fn test_build_boot_payload_fields() {
+        let meta = AppMeta {
+            display_name: "CaelFoo",
+            slug: "caelfoo",
+            winget_id: "Cael.CaelFoo",
+            repo_owner: "cael-apps",
+            repo_slug: "caelfoo",
+            description: "Test app",
+            prog_id: "CaelFoo.Doc",
+            file_type_name: "Foo Doc",
+            file_extensions: &[".foo"],
+            mime_types: &["application/x-foo"],
+            desktop_categories: "Utility;",
+        };
+        let common_builtins = [EmbeddedLocale {
+            code: "en-US",
+            name: "English (US)",
+            native_name: "English (US)",
+            dir: TextDir::Ltr,
+            fallback: None,
+            gzip_json: gz_static(r#"{"common.ok":"OK"}"#),
+        }];
+        let payload = build_boot_payload(
+            &meta,
+            "system",
+            "de-DE",
+            &[],
+            &common_builtins,
+            &BTreeMap::new(),
+            &BTreeMap::new(),
+            vec![LoadWarning {
+                file: "app/bad.json".to_string(),
+                message: "Skipped".to_string(),
+            }],
+        );
+        assert_eq!(payload.config_language, "system");
+        assert_eq!(payload.system_locale, "de-DE");
+        assert_eq!(payload.active_locale, "en-US");
+        assert_eq!(payload.dir, TextDir::Ltr);
+        assert_eq!(payload.available_locales.len(), 1);
+        assert_eq!(
+            payload.strings.get("common.ok"),
+            Some(&CatalogValue::Text("OK".to_string()))
+        );
+        assert_eq!(payload.load_warnings.len(), 1);
+        assert!(payload.locales_dir_display.ends_with("locales"));
+        assert!(payload.shared_locales_dir_display.ends_with("locales"));
+    }
+}

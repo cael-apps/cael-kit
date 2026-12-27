@@ -1,4 +1,5 @@
 pub mod app_meta;
+pub mod i18n;
 pub mod metrics;
 pub mod single_instance;
 pub mod storage;
