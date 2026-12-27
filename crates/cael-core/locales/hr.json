@@ -116,6 +116,14 @@
     "common.prefs.font.reload": "Ponovno učitaj fontove",
     "common.prefs.font.reloaded": "Fontovi su ponovno učitani.",
     "common.prefs.font.warnings_title": "Upozorenja o fontovima",
-    "common.about.fonts_credit": "Fontovi: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Fontovi: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Tema boja",
+    "common.prefs.theme.description": "Stavite .css teme s 27 tokena u mapu tema kako biste dodali ili zamijenili palete boja.",
+    "common.prefs.theme.open_folder": "Otvori mapu tema",
+    "common.prefs.theme.reload": "Ponovno učitaj teme",
+    "common.prefs.theme.export_current": "Izvezi trenutnu temu…",
+    "common.prefs.theme.reloaded": "Teme su ponovno učitane.",
+    "common.prefs.theme.exported": "Tema je izvezena u {file}.",
+    "common.prefs.theme.warnings_title": "Upozorenja tema"
   }
 }

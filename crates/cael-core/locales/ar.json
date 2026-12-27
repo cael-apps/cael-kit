@@ -122,6 +122,14 @@
     "common.prefs.font.reload": "إعادة تحميل الخطوط",
     "common.prefs.font.reloaded": "تمت إعادة تحميل الخطوط.",
     "common.prefs.font.warnings_title": "تحذيرات الخطوط",
-    "common.about.fonts_credit": "الخطوط: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "الخطوط: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "سمة الألوان",
+    "common.prefs.theme.description": "أضف ملفات سمات .css من 27 متغيرًا إلى مجلد السمات لإضافة لوحات الألوان أو استبدالها.",
+    "common.prefs.theme.open_folder": "فتح مجلد السمات",
+    "common.prefs.theme.reload": "إعادة تحميل السمات",
+    "common.prefs.theme.export_current": "تصدير السمة الحالية…",
+    "common.prefs.theme.reloaded": "تمت إعادة تحميل السمات.",
+    "common.prefs.theme.exported": "تم تصدير السمة إلى {file}.",
+    "common.prefs.theme.warnings_title": "تحذيرات السمات"
   }
 }

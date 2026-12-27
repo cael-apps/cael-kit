@@ -45,7 +45,7 @@
     "common.about.check_updates": "Nach Updates suchen…",
     "common.about.checking": "Wird geprüft…",
     "common.about.checking_github": "GitHub Releases wird geprüft…",
-    "common.about.checked_wait": "Geprüft ({seconds}\u00a0s warten)",
+    "common.about.checked_wait": "Geprüft ({seconds} s warten)",
     "common.about.update_available": "Ein Update ist verfügbar.",
     "common.about.update_finished": "Update-Prüfung abgeschlossen.",
     "common.about.view_release": "Release auf GitHub ansehen",
@@ -74,7 +74,7 @@
     "common.toolbar.zoom_out_title": "Verkleinern (Strg+-)",
     "common.toolbar.zoom_out_aria": "Verkleinern",
     "common.toolbar.zoom_reset_title": "Zoom zurücksetzen (Strg+0)",
-    "common.toolbar.zoom_reset_aria": "Zoom zurücksetzen, {percent}\u00a0%",
+    "common.toolbar.zoom_reset_aria": "Zoom zurücksetzen, {percent} %",
     "common.toolbar.zoom_in_title": "Vergrößern (Strg+=)",
     "common.toolbar.zoom_in_aria": "Vergrößern",
     "common.toolbar.theme_system": "System",
@@ -114,6 +114,14 @@
     "common.prefs.font.reload": "Schriftarten neu laden",
     "common.prefs.font.reloaded": "Schriftarten neu geladen.",
     "common.prefs.font.warnings_title": "Schriftartenwarnungen",
-    "common.about.fonts_credit": "Schriftarten: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Schriftarten: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Farbthema",
+    "common.prefs.theme.description": "Legen Sie .css-Themes mit 27 Tokens in Ihrem Themenordner ab, um Farbpaletten hinzuzufügen oder zu überschreiben.",
+    "common.prefs.theme.open_folder": "Themes-Ordner öffnen",
+    "common.prefs.theme.reload": "Themes neu laden",
+    "common.prefs.theme.export_current": "Aktuelles Theme exportieren…",
+    "common.prefs.theme.reloaded": "Themes neu geladen.",
+    "common.prefs.theme.exported": "Theme nach {file} exportiert.",
+    "common.prefs.theme.warnings_title": "Theme-Warnungen"
   }
 }

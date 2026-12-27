@@ -118,6 +118,14 @@
     "common.prefs.font.reload": "Перезавантажити шрифти",
     "common.prefs.font.reloaded": "Шрифти перезавантажено.",
     "common.prefs.font.warnings_title": "Попередження щодо шрифтів",
-    "common.about.fonts_credit": "Шрифти: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Шрифти: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Колірна тема",
+    "common.prefs.theme.description": "Додайте теми .css із 27 токенами до теки тем, щоб додати або замінити палітри кольорів.",
+    "common.prefs.theme.open_folder": "Відкрити теку тем",
+    "common.prefs.theme.reload": "Перезавантажити теми",
+    "common.prefs.theme.export_current": "Експортувати поточну тему…",
+    "common.prefs.theme.reloaded": "Теми перезавантажено.",
+    "common.prefs.theme.exported": "Тему експортовано до {file}.",
+    "common.prefs.theme.warnings_title": "Попередження тем"
   }
 }

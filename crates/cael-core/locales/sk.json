@@ -118,6 +118,14 @@
     "common.prefs.font.reload": "Znova načítať písma",
     "common.prefs.font.reloaded": "Písma boli znova načítané.",
     "common.prefs.font.warnings_title": "Upozornenia k písmam",
-    "common.about.fonts_credit": "Písma: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Písma: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Farebná téma",
+    "common.prefs.theme.description": "Vložte témy .css s 27 tokenmi do priečinka tém a pridajte alebo nahraďte farebné palety.",
+    "common.prefs.theme.open_folder": "Otvoriť priečinok tém",
+    "common.prefs.theme.reload": "Znova načítať témy",
+    "common.prefs.theme.export_current": "Exportovať aktuálnu tému…",
+    "common.prefs.theme.reloaded": "Témy boli znova načítané.",
+    "common.prefs.theme.exported": "Téma bola exportovaná do {file}.",
+    "common.prefs.theme.warnings_title": "Upozornenia k témam"
   }
 }

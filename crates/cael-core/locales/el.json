@@ -114,6 +114,14 @@
     "common.prefs.font.reload": "Επαναφόρτωση γραμματοσειρών",
     "common.prefs.font.reloaded": "Οι γραμματοσειρές επαναφορτώθηκαν.",
     "common.prefs.font.warnings_title": "Προειδοποιήσεις γραμματοσειρών",
-    "common.about.fonts_credit": "Γραμματοσειρές: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Γραμματοσειρές: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Θέμα χρωμάτων",
+    "common.prefs.theme.description": "Τοποθετήστε θέματα .css 27 μεταβλητών στον φάκελο θεμάτων σας για να προσθέσετε ή να αντικαταστήσετε παλέτες χρωμάτων.",
+    "common.prefs.theme.open_folder": "Άνοιγμα φακέλου θεμάτων",
+    "common.prefs.theme.reload": "Επαναφόρτωση θεμάτων",
+    "common.prefs.theme.export_current": "Εξαγωγή τρέχοντος θέματος…",
+    "common.prefs.theme.reloaded": "Τα θέματα επαναφορτώθηκαν.",
+    "common.prefs.theme.exported": "Το θέμα εξήχθη στο {file}.",
+    "common.prefs.theme.warnings_title": "Προειδοποιήσεις θεμάτων"
   }
 }

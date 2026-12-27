@@ -114,6 +114,14 @@
     "common.prefs.font.reload": "Pakia upya fonti",
     "common.prefs.font.reloaded": "Fonti zimepakiwa upya.",
     "common.prefs.font.warnings_title": "Maonyo ya fonti",
-    "common.about.fonts_credit": "Fonti: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Fonti: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Mandhari ya rangi",
+    "common.prefs.theme.description": "Weka mandhari ya .css yenye tokeni 27 kwenye folda yako ya mandhari ili kuongeza au kubadilisha rangi.",
+    "common.prefs.theme.open_folder": "Fungua Folda ya Mandhari",
+    "common.prefs.theme.reload": "Pakia Upya Mandhari",
+    "common.prefs.theme.export_current": "Hamisha Mandhari ya Sasa…",
+    "common.prefs.theme.reloaded": "Mandhari imepakiwa upya.",
+    "common.prefs.theme.exported": "Mandhari imehamishwa kwenda {file}.",
+    "common.prefs.theme.warnings_title": "Maonyo ya mandhari"
   }
 }

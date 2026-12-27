@@ -114,6 +114,14 @@
     "common.prefs.font.reload": "Laadi fondid uuesti",
     "common.prefs.font.reloaded": "Fondid laaditi uuesti.",
     "common.prefs.font.warnings_title": "Fontide hoiatused",
-    "common.about.fonts_credit": "Fondid: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Fondid: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Värviteema",
+    "common.prefs.theme.description": "Aseta 27-tokenised .css-teemad oma teemade kausta, et lisada või üle kirjutada värvipalette.",
+    "common.prefs.theme.open_folder": "Ava teemade kaust",
+    "common.prefs.theme.reload": "Laadi teemad uuesti",
+    "common.prefs.theme.export_current": "Ekspordi praegune teema…",
+    "common.prefs.theme.reloaded": "Teemad laaditi uuesti.",
+    "common.prefs.theme.exported": "Teema eksporditi faili {file}.",
+    "common.prefs.theme.warnings_title": "Teemahoiatused"
   }
 }

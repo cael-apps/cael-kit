@@ -114,6 +114,14 @@
     "common.prefs.font.reload": "بارگذاری مجدد فونت‌ها",
     "common.prefs.font.reloaded": "فونت‌ها دوباره بارگذاری شدند.",
     "common.prefs.font.warnings_title": "هشدارهای فونت",
-    "common.about.fonts_credit": "فونت‌ها: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "فونت‌ها: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "پوسته رنگی",
+    "common.prefs.theme.description": "فایل‌های پوسته .css با ۲۷ توکن را در پوشه پوسته‌ها قرار دهید تا پالت‌های رنگی را اضافه یا جایگزین کنید.",
+    "common.prefs.theme.open_folder": "باز کردن پوشه پوسته‌ها",
+    "common.prefs.theme.reload": "بارگذاری مجدد پوسته‌ها",
+    "common.prefs.theme.export_current": "خروجی گرفتن از پوسته فعلی…",
+    "common.prefs.theme.reloaded": "پوسته‌ها دوباره بارگذاری شدند.",
+    "common.prefs.theme.exported": "پوسته در {file} ذخیره شد.",
+    "common.prefs.theme.warnings_title": "هشدارهای پوسته"
   }
 }

@@ -112,6 +112,14 @@
     "common.prefs.font.reload": "Tún gbé àwọn fọ́ntì wọlé",
     "common.prefs.font.reloaded": "A ti tún gbé àwọn fọ́ntì wọlé.",
     "common.prefs.font.warnings_title": "Àwọn ìkìlọ̀ fọ́ntì",
-    "common.about.fonts_credit": "Àwọn fọ́ntì: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Àwọn fọ́ntì: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Àwòrán àwọ̀",
+    "common.prefs.theme.description": "Fi àwọn fáìlì àwòrán .css 27-token sí inú fóldà àwòrán rẹ láti fi kún tàbí rọ́pò àwọ̀.",
+    "common.prefs.theme.open_folder": "Ṣí Fóldà Àwòrán",
+    "common.prefs.theme.reload": "Tun Àwòrán Gbé Jáde",
+    "common.prefs.theme.export_current": "Gbe Àwòrán Lọ́wọ́lọ́wọ́ Jáde…",
+    "common.prefs.theme.reloaded": "A ti tun àwòrán gbé jáde.",
+    "common.prefs.theme.exported": "A ti gbe àwòrán jáde sí {file}.",
+    "common.prefs.theme.warnings_title": "Ìkìlọ̀ àwòrán"
   }
 }

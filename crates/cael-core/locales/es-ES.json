@@ -45,7 +45,7 @@
     "common.about.check_updates": "Comprobar actualizaciones…",
     "common.about.checking": "Comprobando…",
     "common.about.checking_github": "Comprobando versiones en GitHub…",
-    "common.about.checked_wait": "Comprobado (espera {seconds}\u00a0s)",
+    "common.about.checked_wait": "Comprobado (espera {seconds} s)",
     "common.about.update_available": "Hay una actualización disponible.",
     "common.about.update_finished": "Comprobación de actualizaciones finalizada.",
     "common.about.view_release": "Ver versión en GitHub",
@@ -114,6 +114,14 @@
     "common.prefs.font.reload": "Recargar fuentes",
     "common.prefs.font.reloaded": "Fuentes recargadas.",
     "common.prefs.font.warnings_title": "Advertencias de fuentes",
-    "common.about.fonts_credit": "Fuentes: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Fuentes: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Tema de color",
+    "common.prefs.theme.description": "Coloca temas .css de 27 tokens en tu carpeta de temas para añadir o sobrescribir paletas de colores.",
+    "common.prefs.theme.open_folder": "Abrir carpeta de temas",
+    "common.prefs.theme.reload": "Recargar temas",
+    "common.prefs.theme.export_current": "Exportar tema actual…",
+    "common.prefs.theme.reloaded": "Temas recargados.",
+    "common.prefs.theme.exported": "Tema exportado a {file}.",
+    "common.prefs.theme.warnings_title": "Advertencias de temas"
   }
 }

@@ -118,6 +118,14 @@
     "common.prefs.font.reload": "Znovu načíst písma",
     "common.prefs.font.reloaded": "Písma byla znovu načtena.",
     "common.prefs.font.warnings_title": "Upozornění písem",
-    "common.about.fonts_credit": "Písma: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Písma: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Barevný motiv",
+    "common.prefs.theme.description": "Vložte motivy .css s 27 tokeny do složky motivů a přidejte nebo nahraďte barevné palety.",
+    "common.prefs.theme.open_folder": "Otevřít složku motivů",
+    "common.prefs.theme.reload": "Znovu načíst motivy",
+    "common.prefs.theme.export_current": "Exportovat aktuální motiv…",
+    "common.prefs.theme.reloaded": "Motivy byly znovu načteny.",
+    "common.prefs.theme.exported": "Motiv byl exportován do {file}.",
+    "common.prefs.theme.warnings_title": "Upozornění k motivům"
   }
 }

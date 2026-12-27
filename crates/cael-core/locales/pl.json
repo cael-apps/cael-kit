@@ -118,6 +118,14 @@
     "common.prefs.font.reload": "Przeładuj czcionki",
     "common.prefs.font.reloaded": "Czcionki zostały przeładowane.",
     "common.prefs.font.warnings_title": "Ostrzeżenia dotyczące czcionek",
-    "common.about.fonts_credit": "Czcionki: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Czcionki: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Motyw kolorów",
+    "common.prefs.theme.description": "Umieść motywy .css z 27 tokenami w folderze motywów, aby dodać lub nadpisać palety kolorów.",
+    "common.prefs.theme.open_folder": "Otwórz folder motywów",
+    "common.prefs.theme.reload": "Przeładuj motywy",
+    "common.prefs.theme.export_current": "Eksportuj bieżący motyw…",
+    "common.prefs.theme.reloaded": "Przeładowano motywy.",
+    "common.prefs.theme.exported": "Motyw wyeksportowano do {file}.",
+    "common.prefs.theme.warnings_title": "Ostrzeżenia dotyczące motywów"
   }
 }

@@ -114,6 +114,14 @@
     "common.prefs.font.reload": "फ़ॉन्ट फिर से लोड करें",
     "common.prefs.font.reloaded": "फ़ॉन्ट फिर से लोड किए गए।",
     "common.prefs.font.warnings_title": "फ़ॉन्ट चेतावनियाँ",
-    "common.about.fonts_credit": "फ़ॉन्ट: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "फ़ॉन्ट: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "रंग थीम",
+    "common.prefs.theme.description": "रंग पैलेट जोड़ने या बदलने के लिए अपने थीम फ़ोल्डर में 27-टोकन .css थीम रखें।",
+    "common.prefs.theme.open_folder": "थीम फ़ोल्डर खोलें",
+    "common.prefs.theme.reload": "थीम पुनः लोड करें",
+    "common.prefs.theme.export_current": "वर्तमान थीम निर्यात करें…",
+    "common.prefs.theme.reloaded": "थीम पुनः लोड की गईं।",
+    "common.prefs.theme.exported": "थीम {file} में निर्यात की गई।",
+    "common.prefs.theme.warnings_title": "थीम चेतावनियाँ"
   }
 }

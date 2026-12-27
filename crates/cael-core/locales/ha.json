@@ -114,6 +114,14 @@
     "common.prefs.font.reload": "Sake loda nau'ikan rubutu",
     "common.prefs.font.reloaded": "An sake loda nau'ikan rubutu.",
     "common.prefs.font.warnings_title": "Gargadin nau'ikan rubutu",
-    "common.about.fonts_credit": "Nau'ikan rubutu: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Nau'ikan rubutu: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Jigon launi",
+    "common.prefs.theme.description": "Saka fayilolin jigon .css masu token 27 a cikin babban fayil ɗin jigogi don ƙara ko maye gurbin launuka.",
+    "common.prefs.theme.open_folder": "Buɗe babban fayil ɗin jigogi",
+    "common.prefs.theme.reload": "Sake loda jigogi",
+    "common.prefs.theme.export_current": "Fitar da jigon yanzu…",
+    "common.prefs.theme.reloaded": "An sake loda jigogi.",
+    "common.prefs.theme.exported": "An fitar da jigo zuwa {file}.",
+    "common.prefs.theme.warnings_title": "Gargaɗin jigo"
   }
 }

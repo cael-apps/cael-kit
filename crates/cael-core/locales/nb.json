@@ -114,6 +114,14 @@
     "common.prefs.font.reload": "Last inn skrifter på nytt",
     "common.prefs.font.reloaded": "Skrifter lastet inn på nytt.",
     "common.prefs.font.warnings_title": "Skriftadvarsler",
-    "common.about.fonts_credit": "Skrifter: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Skrifter: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Fargetema",
+    "common.prefs.theme.description": "Legg 27-token .css-temaer i temamappen din for å legge til eller overstyre fargepaletter.",
+    "common.prefs.theme.open_folder": "Åpne temamappe",
+    "common.prefs.theme.reload": "Last inn temaer på nytt",
+    "common.prefs.theme.export_current": "Eksporter gjeldende tema…",
+    "common.prefs.theme.reloaded": "Temaer lastet inn på nytt.",
+    "common.prefs.theme.exported": "Tema eksportert til {file}.",
+    "common.prefs.theme.warnings_title": "Temaadvarsler"
   }
 }

@@ -114,6 +114,14 @@
     "common.prefs.font.reload": "Reload Fonts",
     "common.prefs.font.reloaded": "Fonts reloaded.",
     "common.prefs.font.warnings_title": "Font warnings",
-    "common.about.fonts_credit": "Fonts: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Fonts: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Color Theme",
+    "common.prefs.theme.description": "Drop 27-token .css themes into your themes folder to add or override color palettes.",
+    "common.prefs.theme.open_folder": "Open Themes Folder",
+    "common.prefs.theme.reload": "Reload Themes",
+    "common.prefs.theme.export_current": "Export Current Theme…",
+    "common.prefs.theme.reloaded": "Themes reloaded.",
+    "common.prefs.theme.exported": "Theme exported to {file}.",
+    "common.prefs.theme.warnings_title": "Theme warnings"
   }
 }

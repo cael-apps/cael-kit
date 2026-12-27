@@ -114,6 +114,14 @@
     "common.prefs.font.reload": "Ricarica caratteri",
     "common.prefs.font.reloaded": "Caratteri ricaricati.",
     "common.prefs.font.warnings_title": "Avvisi caratteri",
-    "common.about.fonts_credit": "Caratteri: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Caratteri: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Tema colore",
+    "common.prefs.theme.description": "Inserisci temi .css da 27 token nella cartella dei temi per aggiungere o sostituire tavolozze di colori.",
+    "common.prefs.theme.open_folder": "Apri cartella temi",
+    "common.prefs.theme.reload": "Ricarica temi",
+    "common.prefs.theme.export_current": "Esporta tema attuale…",
+    "common.prefs.theme.reloaded": "Temi ricaricati.",
+    "common.prefs.theme.exported": "Tema esportato in {file}.",
+    "common.prefs.theme.warnings_title": "Avvisi temi"
   }
 }

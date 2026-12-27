@@ -112,6 +112,14 @@
     "common.prefs.font.reload": "글꼴 다시 불러오기",
     "common.prefs.font.reloaded": "글꼴을 다시 불러왔습니다.",
     "common.prefs.font.warnings_title": "글꼴 경고",
-    "common.about.fonts_credit": "글꼴: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "글꼴: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "색상 테마",
+    "common.prefs.theme.description": "색상 팔레트를 추가하거나 재정의하려면 27개 토큰 .css 테마를 테마 폴더에 넣으세요.",
+    "common.prefs.theme.open_folder": "테마 폴더 열기",
+    "common.prefs.theme.reload": "테마 다시 불러오기",
+    "common.prefs.theme.export_current": "현재 테마 내보내기…",
+    "common.prefs.theme.reloaded": "테마를 다시 불러왔습니다.",
+    "common.prefs.theme.exported": "테마를 {file}(으)로 내보냈습니다.",
+    "common.prefs.theme.warnings_title": "테마 경고"
   }
 }

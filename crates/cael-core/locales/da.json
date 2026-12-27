@@ -114,6 +114,14 @@
     "common.prefs.font.reload": "Genindlæs skrifttyper",
     "common.prefs.font.reloaded": "Skrifttyper genindlæst.",
     "common.prefs.font.warnings_title": "Skrifttypeadvarsler",
-    "common.about.fonts_credit": "Skrifttyper: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Skrifttyper: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Farvetema",
+    "common.prefs.theme.description": "Læg 27-token .css-temaer i din temamappe for at tilføje eller tilsidesætte farvepaletter.",
+    "common.prefs.theme.open_folder": "Åbn temamappe",
+    "common.prefs.theme.reload": "Genindlæs temaer",
+    "common.prefs.theme.export_current": "Eksporter aktuelt tema…",
+    "common.prefs.theme.reloaded": "Temaer genindlæst.",
+    "common.prefs.theme.exported": "Tema eksporteret til {file}.",
+    "common.prefs.theme.warnings_title": "Temaadvarsler"
   }
 }

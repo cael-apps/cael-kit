@@ -114,6 +114,14 @@
     "common.prefs.font.reload": "Herlaai lettertipes",
     "common.prefs.font.reloaded": "Lettertipes herlaai.",
     "common.prefs.font.warnings_title": "Lettertipewaarskuwings",
-    "common.about.fonts_credit": "Lettertipes: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Lettertipes: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Kleurtema",
+    "common.prefs.theme.description": "Plaas 27-teken-.css-temas in jou temas-lêergids om kleurpalette by te voeg of te oorheers.",
+    "common.prefs.theme.open_folder": "Maak temas-lêergids oop",
+    "common.prefs.theme.reload": "Herlaai temas",
+    "common.prefs.theme.export_current": "Voer huidige tema uit…",
+    "common.prefs.theme.reloaded": "Temas herlaai.",
+    "common.prefs.theme.exported": "Tema uitgevoer na {file}.",
+    "common.prefs.theme.warnings_title": "Temawaarskuwings"
   }
 }

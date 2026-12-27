@@ -112,6 +112,14 @@
     "common.prefs.font.reload": "重新加载字体",
     "common.prefs.font.reloaded": "字体已重新加载。",
     "common.prefs.font.warnings_title": "字体警告",
-    "common.about.fonts_credit": "字体：Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "字体：Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "配色主题",
+    "common.prefs.theme.description": "将 27 个令牌的 .css 主题文件放入主题文件夹以添加或覆盖配色方案。",
+    "common.prefs.theme.open_folder": "打开主题文件夹",
+    "common.prefs.theme.reload": "重新加载主题",
+    "common.prefs.theme.export_current": "导出当前主题…",
+    "common.prefs.theme.reloaded": "主题已重新加载。",
+    "common.prefs.theme.exported": "主题已导出到 {file}。",
+    "common.prefs.theme.warnings_title": "主题警告"
   }
 }

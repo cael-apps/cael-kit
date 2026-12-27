@@ -114,6 +114,14 @@
     "common.prefs.font.reload": "Lataa fontit uudelleen",
     "common.prefs.font.reloaded": "Fontit ladattiin uudelleen.",
     "common.prefs.font.warnings_title": "Fonttivaroitukset",
-    "common.about.fonts_credit": "Fontit: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Fontit: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Väriteema",
+    "common.prefs.theme.description": "Lisää tai korvaa väripaletteja pudottamalla 27 tokenin .css-teemoja teemakansioosi.",
+    "common.prefs.theme.open_folder": "Avaa teemakansio",
+    "common.prefs.theme.reload": "Lataa teemat uudelleen",
+    "common.prefs.theme.export_current": "Vie nykyinen teema…",
+    "common.prefs.theme.reloaded": "Teemat ladattu uudelleen.",
+    "common.prefs.theme.exported": "Teema viety tiedostoon {file}.",
+    "common.prefs.theme.warnings_title": "Teemavaroitukset"
   }
 }

@@ -22,8 +22,8 @@
     "common.dialog.dont_save": "Pa anrejistre",
     "common.dialog.notice_title": "Avi",
     "common.dialog.unsaved_title": "Chanjman ki pa anrejistre",
-    "common.dialog.unsaved_message_closing": "Anrejistre chanjman yo nan «\u00a0{title}\u00a0» anvan ou fèmen?",
-    "common.dialog.unsaved_message_continuing": "Anrejistre chanjman yo nan «\u00a0{title}\u00a0» anvan ou kontinye?",
+    "common.dialog.unsaved_message_closing": "Anrejistre chanjman yo nan « {title} » anvan ou fèmen?",
+    "common.dialog.unsaved_message_continuing": "Anrejistre chanjman yo nan « {title} » anvan ou kontinye?",
     "common.dialog.external_link_title": "Ouvri lyen ekstèn",
     "common.dialog.external_link_message": "Ouvri lyen ekstèn sa a nan aplikasyon pa defo ou a?",
     "common.dialog.external_link_open": "Ouvri lyen an",
@@ -45,7 +45,7 @@
     "common.about.check_updates": "Chèche mizajou…",
     "common.about.checking": "Ap chèche…",
     "common.about.checking_github": "Ap verifye vèsyon sou GitHub…",
-    "common.about.checked_wait": "Verifye (tann {seconds}\u00a0s)",
+    "common.about.checked_wait": "Verifye (tann {seconds} s)",
     "common.about.update_available": "Gen yon mizajou ki disponib.",
     "common.about.update_finished": "Verifikasyon mizajou a fini.",
     "common.about.view_release": "Gade vèsyon an sou GitHub",
@@ -114,6 +114,14 @@
     "common.prefs.font.reload": "Rechaje polis",
     "common.prefs.font.reloaded": "Polis yo rechaje.",
     "common.prefs.font.warnings_title": "Avètisman polis",
-    "common.about.fonts_credit": "Polis: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Polis: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Tèm koulè",
+    "common.prefs.theme.description": "Depoze tèm .css 27-jeton nan dosye tèm ou pou ajoute oswa ranplase palèt koulè.",
+    "common.prefs.theme.open_folder": "Louvri dosye tèm yo",
+    "common.prefs.theme.reload": "Rechaje tèm yo",
+    "common.prefs.theme.export_current": "Ekspòte tèm aktyèl la…",
+    "common.prefs.theme.reloaded": "Tèm yo rechaje.",
+    "common.prefs.theme.exported": "Tèm ekspòte nan {file}.",
+    "common.prefs.theme.warnings_title": "Avètisman tèm"
   }
 }

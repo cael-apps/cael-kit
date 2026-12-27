@@ -114,6 +114,14 @@
     "common.prefs.font.reload": "Презареди шрифтовете",
     "common.prefs.font.reloaded": "Шрифтовете са презаредени.",
     "common.prefs.font.warnings_title": "Предупреждения за шрифтовете",
-    "common.about.fonts_credit": "Шрифтове: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Шрифтове: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Цветова тема",
+    "common.prefs.theme.description": "Поставете теми .css с 27 токена в папката за теми, за да добавите или замените цветови палитри.",
+    "common.prefs.theme.open_folder": "Отвори папката с теми",
+    "common.prefs.theme.reload": "Презареди темите",
+    "common.prefs.theme.export_current": "Експортирай текущата тема…",
+    "common.prefs.theme.reloaded": "Темите са презаредени.",
+    "common.prefs.theme.exported": "Темата е експортирана в {file}.",
+    "common.prefs.theme.warnings_title": "Предупреждения за теми"
   }
 }

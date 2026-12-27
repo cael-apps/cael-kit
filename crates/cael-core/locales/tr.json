@@ -114,6 +114,14 @@
     "common.prefs.font.reload": "Yazı tiplerini yeniden yükle",
     "common.prefs.font.reloaded": "Yazı tipleri yeniden yüklendi.",
     "common.prefs.font.warnings_title": "Yazı tipi uyarıları",
-    "common.about.fonts_credit": "Yazı tipleri: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Yazı tipleri: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Renk teması",
+    "common.prefs.theme.description": "Renk paletleri eklemek veya geçersiz kılmak için 27 tokenli .css temalarını temalar klasörünüze bırakın.",
+    "common.prefs.theme.open_folder": "Temalar Klasörünü Aç",
+    "common.prefs.theme.reload": "Temaları Yeniden Yükle",
+    "common.prefs.theme.export_current": "Geçerli Temayı Dışa Aktar…",
+    "common.prefs.theme.reloaded": "Temalar yeniden yüklendi.",
+    "common.prefs.theme.exported": "Tema {file} konumuna dışa aktarıldı.",
+    "common.prefs.theme.warnings_title": "Tema uyarıları"
   }
 }

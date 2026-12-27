@@ -112,6 +112,14 @@
     "common.prefs.font.reload": "โหลดฟอนต์ใหม่",
     "common.prefs.font.reloaded": "โหลดฟอนต์ใหม่แล้ว",
     "common.prefs.font.warnings_title": "คำเตือนเกี่ยวกับฟอนต์",
-    "common.about.fonts_credit": "ฟอนต์: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "ฟอนต์: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "ธีมสี",
+    "common.prefs.theme.description": "วางไฟล์ธีม .css แบบ 27 โทเค็นในโฟลเดอร์ธีมของคุณเพื่อเพิ่มหรือแทนที่ชุดสี",
+    "common.prefs.theme.open_folder": "เปิดโฟลเดอร์ธีม",
+    "common.prefs.theme.reload": "โหลดธีมใหม่",
+    "common.prefs.theme.export_current": "ส่งออกธีมปัจจุบัน…",
+    "common.prefs.theme.reloaded": "โหลดธีมใหม่แล้ว",
+    "common.prefs.theme.exported": "ส่งออกธีมไปยัง {file} แล้ว",
+    "common.prefs.theme.warnings_title": "คำเตือนธีม"
   }
 }

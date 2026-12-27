@@ -9,6 +9,8 @@
   "strings": {
     "common.prefs.language.description": "Changes apply immediately. Drop customised .json catalogues into your locales folder to override or add languages.",
     "common.prefs.language.warnings_title": "Localisation warnings",
-    "common.about.license": "Licence"
+    "common.about.license": "Licence",
+    "common.prefs.theme.color_label": "Colour Theme",
+    "common.prefs.theme.description": "Drop 27-token .css themes into your themes folder to add or override colour palettes."
   }
 }

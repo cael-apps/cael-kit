@@ -114,6 +114,14 @@
     "common.prefs.font.reload": "Torna a carregar els tipus",
     "common.prefs.font.reloaded": "S'han tornat a carregar els tipus de lletra.",
     "common.prefs.font.warnings_title": "Avisos de tipus de lletra",
-    "common.about.fonts_credit": "Tipus de lletra: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Tipus de lletra: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Tema de colors",
+    "common.prefs.theme.description": "Col·loqueu temes .css de 27 testimonis a la carpeta de temes per afegir o substituir paletes de colors.",
+    "common.prefs.theme.open_folder": "Obre la carpeta de temes",
+    "common.prefs.theme.reload": "Recarrega els temes",
+    "common.prefs.theme.export_current": "Exporta el tema actual…",
+    "common.prefs.theme.reloaded": "Temes recarregats.",
+    "common.prefs.theme.exported": "Tema exportat a {file}.",
+    "common.prefs.theme.warnings_title": "Avisos de temes"
   }
 }

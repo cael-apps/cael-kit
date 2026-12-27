@@ -114,6 +114,14 @@
     "common.prefs.font.reload": "ቅርጸ-ቁምፊዎችን ዳግም ጫን",
     "common.prefs.font.reloaded": "ቅርጸ-ቁምፊዎች ዳግም ተጭነዋል።",
     "common.prefs.font.warnings_title": "የቅርጸ-ቁምፊ ማስጠንቀቂያዎች",
-    "common.about.fonts_credit": "ቅርጸ-ቁምፊዎች: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "ቅርጸ-ቁምፊዎች: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "የቀለም ገጽታ",
+    "common.prefs.theme.description": "የቀለም ገጽታዎችን ለማከል ወይም ለመተካት 27-token .css ገጽታዎችን በገጽታዎች አቃፊዎ ውስጥ ያስቀምጡ።",
+    "common.prefs.theme.open_folder": "የገጽታዎች አቃፊ ክፈት",
+    "common.prefs.theme.reload": "ገጽታዎችን ዳግም ጫን",
+    "common.prefs.theme.export_current": "የአሁኑን ገጽታ ላክ…",
+    "common.prefs.theme.reloaded": "ገጽታዎች ዳግም ተጭነዋል።",
+    "common.prefs.theme.exported": "ገጽታ ወደ {file} ተልኳል።",
+    "common.prefs.theme.warnings_title": "የገጽታ ማስጠንቀቂያዎች"
   }
 }

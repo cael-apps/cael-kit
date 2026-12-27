@@ -118,6 +118,14 @@
     "common.prefs.font.reload": "Įkelti šriftus iš naujo",
     "common.prefs.font.reloaded": "Šriftai įkelti iš naujo.",
     "common.prefs.font.warnings_title": "Šriftų įspėjimai",
-    "common.about.fonts_credit": "Šriftai: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Šriftai: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Spalvų tema",
+    "common.prefs.theme.description": "Įkelkite 27 žetonų .css temas į temų aplanką, kad pridėtumėte arba pakeistumėte spalvų paletes.",
+    "common.prefs.theme.open_folder": "Atidaryti temų aplanką",
+    "common.prefs.theme.reload": "Įkelti temas iš naujo",
+    "common.prefs.theme.export_current": "Eksportuoti dabartinę temą…",
+    "common.prefs.theme.reloaded": "Temos įkeltos iš naujo.",
+    "common.prefs.theme.exported": "Tema eksportuota į {file}.",
+    "common.prefs.theme.warnings_title": "Temų įspėjimai"
   }
 }

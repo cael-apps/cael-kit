@@ -116,6 +116,14 @@
     "common.prefs.font.reload": "Reîncarcă fonturile",
     "common.prefs.font.reloaded": "Fonturile au fost reîncărcate.",
     "common.prefs.font.warnings_title": "Avertismente fonturi",
-    "common.about.fonts_credit": "Fonturi: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Fonturi: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Temă de culori",
+    "common.prefs.theme.description": "Plasați teme .css cu 27 de tokenuri în dosarul de teme pentru a adăuga sau înlocui palete de culori.",
+    "common.prefs.theme.open_folder": "Deschide dosarul de teme",
+    "common.prefs.theme.reload": "Reîncarcă temele",
+    "common.prefs.theme.export_current": "Exportă tema curentă…",
+    "common.prefs.theme.reloaded": "Temele au fost reîncărcate.",
+    "common.prefs.theme.exported": "Tema a fost exportată în {file}.",
+    "common.prefs.theme.warnings_title": "Avertismente pentru teme"
   }
 }

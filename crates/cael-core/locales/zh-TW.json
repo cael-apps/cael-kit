@@ -112,6 +112,14 @@
     "common.prefs.font.reload": "重新載入字型",
     "common.prefs.font.reloaded": "字型已重新載入。",
     "common.prefs.font.warnings_title": "字型警告",
-    "common.about.fonts_credit": "字型：Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "字型：Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "色彩主題",
+    "common.prefs.theme.description": "將 27 個權杖的 .css 主題檔放入主題資料夾，以新增或覆寫配色方案。",
+    "common.prefs.theme.open_folder": "開啟主題資料夾",
+    "common.prefs.theme.reload": "重新載入主題",
+    "common.prefs.theme.export_current": "匯出目前主題…",
+    "common.prefs.theme.reloaded": "已重新載入主題。",
+    "common.prefs.theme.exported": "已將主題匯出至 {file}。",
+    "common.prefs.theme.warnings_title": "主題警告"
   }
 }

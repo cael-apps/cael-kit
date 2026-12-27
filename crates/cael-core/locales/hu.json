@@ -114,6 +114,14 @@
     "common.prefs.font.reload": "Betűtípusok újratöltése",
     "common.prefs.font.reloaded": "Betűtípusok újratöltve.",
     "common.prefs.font.warnings_title": "Betűtípus-figyelmeztetések",
-    "common.about.fonts_credit": "Betűtípusok: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Betűtípusok: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Színtéma",
+    "common.prefs.theme.description": "Helyezzen 27 tokenes .css témákat a témák mappába új színpaletták hozzáadásához vagy felülírásához.",
+    "common.prefs.theme.open_folder": "Témák mappa megnyitása",
+    "common.prefs.theme.reload": "Témák újratöltése",
+    "common.prefs.theme.export_current": "Aktuális téma exportálása…",
+    "common.prefs.theme.reloaded": "Témák újratöltve.",
+    "common.prefs.theme.exported": "Téma exportálva ide: {file}.",
+    "common.prefs.theme.warnings_title": "Témafigyelmeztetések"
   }
 }

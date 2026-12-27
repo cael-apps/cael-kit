@@ -112,6 +112,14 @@
     "common.prefs.font.reload": "Tải lại phông chữ",
     "common.prefs.font.reloaded": "Đã tải lại phông chữ.",
     "common.prefs.font.warnings_title": "Cảnh báo phông chữ",
-    "common.about.fonts_credit": "Phông chữ: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Phông chữ: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Chủ đề màu",
+    "common.prefs.theme.description": "Thả các tệp chủ đề .css 27 token vào thư mục chủ đề để thêm hoặc ghi đè bảng màu.",
+    "common.prefs.theme.open_folder": "Mở thư mục chủ đề",
+    "common.prefs.theme.reload": "Tải lại chủ đề",
+    "common.prefs.theme.export_current": "Xuất chủ đề hiện tại…",
+    "common.prefs.theme.reloaded": "Đã tải lại chủ đề.",
+    "common.prefs.theme.exported": "Đã xuất chủ đề ra {file}.",
+    "common.prefs.theme.warnings_title": "Cảnh báo chủ đề"
   }
 }

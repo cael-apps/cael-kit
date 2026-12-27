@@ -5,6 +5,19 @@ All notable changes to `cael-kit` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [0.6.0] - 2026-12-27
+
+### Added
+- **Hardened Dual-Dir Drop-In Themes (`cael-core::themes` & `AppMeta`):**
+  - Added `AppMeta::themes_dir_with_base`, `shared_themes_dir`, and `shared_themes_dir_with_base` (`%APPDATA%\Cael\themes\` / `~/.config/cael/themes/`), matching `locales/` and `fonts/`.
+  - Added `ThemeWarning`, `ThemeCatalog`, `load_themes`, `load_themes_with_dirs`, `resolve_theme_css_with_dirs`, `valid_theme_slug`, and `sanitize_theme_display_name` with app-over-shared-over-builtin precedence.
+  - Hardened directory/file scanning and `load_custom_css_from` with pre-open UNC/device/NTFS-ADS/symlink/reparse validation, `open_verified_local_file`, UTF-8 checks, `2 MiB` / `32 per dir` / `64 total` / `256 scanned` / `32 warnings` caps, OS junk + `README.md` ignore list, and basename-only BiDi-stripped warnings.
+  - Added `format_exported_theme_css`, `build_export_theme_css`, and `write_exported_theme_atomic` helpers.
+- **Shared Theme Drop-In Preferences UI (`cael-ui`):** Added `window.CaelUI.renderThemeWarnings` and `window.CaelUI.buildThemeActionsSection` (`#btn-themes-open-folder`, optional `#btn-themes-open-custom-css`, `#btn-themes-export`, `#btn-themes-reload`, `#pref-themes-status`, `#pref-themes-warnings`).
+- **Theme Drop-In Localization Keys (`cael-core/locales`):** Added 8 `common.prefs.theme.*` keys across all 40 full base locales (plus `en-GB`/`en-CA` spelling deltas).
+
 ## [0.5.0] - 2026-12-27
 
 ### Added

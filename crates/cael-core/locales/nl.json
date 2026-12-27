@@ -114,6 +114,14 @@
     "common.prefs.font.reload": "Lettertypen opnieuw laden",
     "common.prefs.font.reloaded": "Lettertypen opnieuw geladen.",
     "common.prefs.font.warnings_title": "Lettertypewaarschuwingen",
-    "common.about.fonts_credit": "Lettertypen: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Lettertypen: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Kleurthema",
+    "common.prefs.theme.description": "Plaats .css-thema's met 27 tokens in je themamap om kleurenpaletten toe te voegen of te overschrijven.",
+    "common.prefs.theme.open_folder": "Themamap openen",
+    "common.prefs.theme.reload": "Thema's herladen",
+    "common.prefs.theme.export_current": "Huidig thema exporteren…",
+    "common.prefs.theme.reloaded": "Thema's herladen.",
+    "common.prefs.theme.exported": "Thema geëxporteerd naar {file}.",
+    "common.prefs.theme.warnings_title": "Themawaarschuwingen"
   }
 }

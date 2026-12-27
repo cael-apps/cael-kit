@@ -112,6 +112,14 @@
     "common.prefs.font.reload": "フォントを再読み込み",
     "common.prefs.font.reloaded": "フォントを再読み込みしました。",
     "common.prefs.font.warnings_title": "フォントの警告",
-    "common.about.fonts_credit": "フォント: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "フォント: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "カラーテーマ",
+    "common.prefs.theme.description": "カラーパレットを追加・上書きするには、27トークンの .css テーマをテーマフォルダーに配置してください。",
+    "common.prefs.theme.open_folder": "テーマフォルダーを開く",
+    "common.prefs.theme.reload": "テーマを再読み込み",
+    "common.prefs.theme.export_current": "現在のテーマをエクスポート…",
+    "common.prefs.theme.reloaded": "テーマを再読み込みしました。",
+    "common.prefs.theme.exported": "テーマを {file} にエクスポートしました。",
+    "common.prefs.theme.warnings_title": "テーマの警告"
   }
 }

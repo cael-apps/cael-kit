@@ -112,6 +112,14 @@
     "common.prefs.font.reload": "Muat ulang font",
     "common.prefs.font.reloaded": "Font dimuat ulang.",
     "common.prefs.font.warnings_title": "Peringatan font",
-    "common.about.fonts_credit": "Font: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Font: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Tema warna",
+    "common.prefs.theme.description": "Letakkan tema .css 27-token ke folder tema untuk menambah atau mengganti palet warna.",
+    "common.prefs.theme.open_folder": "Buka Folder Tema",
+    "common.prefs.theme.reload": "Muat Ulang Tema",
+    "common.prefs.theme.export_current": "Ekspor Tema Saat Ini…",
+    "common.prefs.theme.reloaded": "Tema dimuat ulang.",
+    "common.prefs.theme.exported": "Tema diekspor ke {file}.",
+    "common.prefs.theme.warnings_title": "Peringatan tema"
   }
 }

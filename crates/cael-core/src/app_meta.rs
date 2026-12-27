@@ -56,6 +56,26 @@ impl AppMeta {
         self.config_dir().join("themes")
     }
 
+    pub fn themes_dir_with_base(&self, base: &Path) -> PathBuf {
+        self.config_dir_with_base(base).join("themes")
+    }
+
+    pub fn shared_themes_dir() -> PathBuf {
+        let base = dirs::config_dir().unwrap_or_else(|| PathBuf::from("."));
+        Self::shared_themes_dir_with_base(&base)
+    }
+
+    pub fn shared_themes_dir_with_base(base: &Path) -> PathBuf {
+        #[cfg(target_os = "windows")]
+        {
+            base.join("Cael").join("themes")
+        }
+        #[cfg(not(target_os = "windows"))]
+        {
+            base.join("cael").join("themes")
+        }
+    }
+
     pub fn locales_dir(&self) -> PathBuf {
         self.config_dir().join("locales")
     }
@@ -251,6 +271,38 @@ mod tests {
             assert_eq!(
                 AppMeta::shared_locales_dir_with_base(base),
                 base.join("cael").join("locales")
+            );
+        }
+    }
+
+    #[test]
+    fn test_themes_dir_paths() {
+        let base = Path::new("base");
+        let meta = AppMeta {
+            display_name: "CaelFoo",
+            slug: "caelfoo",
+            ..SAMPLE_META
+        };
+        #[cfg(target_os = "windows")]
+        {
+            assert_eq!(
+                meta.themes_dir_with_base(base),
+                base.join("Cael").join("CaelFoo").join("themes")
+            );
+            assert_eq!(
+                AppMeta::shared_themes_dir_with_base(base),
+                base.join("Cael").join("themes")
+            );
+        }
+        #[cfg(not(target_os = "windows"))]
+        {
+            assert_eq!(
+                meta.themes_dir_with_base(base),
+                base.join("cael").join("caelfoo").join("themes")
+            );
+            assert_eq!(
+                AppMeta::shared_themes_dir_with_base(base),
+                base.join("cael").join("themes")
             );
         }
     }

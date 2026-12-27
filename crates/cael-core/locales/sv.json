@@ -114,6 +114,14 @@
     "common.prefs.font.reload": "Läs in teckensnitt igen",
     "common.prefs.font.reloaded": "Teckensnitt lästes in igen.",
     "common.prefs.font.warnings_title": "Teckensnittsvarningar",
-    "common.about.fonts_credit": "Teckensnitt: Atkinson Hyperlegible ({license})"
+    "common.about.fonts_credit": "Teckensnitt: Atkinson Hyperlegible ({license})",
+    "common.prefs.theme.color_label": "Färgtema",
+    "common.prefs.theme.description": "Lägg 27-token .css-teman i din temamapp för att lägga till eller åsidosätta färgpaletter.",
+    "common.prefs.theme.open_folder": "Öppna temamapp",
+    "common.prefs.theme.reload": "Läs in teman igen",
+    "common.prefs.theme.export_current": "Exportera aktuellt tema…",
+    "common.prefs.theme.reloaded": "Teman inlästa igen.",
+    "common.prefs.theme.exported": "Tema exporterat till {file}.",
+    "common.prefs.theme.warnings_title": "Temavarningar"
   }
 }
