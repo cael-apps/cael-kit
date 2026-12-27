@@ -55,6 +55,12 @@ cael-ui = { path = "../cael-kit/crates/cael-ui" }
 
 ---
 
+## Localization
+
+`cael-core` embeds 47 shared `common.*` localization catalogs offline (40 full base locales + 7 sparse regional deltas, excluding `ru` and `he`). Non-English built-in catalogs were initially AI-translated and validated structurally; native-speaker corrections are welcome via GitHub issues, pull requests, or local drop-in overrides — see [`crates/cael-core/locales/README.md`](crates/cael-core/locales/README.md).
+
+---
+
 ## Data Locations
 
 Host applications parameterized via `cael_core::AppMeta` store configuration and cache files under the CaelApps publisher directory:
