@@ -1,0 +1,12 @@
+[package]
+name = "cael-i18n"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Pure-Rust catalog, CLDR plural, and BiDi-safe localization engine for CaelApps"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+flate2 = { workspace = true }
