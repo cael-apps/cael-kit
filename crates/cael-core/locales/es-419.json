@@ -1,0 +1,25 @@
+{
+  "_meta": {
+    "code": "es-419",
+    "name": "Spanish (Latin America)",
+    "nativeName": "Español (Latinoamérica)",
+    "dir": "ltr",
+    "fallback": "es-ES"
+  },
+  "strings": {
+    "common.dialog.unsaved_message_closing": "¿Guardar los cambios en “{title}” antes de cerrar?",
+    "common.dialog.unsaved_message_continuing": "¿Guardar los cambios en “{title}” antes de continuar?",
+    "common.dialog.external_link_message": "¿Abrir este enlace externo en su aplicación predeterminada?",
+    "common.prefs.language.description": "Los cambios se aplican de inmediato. Coloque catálogos .json personalizados en la carpeta de idiomas para reemplazar o agregar idiomas.",
+    "common.prefs.language.changed": "Idioma actualizado a {language}.",
+    "common.about.check_updates": "Buscar actualizaciones…",
+    "common.about.checking": "Verificando…",
+    "common.about.checking_github": "Verificando versiones en GitHub…",
+    "common.about.checked_wait": "Verificado (espere {seconds}\u00a0s)",
+    "common.about.update_finished": "Verificación de actualizaciones finalizada.",
+    "common.palette.placeholder": "Escriba para buscar comandos, temas o encabezados…",
+    "common.toolbar.theme_cycle_title": "Cambiar tema (Ctrl+Shift+T)",
+    "common.toolbar.always_on_top_title": "Siempre visible (Ctrl+Shift+P)",
+    "common.toolbar.always_on_top_aria": "Siempre visible"
+  }
+}

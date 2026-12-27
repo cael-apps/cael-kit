@@ -1,0 +1,26 @@
+{
+  "_meta": {
+    "code": "fr-CA",
+    "name": "French (Canada)",
+    "nativeName": "Français (Canada)",
+    "dir": "ltr",
+    "fallback": "fr-FR"
+  },
+  "strings": {
+    "common.a11y.close_about": "Fermer la boîte de dialogue À propos",
+    "common.dialog.unsaved_message_closing": "Enregistrer les modifications apportées à «\u00a0{title}\u00a0» avant de fermer?",
+    "common.dialog.unsaved_message_continuing": "Enregistrer les modifications apportées à «\u00a0{title}\u00a0» avant de continuer?",
+    "common.dialog.external_link_message": "Ouvrir ce lien externe dans votre application par défaut?",
+    "common.prefs.language.description": "Les modifications s’appliquent immédiatement. Déposez des catalogues .json personnalisés dans votre dossier de paramètres régionaux pour remplacer ou ajouter des langues.",
+    "common.prefs.language.open_folder": "Ouvrir le dossier des paramètres régionaux",
+    "common.prefs.language.export_template": "Exporter le gabarit de traduction…",
+    "common.prefs.language.export_current": "Exporter les paramètres régionaux actuels…",
+    "common.prefs.language.reload": "Recharger les paramètres régionaux",
+    "common.prefs.language.warnings_title": "Avertissements de paramètres régionaux",
+    "common.prefs.language.reloaded": "Paramètres régionaux rechargés.",
+    "common.about.check_updates": "Vérifier les mises à jour…",
+    "common.about.checking": "Vérification…",
+    "common.about.checked_wait": "Vérifié (attendre {seconds}\u00a0s)",
+    "common.palette.placeholder": "Tapez pour rechercher des commandes, des thèmes ou des titres…"
+  }
+}

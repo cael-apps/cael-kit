@@ -1,0 +1,13 @@
+{
+  "_meta": {
+    "code": "en-CA",
+    "name": "English (Canada)",
+    "nativeName": "English (Canada)",
+    "dir": "ltr",
+    "fallback": "en-US"
+  },
+  "strings": {
+    "common.prefs.language.description": "Changes apply immediately. Drop customized .json catalogues into your locales folder to override or add languages.",
+    "common.about.license": "Licence"
+  }
+}

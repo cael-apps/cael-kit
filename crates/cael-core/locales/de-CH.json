@@ -1,0 +1,28 @@
+{
+  "_meta": {
+    "code": "de-CH",
+    "name": "German (Switzerland)",
+    "nativeName": "Deutsch (Schweiz)",
+    "dir": "ltr",
+    "fallback": "de-DE"
+  },
+  "strings": {
+    "common.a11y.close_dialog": "Dialog schliessen",
+    "common.a11y.close_preferences": "Einstellungen schliessen",
+    "common.a11y.close_about": "Info-Dialog schliessen",
+    "common.dialog.close": "Schliessen",
+    "common.dialog.unsaved_message_closing": "Änderungen an «{title}» vor dem Schliessen speichern?",
+    "common.dialog.unsaved_message_continuing": "Änderungen an «{title}» vor dem Fortfahren speichern?",
+    "common.toolbar.commands_title": "Befehlspalette (Ctrl+K)",
+    "common.toolbar.zoom_out_title": "Verkleinern (Ctrl+-)",
+    "common.toolbar.zoom_reset_title": "Zoom zurücksetzen (Ctrl+0)",
+    "common.toolbar.zoom_in_title": "Vergrössern (Ctrl+=)",
+    "common.toolbar.zoom_in_aria": "Vergrössern",
+    "common.toolbar.theme_cycle_title": "Design wechseln (Ctrl+Shift+T)",
+    "common.toolbar.always_on_top_title": "Immer im Vordergrund (Ctrl+Shift+P)",
+    "common.tabs.close_title": "Tab schliessen (Ctrl+W)",
+    "common.tabs.close_aria": "{title} schliessen",
+    "common.tabs.close_unsaved_aria": "{title} schliessen (ungespeicherte Änderungen)",
+    "common.tabs.new_tab_title": "Neuer Tab (Ctrl+T)"
+  }
+}

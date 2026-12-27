@@ -1277,9 +1277,24 @@ mod tests {
 
     #[test]
     fn test_builtin_common_locales_all_decompress() {
-        let expected = ["en-US", "en-GB", "ar", "uk", "ja"];
+        let expected = [
+            "en-US", "en-GB", "en-CA", "en-AU", "es-ES", "es-419", "fr-FR", "fr-CA", "de-DE",
+            "de-CH", "pt-BR", "pt-PT", "ht", "nl", "it", "fi", "sv", "nb", "da", "ca", "uk", "pl",
+            "cs", "sk", "hr", "ro", "lt", "hu", "tr", "el", "bg", "et", "ar", "fa", "sw", "af",
+            "am", "ha", "yo", "ja", "ko", "zh-CN", "zh-TW", "hi", "id", "vi", "th",
+        ];
+        let deltas = [
+            "en-GB", "en-CA", "en-AU", "es-419", "fr-CA", "de-CH", "pt-PT",
+        ];
+        assert_eq!(expected.len(), 47);
         assert_eq!(BUILTIN_COMMON_LOCALES.len(), expected.len());
         assert_eq!(BUILTIN_COMMON_LOCALES[0].code, "en-US");
+        assert!(
+            !BUILTIN_COMMON_LOCALES
+                .iter()
+                .any(|e| matches!(e.code, "ru" | "he")),
+            "ru and he must remain excluded from default roster"
+        );
 
         let mut parsed_by_code = BTreeMap::new();
         for entry in BUILTIN_COMMON_LOCALES {
@@ -1300,7 +1315,7 @@ mod tests {
             parsed_by_code.insert(entry.code, cat);
         }
 
-        // Verify raw seed JSON files on disk contain no forbidden BiDi controls or HTML tags
+        // Verify raw JSON files on disk contain no forbidden BiDi controls or HTML tags
         // prior to sanitization in parse_and_sanitize_catalog.
         let locales_dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("locales");
         for code in expected {
@@ -1319,21 +1334,23 @@ mod tests {
         }
 
         // Verify en-US base keys, zero orphan keys, value kinds, and placeholder parity
-        // across all locales (including en-GB).
+        // across all 47 locales (40 full base + 7 sparse regional deltas).
         let en_us = &parsed_by_code["en-US"];
-        for code in ["ar", "uk", "ja"] {
-            let cat = &parsed_by_code[code];
-            assert_eq!(
-                cat.strings.len(),
-                en_us.strings.len(),
-                "{code} key count mismatch vs en-US"
-            );
-            for k in en_us.strings.keys() {
-                assert!(cat.strings.contains_key(k), "{code} missing key {k}");
+        for code in expected {
+            if code == "en-US" {
+                continue;
             }
-        }
-        for code in ["en-GB", "ar", "uk", "ja"] {
             let cat = &parsed_by_code[code];
+            if !deltas.contains(&code) {
+                assert_eq!(
+                    cat.strings.len(),
+                    en_us.strings.len(),
+                    "{code} key count mismatch vs en-US"
+                );
+                for k in en_us.strings.keys() {
+                    assert!(cat.strings.contains_key(k), "{code} missing key {k}");
+                }
+            }
             for (k, loc_val) in &cat.strings {
                 let en_val = en_us
                     .strings
@@ -1378,16 +1395,68 @@ mod tests {
             }
         }
 
-        // en-GB must be a strict sparse regional delta (no keys duplicated identically from en-US).
-        let en_gb = &parsed_by_code["en-GB"];
-        assert!(!en_gb.strings.is_empty());
-        assert!(en_gb.strings.len() < en_us.strings.len());
-        for (k, gb_val) in &en_gb.strings {
-            assert_ne!(
-                en_us.strings.get(k),
-                Some(gb_val),
-                "en-GB duplicates identical en-US key {k}"
+        // Sparse regional deltas must never duplicate identical resolved parent values.
+        for code in deltas {
+            let cat = &parsed_by_code[code];
+            assert!(
+                cat.strings.len() < en_us.strings.len(),
+                "{code} delta must be smaller than en-US"
             );
+            for (k, delta_val) in &cat.strings {
+                let mut cur = cat.meta.fallback.as_deref();
+                let mut parent_val = None;
+                while let Some(fb) = cur {
+                    if let Some(pcat) = parsed_by_code.get(fb) {
+                        if let Some(pv) = pcat.strings.get(k) {
+                            parent_val = Some(pv);
+                            break;
+                        }
+                        cur = pcat.meta.fallback.as_deref();
+                    } else {
+                        break;
+                    }
+                }
+                assert_ne!(
+                    parent_val,
+                    Some(delta_val),
+                    "{code} duplicates identical parent value for {k}"
+                );
+            }
+        }
+        assert!(
+            !parsed_by_code["en-GB"].strings.is_empty(),
+            "en-GB should override UK strings"
+        );
+        // Swiss German (de-CH) resolved against de-DE fallback must contain zero eszett ('ß').
+        let empty = BTreeMap::new();
+        let (de_ch, de_ch_warn) = build_localizer(
+            "de-CH",
+            "en-US",
+            &[],
+            BUILTIN_COMMON_LOCALES,
+            &empty,
+            &empty,
+        );
+        assert!(de_ch_warn.is_empty(), "de-CH warnings: {de_ch_warn:?}");
+        for (k, v) in de_ch.strings() {
+            match v {
+                CatalogValue::Text(s) => assert!(!s.contains('ß'), "resolved de-CH {k} contains ß"),
+                CatalogValue::Plural(p) => {
+                    for s in [
+                        p.zero.as_deref(),
+                        p.one.as_deref(),
+                        p.two.as_deref(),
+                        p.few.as_deref(),
+                        p.many.as_deref(),
+                        Some(p.other.as_str()),
+                    ]
+                    .into_iter()
+                    .flatten()
+                    {
+                        assert!(!s.contains('ß'), "resolved de-CH {k} contains ß");
+                    }
+                }
+            }
         }
     }
 
@@ -1493,6 +1562,84 @@ mod tests {
         assert!(uk_ua_warn.is_empty(), "uk-UA warnings: {uk_ua_warn:?}");
         assert_eq!(uk_ua.dir(), TextDir::Ltr);
         assert_eq!(uk_ua.t("common.dialog.ok"), "Гаразд");
+
+        // Persian RTL.
+        let (fa, fa_warn) =
+            build_localizer("fa", "en-US", &[], BUILTIN_COMMON_LOCALES, &empty, &empty);
+        assert!(fa_warn.is_empty(), "fa warnings: {fa_warn:?}");
+        assert_eq!(fa.dir(), TextDir::Rtl);
+
+        // Multi-hop regional fallbacks resolve expected strings with zero warnings.
+        for (tag, key, expected_val) in [
+            ("en-AU", "common.about.license", "Licence"),
+            ("en-CA", "common.about.license", "Licence"),
+            ("es-419", "common.about.checking", "Verificando…"),
+            (
+                "fr-CA",
+                "common.prefs.language.export_template",
+                "Exporter le gabarit de traduction…",
+            ),
+            ("de-CH", "common.dialog.close", "Schliessen"),
+            ("pt-PT", "common.dialog.save", "Guardar"),
+            ("it-CH", "common.dialog.save", "Salva"),
+            ("nl-BE", "common.dialog.save", "Opslaan"),
+        ] {
+            let (loc, warns) =
+                build_localizer(tag, "en-US", &[], BUILTIN_COMMON_LOCALES, &empty, &empty);
+            assert!(warns.is_empty(), "{tag} warnings: {warns:?}");
+            assert_eq!(loc.dir(), TextDir::Ltr, "{tag} dir mismatch");
+            assert_eq!(loc.t(key), expected_val, "{tag} {key} mismatch");
+        }
+
+        // 4-form (pl/cs/sk/lt) plurals produce pairwise distinct integer forms (1, 2, 5)
+        // plus a populated 4th branch for fractional 1.5.
+        for (code, expected_frac_cat) in [
+            ("pl", cael_i18n::PluralCategory::Other),
+            ("cs", cael_i18n::PluralCategory::Many),
+            ("sk", cael_i18n::PluralCategory::Many),
+            ("lt", cael_i18n::PluralCategory::Many),
+        ] {
+            let (loc, warns) =
+                build_localizer(code, "en-US", &[], BUILTIN_COMMON_LOCALES, &empty, &empty);
+            assert!(warns.is_empty(), "{code} warnings: {warns:?}");
+            let f1 = loc.t_plural("common.status.items", 1, &[]);
+            let f2 = loc.t_plural("common.status.items", 2, &[]);
+            let f5 = loc.t_plural("common.status.items", 5, &[]);
+            assert_ne!(f1, f2, "{code} 1 vs 2");
+            assert_ne!(f2, f5, "{code} 2 vs 5");
+            assert_ne!(f1, f5, "{code} 1 vs 5");
+            assert_eq!(
+                cael_i18n::cldr_cardinal_category(code, 1.5),
+                expected_frac_cat,
+                "{code} 1.5 CLDR category"
+            );
+            match loc.strings().get("common.status.items") {
+                Some(CatalogValue::Plural(p)) => {
+                    let fourth = if expected_frac_cat == cael_i18n::PluralCategory::Other {
+                        Some(p.other.as_str())
+                    } else {
+                        p.many.as_deref()
+                    };
+                    assert!(
+                        fourth.is_some_and(|s| !s.is_empty()),
+                        "{code} missing 4th plural form"
+                    );
+                }
+                other => panic!("{code} expected plural object, got {other:?}"),
+            }
+        }
+        // 3-form (hr/ro) plurals produce pairwise distinct outputs (hr: 1,2,5; ro: 1,2,20).
+        for (code, counts) in [("hr", [1u64, 2, 5]), ("ro", [1u64, 2, 20])] {
+            let (loc, warns) =
+                build_localizer(code, "en-US", &[], BUILTIN_COMMON_LOCALES, &empty, &empty);
+            assert!(warns.is_empty(), "{code} warnings: {warns:?}");
+            let f0 = loc.t_plural("common.status.items", counts[0], &[]);
+            let f1 = loc.t_plural("common.status.items", counts[1], &[]);
+            let f2 = loc.t_plural("common.status.items", counts[2], &[]);
+            assert_ne!(f0, f1, "{code} {} vs {}", counts[0], counts[1]);
+            assert_ne!(f1, f2, "{code} {} vs {}", counts[1], counts[2]);
+            assert_ne!(f0, f2, "{code} {} vs {}", counts[0], counts[2]);
+        }
     }
 
     #[test]

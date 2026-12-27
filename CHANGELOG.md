@@ -5,6 +5,15 @@ All notable changes to `cael-kit` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-27
+
+### Added
+- **47-Locale Full Common Pack (`cael-core`):** Expanded `crates/cael-core/locales/` from the 5-locale seed to the full **47-locale** default roster (**40 full base locales + 7 sparse regional deltas**: `en-GB`, `en-CA`, `en-AU`, `es-419`, `fr-CA`, `de-CH`, `pt-PT`; explicitly excluding `ru` and `he`), covering Americas, Europe, Middle East (`ar`, `fa` RTL), Africa (`sw`, `af`, `am`, `ha`, `yo`), and Asia (`ja`, `ko`, `zh-CN`, `zh-TW`, `hi`, `id`, `vi`, `th`).
+- **Expanded Locale Coverage Tests (`cael-core::i18n`):** Verified all 47 embedded catalogs decompress cleanly, contain zero `<`/`>` or BiDi override/isolate controls, satisfy strict non-duplicating sparse-delta inheritance, keep `de-CH` free of `ß`, verify `fa` RTL and multi-hop fallbacks, and produce distinct 3-form (`hr`/`ro`) and 4-form (`pl`/`cs`/`sk`/`lt`) plural outputs.
+
+### Fixed
+- **Regional Fallback Resolution (`cael-i18n`):** Mapped `it-CH`/`it-IT` → `it` and `nl-BE`/`nl-NL` → `nl` in `resolve_fallback_chain` so Swiss Italian and Belgian Dutch resolve cleanly to the built-in `it` and `nl` catalogs.
+
 ## [0.3.3] - 2026-12-27
 
 ### Added

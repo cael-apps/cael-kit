@@ -93,7 +93,8 @@ fn static_fallback(tag: &str) -> Option<&str> {
     match tag {
         // Canonical base/regional targets must not strip back to bare <lang>
         // (prevents self-loops like en-GB -> en -> en-GB and zh-TW -> zh -> zh-CN).
-        "en-GB" | "es-ES" | "pt-BR" | "fr-FR" | "de-DE" | "it-IT" | "nl-NL" | "zh-CN" | "zh-TW" => {
+        "en-GB" | "en-CA" | "es-ES" | "pt-BR" | "fr-FR" | "de-DE" | "it" | "nl" | "zh-CN"
+        | "zh-TW" => {
             return None;
         }
         "en-AU" | "en-NZ" | "en-IE" | "en-ZA" | "en-IN" | "en-SG" | "en" => return Some("en-GB"),
@@ -104,8 +105,8 @@ fn static_fallback(tag: &str) -> Option<&str> {
         "pt-PT" | "pt-AO" | "pt-MZ" | "pt" => return Some("pt-BR"),
         "fr-CA" | "fr-BE" | "fr-CH" | "fr-LU" | "fr" => return Some("fr-FR"),
         "de-AT" | "de-CH" | "de-LI" | "de-LU" | "de" => return Some("de-DE"),
-        "it-CH" | "it" => return Some("it-IT"),
-        "nl-BE" | "nl" => return Some("nl-NL"),
+        "it-CH" | "it-IT" => return Some("it"),
+        "nl-BE" | "nl-NL" => return Some("nl"),
         _ => {}
     }
     tag.split_once('-').map(|(lang, _)| lang)
@@ -231,6 +232,11 @@ mod tests {
             vec!["de-DE", "en-US"]
         );
         assert_eq!(resolve_fallback_chain("en-GB", &empty), vec!["en-US"]);
+        assert_eq!(resolve_fallback_chain("en-CA", &empty), vec!["en-US"]);
+        assert_eq!(resolve_fallback_chain("it-CH", &empty), vec!["it", "en-US"]);
+        assert_eq!(resolve_fallback_chain("it-IT", &empty), vec!["it", "en-US"]);
+        assert_eq!(resolve_fallback_chain("nl-BE", &empty), vec!["nl", "en-US"]);
+        assert_eq!(resolve_fallback_chain("nl-NL", &empty), vec!["nl", "en-US"]);
         assert_eq!(resolve_fallback_chain("zh-TW", &empty), vec!["en-US"]);
         assert!(resolve_fallback_chain("en-US", &empty).is_empty());
     }

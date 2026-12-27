@@ -11,7 +11,7 @@
 | Crate | Purpose | Key Capabilities |
 | --- | --- | --- |
 | **`cael-i18n`** | Pure-Rust localization engine | BCP 47 tag canonicalization & fallback-chain resolution (`resolve_fallback_chain`), CLDR cardinal plural selection (`cldr_cardinal_category`), `O(N)` single-pass `{name}` interpolation, gzipped catalog decompression, and strict JSON catalog parsing/sanitization (`Localizer`) |
-| **`cael-core`** | Stack-agnostic foundation (CLI, TUI, Tauri v2, `tao`/`wry`, native GUI) | Parameterized `AppMeta` runtime paths, atomic `storage` (`CRLF`/`LF` + UTF-8 BOM preservation, 128-bit content fingerprinting, pre-open path/symlink validation), owner-only `single_instance` IPC, 12 WCAG-verified built-in `themes` + user CSS loading, `i18n` localization runtime (embedded `flate2`-compressed 5-locale common seed: `en-US`, `en-GB`, `ar`, `ja`, `uk`; OS locale detection; safe drop-in loader; `I18nBootPayload`; atomic catalog export), debounced `watcher`, opt-in `updater`, on-demand `metrics`, per-user `windows_assoc`, and BiDi/escaping `util` helpers |
+| **`cael-core`** | Stack-agnostic foundation (CLI, TUI, Tauri v2, `tao`/`wry`, native GUI) | Parameterized `AppMeta` runtime paths, atomic `storage` (`CRLF`/`LF` + UTF-8 BOM preservation, 128-bit content fingerprinting, pre-open path/symlink validation), owner-only `single_instance` IPC, 12 WCAG-verified built-in `themes` + user CSS loading, `i18n` localization runtime (embedded `flate2`-compressed 47-locale common pack: 40 full base locales + 7 sparse regional deltas, excluding `ru` and `he`; OS locale detection; safe drop-in loader; `I18nBootPayload`; atomic catalog export), debounced `watcher`, opt-in `updater`, on-demand `metrics`, per-user `windows_assoc`, and BiDi/escaping `util` helpers |
 | **`cael-shell`** | `tao` + `wry` desktop runtime | Zero-flash window bootstrap, monitor-clamped geometry restore, Always-on-Top, DWM/GTK `appearance` sync, ephemeral/GPU-off `webview` defaults with `SetMemoryUsageTargetLevel(LOW)` (Windows) and pre-thread `WEBKIT_DISABLE_COMPOSITING_MODE` (Linux), fresh 128-bit per-render `csp` nonces, debounced off-UI-thread `config_store` with exit flush, and `(nav_version, tab_id)` `dialog` guards (including `*_i18n` localized builders) |
 | **`cael-ui`** | Embedded zero-build vanilla JS/CSS assets (`biome`-linted) | Shared `base-tokens.css` (27-token contract, `:focus-visible`, `forced-colors`, `prefers-reduced-motion`, RTL logical CSS), `chrome.css` (logical layout + `[dir="rtl"]` icon mirroring), `chrome.js` (`#skip-link`, `#sr-announcer`, focus-trapped themed dialogs, Preferences modal with built-in Language category, About modal, `Ctrl+K` Command Palette, roving-tabindex tab bar, toast/shortcut helpers), and `/cael/i18n.js` (`I18N_JS` / `window.CaelI18n` runtime, DOM hydration, and `Intl` formatters) |
 
@@ -32,14 +32,14 @@
 
 ## Usage & Tag Pinning
 
-Downstream repositories **MUST** pin `cael-kit` by an immutable git tag (such as `v0.3.0`), never by relative `path = "..."` in tracked `Cargo.toml`:
+Downstream repositories **MUST** pin `cael-kit` by an immutable git tag (such as `v0.4.0`), never by relative `path = "..."` in tracked `Cargo.toml`:
 
 ```toml
 [dependencies]
-cael-core = { git = "https://github.com/cael-apps/cael-kit", tag = "v0.3.0" }
-cael-i18n = { git = "https://github.com/cael-apps/cael-kit", tag = "v0.3.0" }
-cael-shell = { git = "https://github.com/cael-apps/cael-kit", tag = "v0.3.0" }
-cael-ui = { git = "https://github.com/cael-apps/cael-kit", tag = "v0.3.0" }
+cael-core = { git = "https://github.com/cael-apps/cael-kit", tag = "v0.4.0" }
+cael-i18n = { git = "https://github.com/cael-apps/cael-kit", tag = "v0.4.0" }
+cael-shell = { git = "https://github.com/cael-apps/cael-kit", tag = "v0.4.0" }
+cael-ui = { git = "https://github.com/cael-apps/cael-kit", tag = "v0.4.0" }
 ```
 
 For simultaneous local development across repositories, use an untracked `.cargo/config.toml` `[patch]` override rather than modifying tracked `Cargo.toml` files:
