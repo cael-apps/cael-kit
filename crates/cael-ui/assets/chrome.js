@@ -536,6 +536,49 @@
     activateModal(modal, "#app-dialog-default-btn");
   }
 
+  // --- Theme Display & Ordering ---
+  function themeDisplayName(theme) {
+    if (!theme || typeof theme !== "object") {
+      return typeof theme === "string" ? theme : "";
+    }
+    const fallback = String(theme.name || theme.id || "");
+    if (theme.is_user) return fallback;
+    const id = typeof theme.id === "string" ? theme.id : "";
+    if (id === "default") {
+      return tr("common.theme.default", fallback || "Default");
+    }
+    if (id === "high-contrast") {
+      return tr("common.theme.high_contrast", fallback || "High Contrast");
+    }
+    return fallback;
+  }
+
+  function orderThemes(themes) {
+    if (!Array.isArray(themes)) return [];
+    const list = themes.filter((t) => t && typeof t === "object" && typeof t.id === "string");
+    const locale = window.CaelI18n?.getLocale?.() || "en-US";
+    let collator = null;
+    if (typeof Intl !== "undefined" && typeof Intl.Collator === "function") {
+      try {
+        collator = new Intl.Collator(locale, { sensitivity: "base", numeric: true });
+      } catch (_err) {
+        collator = null;
+      }
+    }
+    return list.slice().sort((a, b) => {
+      const aDef = a.id === "default";
+      const bDef = b.id === "default";
+      if (aDef !== bDef) return aDef ? -1 : 1;
+      const aUser = Boolean(a.is_user);
+      const bUser = Boolean(b.is_user);
+      if (aUser !== bUser) return aUser ? 1 : -1;
+      const la = themeDisplayName(a);
+      const lb = themeDisplayName(b);
+      if (collator) return collator.compare(la, lb);
+      return la.localeCompare(lb);
+    });
+  }
+
   // --- Preferences Modal ---
   function orderPrefsCategories(categories) {
     if (!Array.isArray(categories)) return [];
@@ -2517,6 +2560,8 @@
     renderStandardStatusBar,
     spinIconButton,
     renderTabBar,
+    themeDisplayName,
+    orderThemes,
     showToast,
     wireGlobalShortcuts,
   };

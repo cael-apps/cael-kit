@@ -92,6 +92,8 @@
     "common.tabs.close_unsaved_aria": "Close {title} (unsaved changes)",
     "common.tabs.new_tab_title": "New Tab (Ctrl+T)",
     "common.tabs.new_tab_aria": "New tab",
-    "common.status.ready": "Ready"
+    "common.status.ready": "Ready",
+    "common.theme.default": "Default",
+    "common.theme.high_contrast": "High Contrast"
   }
 }

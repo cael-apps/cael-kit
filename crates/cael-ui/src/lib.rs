@@ -194,6 +194,8 @@ mod tests {
             "renderStandardStatusBar",
             "spinIconButton",
             "buildLanguagePrefsCategory",
+            "themeDisplayName",
+            "orderThemes",
         ] {
             assert!(js_str.contains(sym), "missing chrome.js export {sym}");
         }

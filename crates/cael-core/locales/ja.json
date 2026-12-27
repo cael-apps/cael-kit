@@ -90,6 +90,8 @@
     "common.tabs.close_unsaved_aria": "{title} を閉じる（未保存の変更）",
     "common.tabs.new_tab_title": "新しいタブ (Ctrl+T)",
     "common.tabs.new_tab_aria": "新しいタブ",
-    "common.status.ready": "準備完了"
+    "common.status.ready": "準備完了",
+    "common.theme.default": "デフォルト",
+    "common.theme.high_contrast": "ハイコントラスト"
   }
 }

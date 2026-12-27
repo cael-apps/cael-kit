@@ -5,6 +5,12 @@ All notable changes to `cael-kit` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.2] - 2026-12-27
+
+### Added
+- **Functional Theme Name Localization (`cael-core` / `cael-ui`):** Added `common.theme.default` and `common.theme.high_contrast` across `en-US`, `ar`, `uk`, and `ja` (`en-GB` inherits `en-US`), keeping named palette themes and user custom `.css` themes verbatim.
+- **Shared Theme Helpers (`cael-ui`):** Exported `CaelUI.themeDisplayName(theme)` and `CaelUI.orderThemes(themes)` to localize built-in functional theme names (preserving `is_user` overrides), pin `default` first, and sort remaining built-in/custom themes via `Intl.Collator`.
+
 ## [0.3.1] - 2026-12-27
 
 ### Added

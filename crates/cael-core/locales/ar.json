@@ -100,6 +100,8 @@
     "common.tabs.close_unsaved_aria": "إغلاق {title} (تغييرات غير محفوظة)",
     "common.tabs.new_tab_title": "علامة تبويب جديدة (Ctrl+T)",
     "common.tabs.new_tab_aria": "علامة تبويب جديدة",
-    "common.status.ready": "جاهز"
+    "common.status.ready": "جاهز",
+    "common.theme.default": "افتراضي",
+    "common.theme.high_contrast": "تباين عالٍ"
   }
 }

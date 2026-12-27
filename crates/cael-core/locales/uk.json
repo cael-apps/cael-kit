@@ -96,6 +96,8 @@
     "common.tabs.close_unsaved_aria": "Закрити {title} (незбережені зміни)",
     "common.tabs.new_tab_title": "Нова вкладка (Ctrl+T)",
     "common.tabs.new_tab_aria": "Нова вкладка",
-    "common.status.ready": "Готово"
+    "common.status.ready": "Готово",
+    "common.theme.default": "За замовчуванням",
+    "common.theme.high_contrast": "Висока контрастність"
   }
 }
