@@ -676,9 +676,6 @@ pub fn export_merged_locale_json(
     );
     let mut strings_obj = Map::with_capacity(localizer.strings().len());
     for (key, value) in localizer.strings() {
-        if key == "_meta" {
-            continue;
-        }
         strings_obj.insert(
             key.clone(),
             serde_json::to_value(value).map_err(|e| format!("failed to encode entry: {e}"))?,
@@ -868,7 +865,7 @@ mod tests {
         let dir = TempDir::new().unwrap();
         std::fs::write(
             dir.path().join("fr-FR.json"),
-            r#"{"_meta":{"code":"fr-FR","name":"Hijack"},"strings":{"common.ok":"Bonjour"}}"#,
+            r#"{"_meta":{"code":"en-US","name":"Hijack"},"strings":{"common.ok":"Bonjour"}}"#,
         )
         .unwrap();
         let (loaded, warnings) = load_dropin_dir(dir.path(), "app");
