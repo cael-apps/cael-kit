@@ -92,6 +92,26 @@
     "common.tabs.new_tab_aria": "แท็บใหม่",
     "common.status.ready": "พร้อม",
     "common.theme.default": "ค่าเริ่มต้น",
-    "common.theme.high_contrast": "คอนทราสต์สูง"
+    "common.theme.high_contrast": "คอนทราสต์สูง",
+    "common.prefs.font.heading": "ฟอนต์",
+    "common.prefs.font.ui_label": "ฟอนต์ส่วนติดต่อผู้ใช้",
+    "common.prefs.font.content_label": "ฟอนต์เนื้อหา / การอ่าน",
+    "common.prefs.font.mono_label": "ฟอนต์ความกว้างคงที่",
+    "common.prefs.font.default_ui": "ค่าเริ่มต้น (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "ค่าเริ่มต้น (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "ค่าเริ่มต้นของระบบ",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "ความกว้างคงที่",
+    "common.prefs.font.group_custom": "ฟอนต์ที่กำหนดเอง",
+    "common.prefs.font.group_installed": "ฟอนต์ที่ติดตั้งแล้ว",
+    "common.prefs.font.group_monospace": "ฟอนต์ความกว้างคงที่",
+    "common.prefs.font.group_other_installed": "ฟอนต์ที่ติดตั้งอื่น ๆ",
+    "common.prefs.font.loading": "กำลังโหลดฟอนต์ที่ติดตั้ง…",
+    "common.prefs.font.description": "วางไฟล์ .woff2, .ttf หรือ .otf ในโฟลเดอร์ฟอนต์ของคุณเพื่อใช้ฟอนต์แบบพกพาที่กำหนดเอง",
+    "common.prefs.font.open_folder": "เปิดโฟลเดอร์ฟอนต์",
+    "common.prefs.font.reload": "โหลดฟอนต์ใหม่",
+    "common.prefs.font.reloaded": "โหลดฟอนต์ใหม่แล้ว",
+    "common.prefs.font.warnings_title": "คำเตือนเกี่ยวกับฟอนต์",
+    "common.about.fonts_credit": "ฟอนต์: Atkinson Hyperlegible ({license})"
   }
 }

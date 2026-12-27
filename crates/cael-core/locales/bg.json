@@ -94,6 +94,26 @@
     "common.tabs.new_tab_aria": "Нов раздел",
     "common.status.ready": "Готово",
     "common.theme.default": "По подразбиране",
-    "common.theme.high_contrast": "Висок контраст"
+    "common.theme.high_contrast": "Висок контраст",
+    "common.prefs.font.heading": "Шрифтове",
+    "common.prefs.font.ui_label": "Шрифт на интерфейса",
+    "common.prefs.font.content_label": "Шрифт на съдържанието / четене",
+    "common.prefs.font.mono_label": "Моноширинен шрифт",
+    "common.prefs.font.default_ui": "По подразбиране (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "По подразбиране (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Системен по подразбиране",
+    "common.prefs.font.preset_serif": "Серифен",
+    "common.prefs.font.preset_monospace": "Моноширинен",
+    "common.prefs.font.group_custom": "Потребителски шрифтове",
+    "common.prefs.font.group_installed": "Инсталирани шрифтове",
+    "common.prefs.font.group_monospace": "Моноширинни шрифтове",
+    "common.prefs.font.group_other_installed": "Други инсталирани шрифтове",
+    "common.prefs.font.loading": "Зареждане на инсталираните шрифтове…",
+    "common.prefs.font.description": "Поставете файлове .woff2, .ttf или .otf в папката си за шрифтове, за да използвате преносими потребителски шрифтове.",
+    "common.prefs.font.open_folder": "Отвори папката с шрифтове",
+    "common.prefs.font.reload": "Презареди шрифтовете",
+    "common.prefs.font.reloaded": "Шрифтовете са презаредени.",
+    "common.prefs.font.warnings_title": "Предупреждения за шрифтовете",
+    "common.about.fonts_credit": "Шрифтове: Atkinson Hyperlegible ({license})"
   }
 }

@@ -92,6 +92,26 @@
     "common.tabs.new_tab_aria": "Tab baru",
     "common.status.ready": "Siap",
     "common.theme.default": "Bawaan",
-    "common.theme.high_contrast": "Kontras Tinggi"
+    "common.theme.high_contrast": "Kontras Tinggi",
+    "common.prefs.font.heading": "Font",
+    "common.prefs.font.ui_label": "Font UI",
+    "common.prefs.font.content_label": "Font konten / baca",
+    "common.prefs.font.mono_label": "Font monospace",
+    "common.prefs.font.default_ui": "Default (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "Default (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Default sistem",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "Monospace",
+    "common.prefs.font.group_custom": "Font kustom",
+    "common.prefs.font.group_installed": "Font terpasang",
+    "common.prefs.font.group_monospace": "Font monospace",
+    "common.prefs.font.group_other_installed": "Font terpasang lainnya",
+    "common.prefs.font.loading": "Memuat font terpasang…",
+    "common.prefs.font.description": "Letakkan berkas .woff2, .ttf, atau .otf ke folder font Anda untuk menggunakan font kustom portabel.",
+    "common.prefs.font.open_folder": "Buka folder font",
+    "common.prefs.font.reload": "Muat ulang font",
+    "common.prefs.font.reloaded": "Font dimuat ulang.",
+    "common.prefs.font.warnings_title": "Peringatan font",
+    "common.about.fonts_credit": "Font: Atkinson Hyperlegible ({license})"
   }
 }

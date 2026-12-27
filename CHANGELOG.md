@@ -5,6 +5,23 @@ All notable changes to `cael-kit` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-27
+
+### Added
+- **Shared Font System (`cael-core::fonts`):**
+  - Lifted lazy OS font enumeration (DirectWrite `IDWriteFactory` + `IsMonospacedFont()` on Windows; `fc-list` parsing with `scrub_child_env` on Linux) into `cael_core::fonts::list_system_fonts`.
+  - Added hardened portable drop-in `fonts/` loader (`UserFontStore`) supporting shared (`%APPDATA%\Cael\fonts\` / `~/.config/cael/fonts/`) and app-specific (`%APPDATA%\Cael\Cael<Tool>\fonts\` / `~/.config/cael/cael<tool>/fonts/`, overriding shared) folders with generation-versioned opaque IDs (`/cael/user-fonts/<id>`), strict `.woff2`/`.ttf`/`.otf` allowlist, container magic-byte verification, resource caps (`8 MiB`/file, `32`/dir, `64` total, `64 MiB` total), and basename-only BiDi-stripped warnings.
+  - Added `sanitize_font_family`, `sanitize_font_pref`, `is_valid_user_font_id`, `detect_font_format`, `infer_face_metadata`, and `AppMeta::fonts_dir*` / `shared_fonts_dir*`.
+- **Shared Safe Directory Helpers (`cael-core::util`):** Added `ensure_safe_dir_with_base`, `ensure_safe_dir` (3-level app-owned tail), and `ensure_safe_shared_dir` (2-level publisher-owned tail) with pre/post `create_dir_all` symlink/reparse checks and non-leaking errors.
+- **Bundled Atkinson Hyperlegible Fonts (`cael-ui`):**
+  - Embedded official **Atkinson Hyperlegible Next** and **Atkinson Hyperlegible Mono** variable `.woff2` fonts (upright + italic, weights `200 800`, SIL OFL 1.1) plus `fonts/OFL.txt` and standalone `/cael/fonts.css`.
+  - Updated `base-tokens.css` with `@font-face` declarations and `--ui-font`, `--body-font`, `--content-font`, and `--code-font` stacks keeping native OS fallbacks for non-Latin scripts.
+  - Added `window.CaelUI` helpers: `FONT_STACKS`, `sanitizeFontFamily`, `resolveFontStack`, `applyFontPreferences` (using `removeProperty` for `"default"` so `custom.css` overrides win without `!important`), `syncUserFontFaces`, and `buildFontPrefsSection`.
+  - Updated default About modal credits to include linked `SIL OFL 1.1` attribution for Atkinson Hyperlegible fonts.
+- **Shared Custom-Protocol Asset Helper (`cael-shell::protocol`):** Added `resolve_cael_asset` (serving `/cael/*` embedded assets and opaque `/cael/user-fonts/<id>` drop-ins) and `build_asset_response` (`X-Content-Type-Options: nosniff`, `Cache-Control: no-store`).
+- **Font Localization Keys (`cael-core/locales`):** Added 20 `common.prefs.font.*` and `common.about.fonts_credit` keys across all 40 full base locales (7 sparse regional deltas inherit cleanly).
+- **Third-Party Notices:** Added `THIRD_PARTY_LICENSES.md` documenting bundled Atkinson Hyperlegible fonts and workspace Rust crates.
+
 ## [0.4.0] - 2026-12-27
 
 ### Added

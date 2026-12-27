@@ -94,6 +94,26 @@
     "common.tabs.new_tab_aria": "Ny flik",
     "common.status.ready": "Redo",
     "common.theme.default": "Standard",
-    "common.theme.high_contrast": "Hög kontrast"
+    "common.theme.high_contrast": "Hög kontrast",
+    "common.prefs.font.heading": "Teckensnitt",
+    "common.prefs.font.ui_label": "Gränssnittsteckensnitt",
+    "common.prefs.font.content_label": "Innehålls- / lästeckensnitt",
+    "common.prefs.font.mono_label": "Teckensnitt med fast bredd",
+    "common.prefs.font.default_ui": "Standard (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "Standard (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Systemstandard",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "Fast bredd",
+    "common.prefs.font.group_custom": "Anpassade teckensnitt",
+    "common.prefs.font.group_installed": "Installerade teckensnitt",
+    "common.prefs.font.group_monospace": "Teckensnitt med fast bredd",
+    "common.prefs.font.group_other_installed": "Andra installerade teckensnitt",
+    "common.prefs.font.loading": "Läser in installerade teckensnitt…",
+    "common.prefs.font.description": "Lägg .woff2-, .ttf- eller .otf-filer i din teckensnittsmapp för att använda portabla anpassade teckensnitt.",
+    "common.prefs.font.open_folder": "Öppna teckensnittsmapp",
+    "common.prefs.font.reload": "Läs in teckensnitt igen",
+    "common.prefs.font.reloaded": "Teckensnitt lästes in igen.",
+    "common.prefs.font.warnings_title": "Teckensnittsvarningar",
+    "common.about.fonts_credit": "Teckensnitt: Atkinson Hyperlegible ({license})"
   }
 }

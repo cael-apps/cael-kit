@@ -94,6 +94,26 @@
     "common.tabs.new_tab_aria": "Kichupo kipya",
     "common.status.ready": "Tayari",
     "common.theme.default": "Chaguomsingi",
-    "common.theme.high_contrast": "Utofautishaji wa Juu"
+    "common.theme.high_contrast": "Utofautishaji wa Juu",
+    "common.prefs.font.heading": "Fonti",
+    "common.prefs.font.ui_label": "Fonti ya kiolesura",
+    "common.prefs.font.content_label": "Fonti ya maudhui / kusoma",
+    "common.prefs.font.mono_label": "Fonti ya upana sawa",
+    "common.prefs.font.default_ui": "Chaguomsingi (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "Chaguomsingi (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Chaguomsingi ya mfumo",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "Upana sawa",
+    "common.prefs.font.group_custom": "Fonti maalum",
+    "common.prefs.font.group_installed": "Fonti zilizosakinishwa",
+    "common.prefs.font.group_monospace": "Fonti za upana sawa",
+    "common.prefs.font.group_other_installed": "Fonti nyingine zilizosakinishwa",
+    "common.prefs.font.loading": "Inapakia fonti zilizosakinishwa…",
+    "common.prefs.font.description": "Weka faili za .woff2, .ttf, au .otf kwenye folda yako ya fonti ili kutumia fonti maalum zinazobebeka.",
+    "common.prefs.font.open_folder": "Fungua folda ya fonti",
+    "common.prefs.font.reload": "Pakia upya fonti",
+    "common.prefs.font.reloaded": "Fonti zimepakiwa upya.",
+    "common.prefs.font.warnings_title": "Maonyo ya fonti",
+    "common.about.fonts_credit": "Fonti: Atkinson Hyperlegible ({license})"
   }
 }

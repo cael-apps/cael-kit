@@ -96,6 +96,26 @@
     "common.tabs.new_tab_aria": "Nova kartica",
     "common.status.ready": "Spremno",
     "common.theme.default": "Zadano",
-    "common.theme.high_contrast": "Visoki kontrast"
+    "common.theme.high_contrast": "Visoki kontrast",
+    "common.prefs.font.heading": "Fontovi",
+    "common.prefs.font.ui_label": "Font sučelja",
+    "common.prefs.font.content_label": "Font sadržaja / čitanja",
+    "common.prefs.font.mono_label": "Font stalne širine",
+    "common.prefs.font.default_ui": "Zadano (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "Zadano (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Zadano sustavom",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "Stalna širina",
+    "common.prefs.font.group_custom": "Prilagođeni fontovi",
+    "common.prefs.font.group_installed": "Instalirani fontovi",
+    "common.prefs.font.group_monospace": "Fontovi stalne širine",
+    "common.prefs.font.group_other_installed": "Ostali instalirani fontovi",
+    "common.prefs.font.loading": "Učitavanje instaliranih fontova…",
+    "common.prefs.font.description": "Postavite datoteke .woff2, .ttf ili .otf u mapu fontova kako biste koristili prijenosne prilagođene fontove.",
+    "common.prefs.font.open_folder": "Otvori mapu fontova",
+    "common.prefs.font.reload": "Ponovno učitaj fontove",
+    "common.prefs.font.reloaded": "Fontovi su ponovno učitani.",
+    "common.prefs.font.warnings_title": "Upozorenja o fontovima",
+    "common.about.fonts_credit": "Fontovi: Atkinson Hyperlegible ({license})"
   }
 }

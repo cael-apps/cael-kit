@@ -92,6 +92,26 @@
     "common.tabs.new_tab_aria": "新增分頁",
     "common.status.ready": "就緒",
     "common.theme.default": "預設",
-    "common.theme.high_contrast": "高對比"
+    "common.theme.high_contrast": "高對比",
+    "common.prefs.font.heading": "字型",
+    "common.prefs.font.ui_label": "介面字型",
+    "common.prefs.font.content_label": "內容 / 閱讀字型",
+    "common.prefs.font.mono_label": "等寬字型",
+    "common.prefs.font.default_ui": "預設 (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "預設 (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "系統預設",
+    "common.prefs.font.preset_serif": "襯線體 (Serif)",
+    "common.prefs.font.preset_monospace": "等寬字型",
+    "common.prefs.font.group_custom": "自訂字型",
+    "common.prefs.font.group_installed": "已安裝字型",
+    "common.prefs.font.group_monospace": "等寬字型",
+    "common.prefs.font.group_other_installed": "其他已安裝字型",
+    "common.prefs.font.loading": "正在載入已安裝字型…",
+    "common.prefs.font.description": "將 .woff2、.ttf 或 .otf 檔案放入字型資料夾即可使用可攜式自訂字型。",
+    "common.prefs.font.open_folder": "開啟字型資料夾",
+    "common.prefs.font.reload": "重新載入字型",
+    "common.prefs.font.reloaded": "字型已重新載入。",
+    "common.prefs.font.warnings_title": "字型警告",
+    "common.about.fonts_credit": "字型：Atkinson Hyperlegible ({license})"
   }
 }

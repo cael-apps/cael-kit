@@ -98,6 +98,26 @@
     "common.tabs.new_tab_aria": "Naujas skirtukas",
     "common.status.ready": "Paruošta",
     "common.theme.default": "Numatytoji",
-    "common.theme.high_contrast": "Didelis kontrastas"
+    "common.theme.high_contrast": "Didelis kontrastas",
+    "common.prefs.font.heading": "Šriftai",
+    "common.prefs.font.ui_label": "Sąsajos šriftas",
+    "common.prefs.font.content_label": "Turinio / skaitymo šriftas",
+    "common.prefs.font.mono_label": "Vienodo pločio šriftas",
+    "common.prefs.font.default_ui": "Numatytasis (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "Numatytasis (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Sistemos numatytasis",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "Vienodo pločio",
+    "common.prefs.font.group_custom": "Pasirinktiniai šriftai",
+    "common.prefs.font.group_installed": "Įdiegti šriftai",
+    "common.prefs.font.group_monospace": "Vienodo pločio šriftai",
+    "common.prefs.font.group_other_installed": "Kiti įdiegti šriftai",
+    "common.prefs.font.loading": "Įkeliami įdiegti šriftai…",
+    "common.prefs.font.description": "Įkelkite .woff2, .ttf arba .otf failus į šriftų aplanką, kad galėtumėte naudoti nešiojamus pasirinktinius šriftus.",
+    "common.prefs.font.open_folder": "Atidaryti šriftų aplanką",
+    "common.prefs.font.reload": "Įkelti šriftus iš naujo",
+    "common.prefs.font.reloaded": "Šriftai įkelti iš naujo.",
+    "common.prefs.font.warnings_title": "Šriftų įspėjimai",
+    "common.about.fonts_credit": "Šriftai: Atkinson Hyperlegible ({license})"
   }
 }

@@ -94,6 +94,26 @@
     "common.tabs.new_tab_aria": "Sabon shafi",
     "common.status.ready": "A shirye",
     "common.theme.default": "Na asali",
-    "common.theme.high_contrast": "Bambanci Mai Yawa"
+    "common.theme.high_contrast": "Bambanci Mai Yawa",
+    "common.prefs.font.heading": "Nau'ikan rubutu",
+    "common.prefs.font.ui_label": "Nau'in rubutun fuska",
+    "common.prefs.font.content_label": "Nau'in rubutun abun ciki / karatu",
+    "common.prefs.font.mono_label": "Nau'in rubutu mai fadi daya",
+    "common.prefs.font.default_ui": "Tsoho (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "Tsoho (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Tsohon tsari",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "Mai fadi daya",
+    "common.prefs.font.group_custom": "Nau'ikan rubutu na musamman",
+    "common.prefs.font.group_installed": "Nau'ikan rubutu da aka girka",
+    "common.prefs.font.group_monospace": "Nau'ikan rubutu masu fadi daya",
+    "common.prefs.font.group_other_installed": "Sauran nau'ikan rubutu da aka girka",
+    "common.prefs.font.loading": "Ana loda nau'ikan rubutu da aka girka…",
+    "common.prefs.font.description": "Sanya fayilolin .woff2, .ttf, ko .otf a cikin babban fayil na nau'ikan rubutu don amfani da na musamman.",
+    "common.prefs.font.open_folder": "Bude babban fayil na nau'ikan rubutu",
+    "common.prefs.font.reload": "Sake loda nau'ikan rubutu",
+    "common.prefs.font.reloaded": "An sake loda nau'ikan rubutu.",
+    "common.prefs.font.warnings_title": "Gargadin nau'ikan rubutu",
+    "common.about.fonts_credit": "Nau'ikan rubutu: Atkinson Hyperlegible ({license})"
   }
 }

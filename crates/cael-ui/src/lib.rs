@@ -19,12 +19,58 @@ pub const CHROME_JS: &str = include_str!("../assets/chrome.js");
 /// Shared vanilla JS localization runtime (`window.CaelI18n`).
 pub const I18N_JS: &str = include_str!("../assets/i18n.js");
 
+/// Standalone `@font-face` declarations for Atkinson Hyperlegible Next & Mono.
+pub const FONTS_CSS: &str = include_str!("../assets/fonts.css");
+
+/// Variable WOFF2 bytes for Atkinson Hyperlegible Next (upright, weights 200-800).
+pub const ATKINSON_NEXT_WOFF2: &[u8] =
+    include_bytes!("../assets/fonts/AtkinsonHyperlegibleNext-Variable.woff2");
+
+/// Variable WOFF2 bytes for Atkinson Hyperlegible Next (italic, weights 200-800).
+pub const ATKINSON_NEXT_ITALIC_WOFF2: &[u8] =
+    include_bytes!("../assets/fonts/AtkinsonHyperlegibleNext-Italic-Variable.woff2");
+
+/// Variable WOFF2 bytes for Atkinson Hyperlegible Mono (upright, weights 200-800).
+pub const ATKINSON_MONO_WOFF2: &[u8] =
+    include_bytes!("../assets/fonts/AtkinsonHyperlegibleMono-Variable.woff2");
+
+/// Variable WOFF2 bytes for Atkinson Hyperlegible Mono (italic, weights 200-800).
+pub const ATKINSON_MONO_ITALIC_WOFF2: &[u8] =
+    include_bytes!("../assets/fonts/AtkinsonHyperlegibleMono-Italic-Variable.woff2");
+
+/// SIL Open Font License 1.1 text for the bundled Atkinson Hyperlegible fonts.
+pub const FONTS_OFL_TXT: &str = include_str!("../assets/fonts/OFL.txt");
+
+/// All bundled font files paired with their relative filenames under `fonts/`.
+pub const BUNDLED_FONTS: &[(&str, &[u8])] = &[
+    (
+        "AtkinsonHyperlegibleNext-Variable.woff2",
+        ATKINSON_NEXT_WOFF2,
+    ),
+    (
+        "AtkinsonHyperlegibleNext-Italic-Variable.woff2",
+        ATKINSON_NEXT_ITALIC_WOFF2,
+    ),
+    (
+        "AtkinsonHyperlegibleMono-Variable.woff2",
+        ATKINSON_MONO_WOFF2,
+    ),
+    (
+        "AtkinsonHyperlegibleMono-Italic-Variable.woff2",
+        ATKINSON_MONO_ITALIC_WOFF2,
+    ),
+];
+
 /// Look up an embedded shared UI asset by custom-protocol request path.
 pub fn get_asset(path: &str) -> Option<Asset> {
     let clean = path.split('?').next().unwrap_or(path);
     match clean {
         "/cael/base-tokens.css" => Some(Asset {
             bytes: BASE_TOKENS_CSS.as_bytes(),
+            mime: "text/css; charset=utf-8",
+        }),
+        "/cael/fonts.css" => Some(Asset {
+            bytes: FONTS_CSS.as_bytes(),
             mime: "text/css; charset=utf-8",
         }),
         "/cael/chrome.css" => Some(Asset {
@@ -38,6 +84,26 @@ pub fn get_asset(path: &str) -> Option<Asset> {
         "/cael/i18n.js" => Some(Asset {
             bytes: I18N_JS.as_bytes(),
             mime: "application/javascript; charset=utf-8",
+        }),
+        "/cael/fonts/AtkinsonHyperlegibleNext-Variable.woff2" => Some(Asset {
+            bytes: ATKINSON_NEXT_WOFF2,
+            mime: "font/woff2",
+        }),
+        "/cael/fonts/AtkinsonHyperlegibleNext-Italic-Variable.woff2" => Some(Asset {
+            bytes: ATKINSON_NEXT_ITALIC_WOFF2,
+            mime: "font/woff2",
+        }),
+        "/cael/fonts/AtkinsonHyperlegibleMono-Variable.woff2" => Some(Asset {
+            bytes: ATKINSON_MONO_WOFF2,
+            mime: "font/woff2",
+        }),
+        "/cael/fonts/AtkinsonHyperlegibleMono-Italic-Variable.woff2" => Some(Asset {
+            bytes: ATKINSON_MONO_ITALIC_WOFF2,
+            mime: "font/woff2",
+        }),
+        "/cael/fonts/OFL.txt" => Some(Asset {
+            bytes: FONTS_OFL_TXT.as_bytes(),
+            mime: "text/plain; charset=utf-8",
         }),
         _ => None,
     }
@@ -196,6 +262,12 @@ mod tests {
             "buildLanguagePrefsCategory",
             "themeDisplayName",
             "orderThemes",
+            "FONT_STACKS",
+            "sanitizeFontFamily",
+            "resolveFontStack",
+            "applyFontPreferences",
+            "syncUserFontFaces",
+            "buildFontPrefsSection",
         ] {
             assert!(js_str.contains(sym), "missing chrome.js export {sym}");
         }
@@ -203,6 +275,33 @@ mod tests {
             js_str.contains("globe:"),
             "missing ICONS.globe in chrome.js"
         );
+        let fonts_css = get_asset("/cael/fonts.css").expect("fonts.css missing");
+        assert_eq!(fonts_css.mime, "text/css; charset=utf-8");
+        let fonts_css_str = std::str::from_utf8(fonts_css.bytes).unwrap();
+        assert!(fonts_css_str.contains("Atkinson Hyperlegible Next"));
+        assert!(fonts_css_str.contains("Atkinson Hyperlegible Mono"));
+        assert!(fonts_css_str.contains("font-display: swap"));
+
+        for (file_name, bytes) in BUNDLED_FONTS {
+            assert!(bytes.len() > 10_000, "unexpectedly small font {file_name}");
+            assert_eq!(&bytes[..4], b"wOF2", "bad WOFF2 header for {file_name}");
+            let asset = get_asset(&format!("/cael/fonts/{file_name}")).expect("font route missing");
+            assert_eq!(asset.mime, "font/woff2");
+            assert_eq!(asset.bytes, *bytes);
+        }
+
+        let ofl = get_asset("/cael/fonts/OFL.txt").expect("OFL.txt missing");
+        assert_eq!(ofl.mime, "text/plain; charset=utf-8");
+        let ofl_str = std::str::from_utf8(ofl.bytes).unwrap();
+        assert!(ofl_str.contains("SIL OPEN FONT LICENSE Version 1.1"));
+        assert!(ofl_str.contains("Atkinson Hyperlegible Next Project Authors"));
+        assert!(ofl_str.contains("Atkinson Hyperlegible Mono Project Authors"));
+
+        let tokens_str = std::str::from_utf8(tokens.bytes).unwrap();
+        assert!(tokens_str.contains("--ui-font:"));
+        assert!(tokens_str.contains("--body-font: var(--ui-font);"));
+        assert!(tokens_str.contains("--content-font: var(--ui-font);"));
+        assert!(tokens_str.contains("--code-font:"));
         let css_str = std::str::from_utf8(css.bytes).unwrap();
         assert!(
             css_str.contains(".prefs-nav-icon"),

@@ -94,6 +94,26 @@
     "common.tabs.new_tab_aria": "Yeni sekme",
     "common.status.ready": "Hazır",
     "common.theme.default": "Varsayılan",
-    "common.theme.high_contrast": "Yüksek Karşıtlık"
+    "common.theme.high_contrast": "Yüksek Karşıtlık",
+    "common.prefs.font.heading": "Yazı Tipleri",
+    "common.prefs.font.ui_label": "Arayüz yazı tipi",
+    "common.prefs.font.content_label": "İçerik / okuma yazı tipi",
+    "common.prefs.font.mono_label": "Eş aralıklı yazı tipi",
+    "common.prefs.font.default_ui": "Varsayılan (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "Varsayılan (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Sistem varsayılanı",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "Eş aralıklı",
+    "common.prefs.font.group_custom": "Özel yazı tipleri",
+    "common.prefs.font.group_installed": "Yüklü yazı tipleri",
+    "common.prefs.font.group_monospace": "Eş aralıklı yazı tipleri",
+    "common.prefs.font.group_other_installed": "Diğer yüklü yazı tipleri",
+    "common.prefs.font.loading": "Yüklü yazı tipleri yükleniyor…",
+    "common.prefs.font.description": "Taşınabilir özel yazı tiplerini kullanmak için .woff2, .ttf veya .otf dosyalarını yazı tipleri klasörünüze bırakın.",
+    "common.prefs.font.open_folder": "Yazı tipleri klasörünü aç",
+    "common.prefs.font.reload": "Yazı tiplerini yeniden yükle",
+    "common.prefs.font.reloaded": "Yazı tipleri yeniden yüklendi.",
+    "common.prefs.font.warnings_title": "Yazı tipi uyarıları",
+    "common.about.fonts_credit": "Yazı tipleri: Atkinson Hyperlegible ({license})"
   }
 }

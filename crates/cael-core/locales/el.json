@@ -94,6 +94,26 @@
     "common.tabs.new_tab_aria": "Νέα καρτέλα",
     "common.status.ready": "Έτοιμο",
     "common.theme.default": "Προεπιλογή",
-    "common.theme.high_contrast": "Υψηλή αντίθεση"
+    "common.theme.high_contrast": "Υψηλή αντίθεση",
+    "common.prefs.font.heading": "Γραμματοσειρές",
+    "common.prefs.font.ui_label": "Γραμματοσειρά διεπαφής",
+    "common.prefs.font.content_label": "Γραμματοσειρά περιεχομένου / ανάγνωσης",
+    "common.prefs.font.mono_label": "Γραμματοσειρά σταθερού πλάτους",
+    "common.prefs.font.default_ui": "Προεπιλογή (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "Προεπιλογή (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Προεπιλογή συστήματος",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "Σταθερού πλάτους",
+    "common.prefs.font.group_custom": "Προσαρμοσμένες γραμματοσειρές",
+    "common.prefs.font.group_installed": "Εγκατεστημένες γραμματοσειρές",
+    "common.prefs.font.group_monospace": "Γραμματοσειρές σταθερού πλάτους",
+    "common.prefs.font.group_other_installed": "Άλλες εγκατεστημένες γραμματοσειρές",
+    "common.prefs.font.loading": "Φόρτωση εγκατεστημένων γραμματοσειρών…",
+    "common.prefs.font.description": "Τοποθετήστε αρχεία .woff2, .ttf ή .otf στον φάκελο γραμματοσειρών για να χρησιμοποιήσετε φορητές προσαρμοσμένες γραμματοσειρές.",
+    "common.prefs.font.open_folder": "Άνοιγμα φακέλου γραμματοσειρών",
+    "common.prefs.font.reload": "Επαναφόρτωση γραμματοσειρών",
+    "common.prefs.font.reloaded": "Οι γραμματοσειρές επαναφορτώθηκαν.",
+    "common.prefs.font.warnings_title": "Προειδοποιήσεις γραμματοσειρών",
+    "common.about.fonts_credit": "Γραμματοσειρές: Atkinson Hyperlegible ({license})"
   }
 }

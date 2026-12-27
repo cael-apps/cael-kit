@@ -94,6 +94,26 @@
     "common.tabs.new_tab_aria": "زبانه جدید",
     "common.status.ready": "آماده",
     "common.theme.default": "پیش‌فرض",
-    "common.theme.high_contrast": "کنتراست بالا"
+    "common.theme.high_contrast": "کنتراست بالا",
+    "common.prefs.font.heading": "فونت‌ها",
+    "common.prefs.font.ui_label": "فونت رابط کاربری",
+    "common.prefs.font.content_label": "فونت محتوا و مطالعه",
+    "common.prefs.font.mono_label": "فونت هم‌عرض",
+    "common.prefs.font.default_ui": "پیش‌فرض (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "پیش‌فرض (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "پیش‌فرض سیستم",
+    "common.prefs.font.preset_serif": "سریف (Serif)",
+    "common.prefs.font.preset_monospace": "هم‌عرض",
+    "common.prefs.font.group_custom": "فونت‌های سفارشی",
+    "common.prefs.font.group_installed": "فونت‌های نصب‌شده",
+    "common.prefs.font.group_monospace": "فونت‌های هم‌عرض",
+    "common.prefs.font.group_other_installed": "سایر فونت‌های نصب‌شده",
+    "common.prefs.font.loading": "در حال بارگذاری فونت‌های نصب‌شده…",
+    "common.prefs.font.description": "برای استفاده از فونت‌های سفارشی قابل حمل، فایل‌های .woff2، .ttf یا .otf را در پوشه فونت‌ها قرار دهید.",
+    "common.prefs.font.open_folder": "باز کردن پوشه فونت‌ها",
+    "common.prefs.font.reload": "بارگذاری مجدد فونت‌ها",
+    "common.prefs.font.reloaded": "فونت‌ها دوباره بارگذاری شدند.",
+    "common.prefs.font.warnings_title": "هشدارهای فونت",
+    "common.about.fonts_credit": "فونت‌ها: Atkinson Hyperlegible ({license})"
   }
 }

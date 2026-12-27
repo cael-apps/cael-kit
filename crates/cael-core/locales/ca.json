@@ -94,6 +94,26 @@
     "common.tabs.new_tab_aria": "Pestanya nova",
     "common.status.ready": "A punt",
     "common.theme.default": "Per defecte",
-    "common.theme.high_contrast": "Alt contrast"
+    "common.theme.high_contrast": "Alt contrast",
+    "common.prefs.font.heading": "Tipus de lletra",
+    "common.prefs.font.ui_label": "Tipus de lletra de la interfície",
+    "common.prefs.font.content_label": "Tipus de lletra de contingut / lectura",
+    "common.prefs.font.mono_label": "Tipus de lletra monoespaiat",
+    "common.prefs.font.default_ui": "Per defecte (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "Per defecte (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Per defecte del sistema",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "Monoespaiat",
+    "common.prefs.font.group_custom": "Tipus personalitzats",
+    "common.prefs.font.group_installed": "Tipus instal·lats",
+    "common.prefs.font.group_monospace": "Tipus monoespaiats",
+    "common.prefs.font.group_other_installed": "Altres tipus instal·lats",
+    "common.prefs.font.loading": "S'estan carregant els tipus instal·lats…",
+    "common.prefs.font.description": "Col·loqueu fitxers .woff2, .ttf o .otf a la carpeta de tipus de lletra per utilitzar fonts personalitzades portàtils.",
+    "common.prefs.font.open_folder": "Obre la carpeta de tipus de lletra",
+    "common.prefs.font.reload": "Torna a carregar els tipus",
+    "common.prefs.font.reloaded": "S'han tornat a carregar els tipus de lletra.",
+    "common.prefs.font.warnings_title": "Avisos de tipus de lletra",
+    "common.about.fonts_credit": "Tipus de lletra: Atkinson Hyperlegible ({license})"
   }
 }

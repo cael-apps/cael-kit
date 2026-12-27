@@ -94,6 +94,26 @@
     "common.tabs.new_tab_aria": "Nouvel onglet",
     "common.status.ready": "Prêt",
     "common.theme.default": "Par défaut",
-    "common.theme.high_contrast": "Contraste élevé"
+    "common.theme.high_contrast": "Contraste élevé",
+    "common.prefs.font.heading": "Polices",
+    "common.prefs.font.ui_label": "Police de l'interface",
+    "common.prefs.font.content_label": "Police de contenu / lecture",
+    "common.prefs.font.mono_label": "Police à chasse fixe",
+    "common.prefs.font.default_ui": "Par défaut (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "Par défaut (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Par défaut du système",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "Chasse fixe",
+    "common.prefs.font.group_custom": "Polices personnalisées",
+    "common.prefs.font.group_installed": "Polices installées",
+    "common.prefs.font.group_monospace": "Polices à chasse fixe",
+    "common.prefs.font.group_other_installed": "Autres polices installées",
+    "common.prefs.font.loading": "Chargement des polices installées…",
+    "common.prefs.font.description": "Déposez des fichiers .woff2, .ttf ou .otf dans votre dossier de polices pour utiliser des polices personnalisées portables.",
+    "common.prefs.font.open_folder": "Ouvrir le dossier des polices",
+    "common.prefs.font.reload": "Recharger les polices",
+    "common.prefs.font.reloaded": "Polices rechargées.",
+    "common.prefs.font.warnings_title": "Avertissements de polices",
+    "common.about.fonts_credit": "Polices\u00a0: Atkinson Hyperlegible ({license})"
   }
 }

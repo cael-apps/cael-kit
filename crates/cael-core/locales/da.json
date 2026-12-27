@@ -94,6 +94,26 @@
     "common.tabs.new_tab_aria": "Ny fane",
     "common.status.ready": "Klar",
     "common.theme.default": "Standard",
-    "common.theme.high_contrast": "Høj kontrast"
+    "common.theme.high_contrast": "Høj kontrast",
+    "common.prefs.font.heading": "Skrifttyper",
+    "common.prefs.font.ui_label": "Brugergrænsefladens skrifttype",
+    "common.prefs.font.content_label": "Indholds- / læseskrifttype",
+    "common.prefs.font.mono_label": "Fastbreddeskrifttype",
+    "common.prefs.font.default_ui": "Standard (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "Standard (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Systemstandard",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "Fast bredde",
+    "common.prefs.font.group_custom": "Brugerdefinerede skrifttyper",
+    "common.prefs.font.group_installed": "Installerede skrifttyper",
+    "common.prefs.font.group_monospace": "Fastbreddeskrifttyper",
+    "common.prefs.font.group_other_installed": "Andre installerede skrifttyper",
+    "common.prefs.font.loading": "Indlæser installerede skrifttyper…",
+    "common.prefs.font.description": "Læg .woff2-, .ttf- eller .otf-filer i din skrifttypemappe for at bruge bærbare brugerdefinerede skrifttyper.",
+    "common.prefs.font.open_folder": "Åbn skrifttypemappe",
+    "common.prefs.font.reload": "Genindlæs skrifttyper",
+    "common.prefs.font.reloaded": "Skrifttyper genindlæst.",
+    "common.prefs.font.warnings_title": "Skrifttypeadvarsler",
+    "common.about.fonts_credit": "Skrifttyper: Atkinson Hyperlegible ({license})"
   }
 }

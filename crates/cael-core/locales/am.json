@@ -94,6 +94,26 @@
     "common.tabs.new_tab_aria": "አዲስ ትር",
     "common.status.ready": "ዝግጁ",
     "common.theme.default": "ነባሪ",
-    "common.theme.high_contrast": "ከፍተኛ ንጽጽር"
+    "common.theme.high_contrast": "ከፍተኛ ንጽጽር",
+    "common.prefs.font.heading": "ቅርጸ-ቁምፊዎች",
+    "common.prefs.font.ui_label": "የበይነገጽ ቅርጸ-ቁምፊ",
+    "common.prefs.font.content_label": "የይዘት / ንባብ ቅርጸ-ቁምፊ",
+    "common.prefs.font.mono_label": "ሞኖስፔስ ቅርጸ-ቁምፊ",
+    "common.prefs.font.default_ui": "ነባሪ (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "ነባሪ (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "የስርዓት ነባሪ",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "ሞኖስፔስ",
+    "common.prefs.font.group_custom": "ብጁ ቅርጸ-ቁምፊዎች",
+    "common.prefs.font.group_installed": "የተጫኑ ቅርጸ-ቁምፊዎች",
+    "common.prefs.font.group_monospace": "ሞኖስፔስ ቅርጸ-ቁምፊዎች",
+    "common.prefs.font.group_other_installed": "ሌሎች የተጫኑ ቅርጸ-ቁምፊዎች",
+    "common.prefs.font.loading": "የተጫኑ ቅርጸ-ቁምፊዎችን በመጫን ላይ…",
+    "common.prefs.font.description": "ተንቀሳቃሽ ብጁ ቅርጸ-ቁምፊዎችን ለመጠቀም .woff2፣ .ttf ወይም .otf ፋይሎችን በቅርጸ-ቁምፊ አቃፊዎ ውስጥ ያስቀምጡ።",
+    "common.prefs.font.open_folder": "የቅርጸ-ቁምፊ አቃፊ ክፈት",
+    "common.prefs.font.reload": "ቅርጸ-ቁምፊዎችን ዳግም ጫን",
+    "common.prefs.font.reloaded": "ቅርጸ-ቁምፊዎች ዳግም ተጭነዋል።",
+    "common.prefs.font.warnings_title": "የቅርጸ-ቁምፊ ማስጠንቀቂያዎች",
+    "common.about.fonts_credit": "ቅርጸ-ቁምፊዎች: Atkinson Hyperlegible ({license})"
   }
 }

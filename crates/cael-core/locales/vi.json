@@ -92,6 +92,26 @@
     "common.tabs.new_tab_aria": "Thẻ mới",
     "common.status.ready": "Sẵn sàng",
     "common.theme.default": "Mặc định",
-    "common.theme.high_contrast": "Tương phản cao"
+    "common.theme.high_contrast": "Tương phản cao",
+    "common.prefs.font.heading": "Phông chữ",
+    "common.prefs.font.ui_label": "Phông chữ giao diện",
+    "common.prefs.font.content_label": "Phông chữ nội dung / đọc",
+    "common.prefs.font.mono_label": "Phông chữ đơn cách",
+    "common.prefs.font.default_ui": "Mặc định (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "Mặc định (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Mặc định hệ thống",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "Đơn cách",
+    "common.prefs.font.group_custom": "Phông chữ tùy chỉnh",
+    "common.prefs.font.group_installed": "Phông chữ đã cài đặt",
+    "common.prefs.font.group_monospace": "Phông chữ đơn cách",
+    "common.prefs.font.group_other_installed": "Phông chữ đã cài đặt khác",
+    "common.prefs.font.loading": "Đang tải phông chữ đã cài đặt…",
+    "common.prefs.font.description": "Đặt các tệp .woff2, .ttf hoặc .otf vào thư mục phông chữ để sử dụng phông chữ tùy chỉnh di động.",
+    "common.prefs.font.open_folder": "Mở thư mục phông chữ",
+    "common.prefs.font.reload": "Tải lại phông chữ",
+    "common.prefs.font.reloaded": "Đã tải lại phông chữ.",
+    "common.prefs.font.warnings_title": "Cảnh báo phông chữ",
+    "common.about.fonts_credit": "Phông chữ: Atkinson Hyperlegible ({license})"
   }
 }

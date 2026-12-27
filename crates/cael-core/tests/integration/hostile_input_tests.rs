@@ -415,3 +415,86 @@ fn empty_extensions_and_mime_types_registration_seams() {
     assert!(open_external_url("javascript:alert(1)").is_err());
     assert!(open_external_url("https://example.com/\u{202E}txt").is_err());
 }
+
+#[test]
+fn hostile_user_font_store_blocks_unc_ads_symlinks_and_bidi_warnings() {
+    use cael_core::fonts::{detect_font_format, sanitize_font_family, FontFormat, UserFontStore};
+
+    // Hostile family names
+    for payload in [
+        "Arial; color: red",
+        "Foo{bar}",
+        "Foo\"bar",
+        "Foo'bar",
+        "Foo<script>",
+        "Foo\\bar",
+        "Foo/*comment*/",
+        &"x".repeat(101),
+    ] {
+        assert!(
+            sanitize_font_family(payload).is_none(),
+            "must reject {payload:?}"
+        );
+    }
+    assert_eq!(
+        sanitize_font_family("Safe\u{202E}Name\u{2066}"),
+        Some("SafeName".to_string())
+    );
+
+    // Format mismatch / empty / truncated
+    assert_eq!(detect_font_format("woff2", b""), None);
+    assert_eq!(detect_font_format("woff2", b"wOF2short"), None);
+    assert_eq!(
+        detect_font_format("woff2", b"<script>alert(1)</script>"),
+        None
+    );
+    let mut valid_woff2 = vec![0u8; 64];
+    valid_woff2[0..4].copy_from_slice(b"wOF2");
+    assert_eq!(
+        detect_font_format("woff2", &valid_woff2),
+        Some(FontFormat::Woff2)
+    );
+
+    // UNC and ADS directories must be rejected without panicking or leaking paths
+    let store = UserFontStore::new();
+    let p_unc = store.reload(
+        Path::new(r"\\server\share\Cael\CaelApp\fonts"),
+        Path::new(r"C:\safe\Cael\fonts:ads"),
+    );
+    assert!(p_unc.faces.is_empty());
+    assert!(!p_unc.warnings.is_empty());
+    let json = serde_json::to_string(&p_unc).unwrap();
+    assert!(!json.contains("server"));
+    assert!(!json.contains("file://"));
+
+    // Symlink font file and invalid extension inside normal directory
+    let tmp = TempDir::new().unwrap();
+    let shared = tmp.path().join("Cael").join("fonts");
+    let app = tmp.path().join("Cael").join("CaelApp").join("fonts");
+    let outside = TempDir::new().unwrap();
+    std::fs::create_dir_all(&shared).unwrap();
+    std::fs::create_dir_all(&app).unwrap();
+    let outside_font = outside.path().join("Outside.woff2");
+    std::fs::write(&outside_font, &valid_woff2).unwrap();
+    std::fs::write(app.join("Bad;Family}.woff2"), &valid_woff2).unwrap();
+    let link_path = app.join("Linked.woff2");
+    #[cfg(unix)]
+    let link_ok = std::os::unix::fs::symlink(&outside_font, &link_path).is_ok();
+    #[cfg(windows)]
+    let link_ok = std::os::windows::fs::symlink_file(&outside_font, &link_path).is_ok();
+
+    let payload = store.reload(&app, &shared);
+    assert!(payload.faces.is_empty());
+    let payload_json = serde_json::to_string(&payload).unwrap();
+    assert!(!payload_json.contains(&tmp.path().to_string_lossy().to_string()));
+    if link_ok {
+        assert!(payload
+            .warnings
+            .iter()
+            .any(|w| w.file == "app/Linked.woff2"));
+    }
+    assert!(payload
+        .warnings
+        .iter()
+        .any(|w| w.file == "app/Bad;Family}.woff2"));
+}

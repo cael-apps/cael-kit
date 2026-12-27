@@ -98,6 +98,26 @@
     "common.tabs.new_tab_aria": "Nowa karta",
     "common.status.ready": "Gotowe",
     "common.theme.default": "Domyślny",
-    "common.theme.high_contrast": "Wysoki kontrast"
+    "common.theme.high_contrast": "Wysoki kontrast",
+    "common.prefs.font.heading": "Czcionki",
+    "common.prefs.font.ui_label": "Czcionka interfejsu",
+    "common.prefs.font.content_label": "Czcionka treści / czytania",
+    "common.prefs.font.mono_label": "Czcionka o stałej szerokości",
+    "common.prefs.font.default_ui": "Domyślna (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "Domyślna (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Domyślna systemowa",
+    "common.prefs.font.preset_serif": "Szeryfowa (Serif)",
+    "common.prefs.font.preset_monospace": "O stałej szerokości",
+    "common.prefs.font.group_custom": "Własne czcionki",
+    "common.prefs.font.group_installed": "Zainstalowane czcionki",
+    "common.prefs.font.group_monospace": "Czcionki o stałej szerokości",
+    "common.prefs.font.group_other_installed": "Inne zainstalowane czcionki",
+    "common.prefs.font.loading": "Wczytywanie zainstalowanych czcionek…",
+    "common.prefs.font.description": "Umieść pliki .woff2, .ttf lub .otf w folderze czcionek, aby używać przenośnych własnych czcionek.",
+    "common.prefs.font.open_folder": "Otwórz folder czcionek",
+    "common.prefs.font.reload": "Przeładuj czcionki",
+    "common.prefs.font.reloaded": "Czcionki zostały przeładowane.",
+    "common.prefs.font.warnings_title": "Ostrzeżenia dotyczące czcionek",
+    "common.about.fonts_credit": "Czcionki: Atkinson Hyperlegible ({license})"
   }
 }

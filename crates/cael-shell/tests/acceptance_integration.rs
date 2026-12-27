@@ -628,3 +628,58 @@ fn acceptance_i18n_boot_payload_escapes_xss_and_bidi() {
     assert!(!overlays.contains("<img"));
     assert!(!overlays.contains("</script>"));
 }
+
+#[test]
+fn acceptance_cael_protocol_serves_bundled_and_opaque_user_fonts() {
+    use cael_core::fonts::UserFontStore;
+    use cael_shell::protocol::{build_asset_response, resolve_cael_asset};
+    use std::borrow::Cow;
+
+    let tmp = TempDir::new().unwrap();
+    let shared = tmp.path().join("Cael").join("fonts");
+    let app = tmp.path().join("Cael").join("CaelApp").join("fonts");
+    std::fs::create_dir_all(&shared).unwrap();
+    std::fs::create_dir_all(&app).unwrap();
+
+    let mut woff2 = vec![0u8; 64];
+    woff2[0..4].copy_from_slice(b"wOF2");
+    std::fs::write(app.join("Reader.woff2"), &woff2).unwrap();
+
+    let store = UserFontStore::new();
+    let first = store.reload(&app, &shared);
+    let face = &first.faces[0];
+
+    let fonts_css = resolve_cael_asset("/cael/fonts.css?v=1", Some(&store)).expect("fonts.css");
+    assert_eq!(fonts_css.mime, "text/css; charset=utf-8");
+
+    let bundled = resolve_cael_asset(
+        "/cael/fonts/AtkinsonHyperlegibleNext-Variable.woff2",
+        Some(&store),
+    )
+    .expect("bundled font");
+    assert_eq!(bundled.mime, "font/woff2");
+    assert_eq!(&bundled.bytes[..4], b"wOF2");
+
+    let user = resolve_cael_asset(&face.url, Some(&store)).expect("user font");
+    assert_eq!(user.mime, "font/woff2");
+    assert_eq!(user.bytes.as_ref(), woff2.as_slice());
+
+    let resp = build_asset_response(200, user.mime, user.bytes);
+    assert_eq!(resp.status(), 200);
+    assert_eq!(resp.headers()["x-content-type-options"], "nosniff");
+    assert_eq!(resp.headers()["cache-control"], "no-store");
+    assert_eq!(resp.headers()["content-type"], "font/woff2");
+
+    // Traversal and unknown IDs must be rejected.
+    assert!(resolve_cael_asset("/cael/user-fonts/../secret", Some(&store)).is_none());
+    assert!(resolve_cael_asset("/cael/user-fonts/../../etc/passwd", Some(&store)).is_none());
+    assert!(resolve_cael_asset("/cael/user-fonts/INVALID", Some(&store)).is_none());
+
+    // Reloading invalidates stale generation IDs.
+    let stale_url = face.url.clone();
+    let _second = store.reload(&app, &shared);
+    assert!(resolve_cael_asset(&stale_url, Some(&store)).is_none());
+
+    let not_found = build_asset_response(404, "text/plain; charset=utf-8", Cow::Borrowed(b""));
+    assert_eq!(not_found.status(), 404);
+}

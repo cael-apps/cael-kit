@@ -92,6 +92,26 @@
     "common.tabs.new_tab_aria": "새 탭",
     "common.status.ready": "준비",
     "common.theme.default": "기본",
-    "common.theme.high_contrast": "고대비"
+    "common.theme.high_contrast": "고대비",
+    "common.prefs.font.heading": "글꼴",
+    "common.prefs.font.ui_label": "UI 글꼴",
+    "common.prefs.font.content_label": "본문 / 읽기 글꼴",
+    "common.prefs.font.mono_label": "고정폭 글꼴",
+    "common.prefs.font.default_ui": "기본값 (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "기본값 (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "시스템 기본값",
+    "common.prefs.font.preset_serif": "세리프",
+    "common.prefs.font.preset_monospace": "고정폭",
+    "common.prefs.font.group_custom": "사용자 지정 글꼴",
+    "common.prefs.font.group_installed": "설치된 글꼴",
+    "common.prefs.font.group_monospace": "고정폭 글꼴",
+    "common.prefs.font.group_other_installed": "기타 설치된 글꼴",
+    "common.prefs.font.loading": "설치된 글꼴 불러오는 중…",
+    "common.prefs.font.description": ".woff2, .ttf 또는 .otf 파일을 글꼴 폴더에 넣어 휴대용 사용자 지정 글꼴을 사용할 수 있습니다.",
+    "common.prefs.font.open_folder": "글꼴 폴더 열기",
+    "common.prefs.font.reload": "글꼴 다시 불러오기",
+    "common.prefs.font.reloaded": "글꼴을 다시 불러왔습니다.",
+    "common.prefs.font.warnings_title": "글꼴 경고",
+    "common.about.fonts_credit": "글꼴: Atkinson Hyperlegible ({license})"
   }
 }

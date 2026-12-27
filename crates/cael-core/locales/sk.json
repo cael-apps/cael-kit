@@ -98,6 +98,26 @@
     "common.tabs.new_tab_aria": "Nová karta",
     "common.status.ready": "Pripravené",
     "common.theme.default": "Predvolený",
-    "common.theme.high_contrast": "Vysoký kontrast"
+    "common.theme.high_contrast": "Vysoký kontrast",
+    "common.prefs.font.heading": "Písma",
+    "common.prefs.font.ui_label": "Písmo rozhrania",
+    "common.prefs.font.content_label": "Písmo obsahu / čítania",
+    "common.prefs.font.mono_label": "Písmo s pevnou šírkou",
+    "common.prefs.font.default_ui": "Predvolené (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "Predvolené (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Predvolené systémom",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "Pevná šírka",
+    "common.prefs.font.group_custom": "Vlastné písma",
+    "common.prefs.font.group_installed": "Nainštalované písma",
+    "common.prefs.font.group_monospace": "Písma s pevnou šírkou",
+    "common.prefs.font.group_other_installed": "Ďalšie nainštalované písma",
+    "common.prefs.font.loading": "Načítavajú sa nainštalované písma…",
+    "common.prefs.font.description": "Vložte súbory .woff2, .ttf alebo .otf do priečinka písiem, aby ste mohli používať prenosné vlastné písma.",
+    "common.prefs.font.open_folder": "Otvoriť priečinok písiem",
+    "common.prefs.font.reload": "Znova načítať písma",
+    "common.prefs.font.reloaded": "Písma boli znova načítané.",
+    "common.prefs.font.warnings_title": "Upozornenia k písmam",
+    "common.about.fonts_credit": "Písma: Atkinson Hyperlegible ({license})"
   }
 }

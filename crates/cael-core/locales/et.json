@@ -94,6 +94,26 @@
     "common.tabs.new_tab_aria": "Uus vahekaart",
     "common.status.ready": "Valmis",
     "common.theme.default": "Vaikimisi",
-    "common.theme.high_contrast": "Suur kontrastsus"
+    "common.theme.high_contrast": "Suur kontrastsus",
+    "common.prefs.font.heading": "Fondid",
+    "common.prefs.font.ui_label": "Kasutajaliidese font",
+    "common.prefs.font.content_label": "Sisu / lugemise font",
+    "common.prefs.font.mono_label": "Püsilaiusega font",
+    "common.prefs.font.default_ui": "Vaikimisi (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "Vaikimisi (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Süsteemi vaikefont",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "Püsilaiusega",
+    "common.prefs.font.group_custom": "Kohandatud fondid",
+    "common.prefs.font.group_installed": "Paigaldatud fondid",
+    "common.prefs.font.group_monospace": "Püsilaiusega fondid",
+    "common.prefs.font.group_other_installed": "Muud paigaldatud fondid",
+    "common.prefs.font.loading": "Paigaldatud fontide laadimine…",
+    "common.prefs.font.description": "Kaasaskantavate kohandatud fontide kasutamiseks pange .woff2-, .ttf- või .otf-failid oma fontide kausta.",
+    "common.prefs.font.open_folder": "Ava fontide kaust",
+    "common.prefs.font.reload": "Laadi fondid uuesti",
+    "common.prefs.font.reloaded": "Fondid laaditi uuesti.",
+    "common.prefs.font.warnings_title": "Fontide hoiatused",
+    "common.about.fonts_credit": "Fondid: Atkinson Hyperlegible ({license})"
   }
 }

@@ -94,6 +94,26 @@
     "common.tabs.new_tab_aria": "Nuwe oortjie",
     "common.status.ready": "Gereed",
     "common.theme.default": "Verstek",
-    "common.theme.high_contrast": "Hoë kontras"
+    "common.theme.high_contrast": "Hoë kontras",
+    "common.prefs.font.heading": "Lettertipes",
+    "common.prefs.font.ui_label": "Koppelvlaklettertipe",
+    "common.prefs.font.content_label": "Inhoud- / leeslettertipe",
+    "common.prefs.font.mono_label": "Monospasie-lettertipe",
+    "common.prefs.font.default_ui": "Verstek (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "Verstek (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Stelselverstek",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "Monospasie",
+    "common.prefs.font.group_custom": "Pasgemaakte lettertipes",
+    "common.prefs.font.group_installed": "Geïnstalleerde lettertipes",
+    "common.prefs.font.group_monospace": "Monospasie-lettertipes",
+    "common.prefs.font.group_other_installed": "Ander geïnstalleerde lettertipes",
+    "common.prefs.font.loading": "Laai geïnstalleerde lettertipes…",
+    "common.prefs.font.description": "Plaas .woff2-, .ttf- of .otf-lêers in jou lettertipevouer om draagbare pasgemaakte lettertipes te gebruik.",
+    "common.prefs.font.open_folder": "Maak lettertipevouer oop",
+    "common.prefs.font.reload": "Herlaai lettertipes",
+    "common.prefs.font.reloaded": "Lettertipes herlaai.",
+    "common.prefs.font.warnings_title": "Lettertipewaarskuwings",
+    "common.about.fonts_credit": "Lettertipes: Atkinson Hyperlegible ({license})"
   }
 }

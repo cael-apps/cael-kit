@@ -96,6 +96,26 @@
     "common.tabs.new_tab_aria": "Filă nouă",
     "common.status.ready": "Gata",
     "common.theme.default": "Implicit",
-    "common.theme.high_contrast": "Contrast ridicat"
+    "common.theme.high_contrast": "Contrast ridicat",
+    "common.prefs.font.heading": "Fonturi",
+    "common.prefs.font.ui_label": "Font interfață",
+    "common.prefs.font.content_label": "Font conținut / lectură",
+    "common.prefs.font.mono_label": "Font cu lățime fixă",
+    "common.prefs.font.default_ui": "Implicit (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "Implicit (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Implicit de sistem",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "Lățime fixă",
+    "common.prefs.font.group_custom": "Fonturi personalizate",
+    "common.prefs.font.group_installed": "Fonturi instalate",
+    "common.prefs.font.group_monospace": "Fonturi cu lățime fixă",
+    "common.prefs.font.group_other_installed": "Alte fonturi instalate",
+    "common.prefs.font.loading": "Se încarcă fonturile instalate…",
+    "common.prefs.font.description": "Plasați fișiere .woff2, .ttf sau .otf în folderul de fonturi pentru a utiliza fonturi personalizate portabile.",
+    "common.prefs.font.open_folder": "Deschide folderul de fonturi",
+    "common.prefs.font.reload": "Reîncarcă fonturile",
+    "common.prefs.font.reloaded": "Fonturile au fost reîncărcate.",
+    "common.prefs.font.warnings_title": "Avertismente fonturi",
+    "common.about.fonts_credit": "Fonturi: Atkinson Hyperlegible ({license})"
   }
 }

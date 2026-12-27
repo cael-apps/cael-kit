@@ -92,6 +92,26 @@
     "common.tabs.new_tab_aria": "Tábù tuntun",
     "common.status.ready": "Ṣetán",
     "common.theme.default": "Àìyípadà",
-    "common.theme.high_contrast": "Ìyàtọ̀ Gíga"
+    "common.theme.high_contrast": "Ìyàtọ̀ Gíga",
+    "common.prefs.font.heading": "Àwọn fọ́ntì",
+    "common.prefs.font.ui_label": "Fọ́ntì ojú-ìbáṣepọ̀",
+    "common.prefs.font.content_label": "Fọ́ntì àkóónú / kíkà",
+    "common.prefs.font.mono_label": "Fọ́ntì ìwọ̀n-kan",
+    "common.prefs.font.default_ui": "Àiyàn (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "Àiyàn (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Àiyàn ètò",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "Ìwọ̀n-kan",
+    "common.prefs.font.group_custom": "Àwọn fọ́ntì àdáni",
+    "common.prefs.font.group_installed": "Àwọn fọ́ntì tí a fi sí i",
+    "common.prefs.font.group_monospace": "Àwọn fọ́ntì ìwọ̀n-kan",
+    "common.prefs.font.group_other_installed": "Àwọn fọ́ntì mìíràn tí a fi sí i",
+    "common.prefs.font.loading": "Ń gbé àwọn fọ́ntì tí a fi sí i wọlé…",
+    "common.prefs.font.description": "Fi àwọn fáìlì .woff2, .ttf, tàbí .otf sínú fódà fọ́ntì rẹ láti lo àwọn fọ́ntì àdáni.",
+    "common.prefs.font.open_folder": "Ṣí fódà fọ́ntì",
+    "common.prefs.font.reload": "Tún gbé àwọn fọ́ntì wọlé",
+    "common.prefs.font.reloaded": "A ti tún gbé àwọn fọ́ntì wọlé.",
+    "common.prefs.font.warnings_title": "Àwọn ìkìlọ̀ fọ́ntì",
+    "common.about.fonts_credit": "Àwọn fọ́ntì: Atkinson Hyperlegible ({license})"
   }
 }

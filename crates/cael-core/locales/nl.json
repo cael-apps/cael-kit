@@ -94,6 +94,26 @@
     "common.tabs.new_tab_aria": "Nieuw tabblad",
     "common.status.ready": "Gereed",
     "common.theme.default": "Standaard",
-    "common.theme.high_contrast": "Hoog contrast"
+    "common.theme.high_contrast": "Hoog contrast",
+    "common.prefs.font.heading": "Lettertypen",
+    "common.prefs.font.ui_label": "Interfacelettertype",
+    "common.prefs.font.content_label": "Inhouds- / leeslettertype",
+    "common.prefs.font.mono_label": "Monospace-lettertype",
+    "common.prefs.font.default_ui": "Standaard (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "Standaard (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Systeemstandaard",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "Monospace",
+    "common.prefs.font.group_custom": "Aangepaste lettertypen",
+    "common.prefs.font.group_installed": "Geïnstalleerde lettertypen",
+    "common.prefs.font.group_monospace": "Monospace-lettertypen",
+    "common.prefs.font.group_other_installed": "Overige geïnstalleerde lettertypen",
+    "common.prefs.font.loading": "Geïnstalleerde lettertypen laden…",
+    "common.prefs.font.description": "Plaats .woff2-, .ttf- of .otf-bestanden in uw lettertypenmap om draagbare aangepaste lettertypen te gebruiken.",
+    "common.prefs.font.open_folder": "Lettertypenmap openen",
+    "common.prefs.font.reload": "Lettertypen opnieuw laden",
+    "common.prefs.font.reloaded": "Lettertypen opnieuw geladen.",
+    "common.prefs.font.warnings_title": "Lettertypewaarschuwingen",
+    "common.about.fonts_credit": "Lettertypen: Atkinson Hyperlegible ({license})"
   }
 }

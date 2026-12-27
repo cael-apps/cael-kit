@@ -94,6 +94,26 @@
     "common.tabs.new_tab_aria": "Nueva pestaña",
     "common.status.ready": "Listo",
     "common.theme.default": "Predeterminado",
-    "common.theme.high_contrast": "Alto contraste"
+    "common.theme.high_contrast": "Alto contraste",
+    "common.prefs.font.heading": "Fuentes",
+    "common.prefs.font.ui_label": "Fuente de la interfaz",
+    "common.prefs.font.content_label": "Fuente de contenido / lectura",
+    "common.prefs.font.mono_label": "Fuente monoespaciada",
+    "common.prefs.font.default_ui": "Predeterminada (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "Predeterminada (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Predeterminada del sistema",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "Monoespaciada",
+    "common.prefs.font.group_custom": "Fuentes personalizadas",
+    "common.prefs.font.group_installed": "Fuentes instaladas",
+    "common.prefs.font.group_monospace": "Fuentes monoespaciadas",
+    "common.prefs.font.group_other_installed": "Otras fuentes instaladas",
+    "common.prefs.font.loading": "Cargando fuentes instaladas…",
+    "common.prefs.font.description": "Coloque archivos .woff2, .ttf u .otf en su carpeta de fuentes para usar fuentes personalizadas portátiles.",
+    "common.prefs.font.open_folder": "Abrir carpeta de fuentes",
+    "common.prefs.font.reload": "Recargar fuentes",
+    "common.prefs.font.reloaded": "Fuentes recargadas.",
+    "common.prefs.font.warnings_title": "Advertencias de fuentes",
+    "common.about.fonts_credit": "Fuentes: Atkinson Hyperlegible ({license})"
   }
 }

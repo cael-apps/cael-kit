@@ -102,6 +102,26 @@
     "common.tabs.new_tab_aria": "علامة تبويب جديدة",
     "common.status.ready": "جاهز",
     "common.theme.default": "افتراضي",
-    "common.theme.high_contrast": "تباين عالٍ"
+    "common.theme.high_contrast": "تباين عالٍ",
+    "common.prefs.font.heading": "الخطوط",
+    "common.prefs.font.ui_label": "خط الواجهة",
+    "common.prefs.font.content_label": "خط المحتوى والقراءة",
+    "common.prefs.font.mono_label": "الخط أحادي العرض",
+    "common.prefs.font.default_ui": "افتراضي (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "افتراضي (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "خط النظام الافتراضي",
+    "common.prefs.font.preset_serif": "مذيّل (Serif)",
+    "common.prefs.font.preset_monospace": "أحادي العرض",
+    "common.prefs.font.group_custom": "خطوط مخصصة",
+    "common.prefs.font.group_installed": "الخطوط المثبتة",
+    "common.prefs.font.group_monospace": "خطوط أحادية العرض",
+    "common.prefs.font.group_other_installed": "خطوط مثبتة أخرى",
+    "common.prefs.font.loading": "جارٍ تحميل الخطوط المثبتة…",
+    "common.prefs.font.description": "ضع ملفات .woff2 أو .ttf أو .otf في مجلد الخطوط لاستخدام خطوط مخصصة محمولة.",
+    "common.prefs.font.open_folder": "فتح مجلد الخطوط",
+    "common.prefs.font.reload": "إعادة تحميل الخطوط",
+    "common.prefs.font.reloaded": "تمت إعادة تحميل الخطوط.",
+    "common.prefs.font.warnings_title": "تحذيرات الخطوط",
+    "common.about.fonts_credit": "الخطوط: Atkinson Hyperlegible ({license})"
   }
 }

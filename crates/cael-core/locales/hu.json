@@ -94,6 +94,26 @@
     "common.tabs.new_tab_aria": "Új lap",
     "common.status.ready": "Kész",
     "common.theme.default": "Alapértelmezett",
-    "common.theme.high_contrast": "Nagy kontraszt"
+    "common.theme.high_contrast": "Nagy kontraszt",
+    "common.prefs.font.heading": "Betűtípusok",
+    "common.prefs.font.ui_label": "Felületi betűtípus",
+    "common.prefs.font.content_label": "Tartalom- / olvasási betűtípus",
+    "common.prefs.font.mono_label": "Rögzített szélességű betűtípus",
+    "common.prefs.font.default_ui": "Alapértelmezett (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "Alapértelmezett (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Rendszer alapértelmezett",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "Rögzített szélességű",
+    "common.prefs.font.group_custom": "Egyéni betűtípusok",
+    "common.prefs.font.group_installed": "Telepített betűtípusok",
+    "common.prefs.font.group_monospace": "Rögzített szélességű betűtípusok",
+    "common.prefs.font.group_other_installed": "Egyéb telepített betűtípusok",
+    "common.prefs.font.loading": "Telepített betűtípusok betöltése…",
+    "common.prefs.font.description": "Helyezzen .woff2, .ttf vagy .otf fájlokat a betűtípusok mappába hordozható egyéni betűtípusok használatához.",
+    "common.prefs.font.open_folder": "Betűtípusok mappa megnyitása",
+    "common.prefs.font.reload": "Betűtípusok újratöltése",
+    "common.prefs.font.reloaded": "Betűtípusok újratöltve.",
+    "common.prefs.font.warnings_title": "Betűtípus-figyelmeztetések",
+    "common.about.fonts_credit": "Betűtípusok: Atkinson Hyperlegible ({license})"
   }
 }

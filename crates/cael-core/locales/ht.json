@@ -94,6 +94,26 @@
     "common.tabs.new_tab_aria": "Nouvo onglè",
     "common.status.ready": "Pare",
     "common.theme.default": "Pa defo",
-    "common.theme.high_contrast": "Kontras fò"
+    "common.theme.high_contrast": "Kontras fò",
+    "common.prefs.font.heading": "Polis",
+    "common.prefs.font.ui_label": "Polis entèfas",
+    "common.prefs.font.content_label": "Polis kontni / lekti",
+    "common.prefs.font.mono_label": "Polis monoespas",
+    "common.prefs.font.default_ui": "Pa defo (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "Pa defo (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Pa defo sistèm nan",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "Monoespas",
+    "common.prefs.font.group_custom": "Polis pèsonalize",
+    "common.prefs.font.group_installed": "Polis ki enstale",
+    "common.prefs.font.group_monospace": "Polis monoespas",
+    "common.prefs.font.group_other_installed": "Lòt polis ki enstale",
+    "common.prefs.font.loading": "Ap chaje polis ki enstale yo…",
+    "common.prefs.font.description": "Depoze fichye .woff2, .ttf oswa .otf nan dosye polis ou a pou itilize polis pèsonalize pòtab.",
+    "common.prefs.font.open_folder": "Louvri dosye polis",
+    "common.prefs.font.reload": "Rechaje polis",
+    "common.prefs.font.reloaded": "Polis yo rechaje.",
+    "common.prefs.font.warnings_title": "Avètisman polis",
+    "common.about.fonts_credit": "Polis: Atkinson Hyperlegible ({license})"
   }
 }

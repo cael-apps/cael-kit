@@ -94,6 +94,26 @@
     "common.tabs.new_tab_aria": "Ny fane",
     "common.status.ready": "Klar",
     "common.theme.default": "Standard",
-    "common.theme.high_contrast": "Høy kontrast"
+    "common.theme.high_contrast": "Høy kontrast",
+    "common.prefs.font.heading": "Skrifter",
+    "common.prefs.font.ui_label": "Grensesnittskrift",
+    "common.prefs.font.content_label": "Innholds- / leseskrift",
+    "common.prefs.font.mono_label": "Skrift med fast bredde",
+    "common.prefs.font.default_ui": "Standard (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "Standard (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Systemstandard",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "Fast bredde",
+    "common.prefs.font.group_custom": "Egendefinerte skrifter",
+    "common.prefs.font.group_installed": "Installerte skrifter",
+    "common.prefs.font.group_monospace": "Skrifter med fast bredde",
+    "common.prefs.font.group_other_installed": "Andre installerte skrifter",
+    "common.prefs.font.loading": "Laster installerte skrifter…",
+    "common.prefs.font.description": "Legg .woff2-, .ttf- eller .otf-filer i skriftmappen for å bruke bærbare egendefinerte skrifter.",
+    "common.prefs.font.open_folder": "Åpne skriftmappe",
+    "common.prefs.font.reload": "Last inn skrifter på nytt",
+    "common.prefs.font.reloaded": "Skrifter lastet inn på nytt.",
+    "common.prefs.font.warnings_title": "Skriftadvarsler",
+    "common.about.fonts_credit": "Skrifter: Atkinson Hyperlegible ({license})"
   }
 }

@@ -94,6 +94,26 @@
     "common.tabs.new_tab_aria": "Uusi välilehti",
     "common.status.ready": "Valmis",
     "common.theme.default": "Oletus",
-    "common.theme.high_contrast": "Suuri kontrasti"
+    "common.theme.high_contrast": "Suuri kontrasti",
+    "common.prefs.font.heading": "Fontit",
+    "common.prefs.font.ui_label": "Käyttöliittymän fontti",
+    "common.prefs.font.content_label": "Sisältö- / lukufontti",
+    "common.prefs.font.mono_label": "Tasalevyinen fontti",
+    "common.prefs.font.default_ui": "Oletus (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "Oletus (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Järjestelmän oletus",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "Tasalevyinen",
+    "common.prefs.font.group_custom": "Mukautetut fontit",
+    "common.prefs.font.group_installed": "Asennetut fontit",
+    "common.prefs.font.group_monospace": "Tasalevyiset fontit",
+    "common.prefs.font.group_other_installed": "Muut asennetut fontit",
+    "common.prefs.font.loading": "Ladataan asennettuja fontteja…",
+    "common.prefs.font.description": "Sijoita .woff2-, .ttf- tai .otf-tiedostot fonttikansioon käyttääksesi mukana kulkevia mukautettuja fontteja.",
+    "common.prefs.font.open_folder": "Avaa fonttikansio",
+    "common.prefs.font.reload": "Lataa fontit uudelleen",
+    "common.prefs.font.reloaded": "Fontit ladattiin uudelleen.",
+    "common.prefs.font.warnings_title": "Fonttivaroitukset",
+    "common.about.fonts_credit": "Fontit: Atkinson Hyperlegible ({license})"
   }
 }

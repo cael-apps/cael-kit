@@ -562,6 +562,63 @@ pub fn format_safe_error(headline: &str, detail: Option<&str>) -> (String, Optio
     )
 }
 
+/// Ensures `dir` is a safe local directory (no UNC/device path, no NTFS ADS colon, no
+/// symlink/reparse point in the app-owned tail below `base` or at the leaf), creating it if
+/// missing and re-verifying after creation. Error messages never leak host or parent paths.
+pub fn ensure_safe_dir_with_base(base: Option<&Path>, dir: &Path) -> Result<(), String> {
+    let raw = dir.to_string_lossy();
+    if is_unc_or_device_path_str(&raw) || has_ntfs_ads_colon(dir) || symlink_targets_unc(dir) {
+        return Err("Invalid directory path".to_string());
+    }
+    if let Some(b) = base {
+        if has_relative_symlink_component(b, dir) {
+            return Err("Invalid directory path".to_string());
+        }
+    }
+    match std::fs::symlink_metadata(dir) {
+        Ok(meta) => {
+            if is_symlink_or_reparse_path(dir, &meta) || !meta.file_type().is_dir() {
+                return Err("Invalid directory path".to_string());
+            }
+            Ok(())
+        }
+        Err(e) if e.kind() == io::ErrorKind::NotFound => {
+            std::fs::create_dir_all(dir).map_err(|_| "Could not create directory".to_string())?;
+            if symlink_targets_unc(dir) {
+                return Err("Invalid directory path".to_string());
+            }
+            if let Some(b) = base {
+                if has_relative_symlink_component(b, dir) {
+                    return Err("Invalid directory path".to_string());
+                }
+            }
+            let meta =
+                std::fs::symlink_metadata(dir).map_err(|_| "Invalid directory path".to_string())?;
+            if is_symlink_or_reparse_path(dir, &meta) || !meta.file_type().is_dir() {
+                return Err("Invalid directory path".to_string());
+            }
+            Ok(())
+        }
+        Err(_) => Err("Invalid directory path".to_string()),
+    }
+}
+
+/// Validates a 3-level app-owned directory such as `<config_dir>/Cael/Cael<Tool>/fonts`
+/// or `<config_dir>/cael/cael<tool>/locales` without rejecting legitimate OS-level symlinks
+/// above `<config_dir>`.
+pub fn ensure_safe_dir(dir: &Path) -> Result<(), String> {
+    let base = dir.parent().and_then(Path::parent).and_then(Path::parent);
+    ensure_safe_dir_with_base(base, dir)
+}
+
+/// Validates a 2-level publisher-owned shared directory such as `<config_dir>/Cael/fonts`
+/// or `<config_dir>/cael/locales` without rejecting legitimate OS-level symlinks above
+/// `<config_dir>`.
+pub fn ensure_safe_shared_dir(dir: &Path) -> Result<(), String> {
+    let base = dir.parent().and_then(Path::parent);
+    ensure_safe_dir_with_base(base, dir)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -672,6 +729,75 @@ mod tests {
         {
             let collapsed = lexical_normalize_path(Path::new("/docs/nonexistent/../junction/a.md"));
             assert_eq!(collapsed, PathBuf::from("/docs/junction/a.md"));
+        }
+    }
+
+    #[test]
+    fn test_ensure_safe_dir_rejects_unc_ads_and_files() {
+        for bad in [
+            r"\\server\share\Cael\CaelApp\fonts",
+            r"//server/share/Cael/CaelApp/fonts",
+            r"\\.\PhysicalDrive0",
+            r"\\?\GLOBALROOT\Device\Mup\a\b",
+            r"C:\safe\Cael\CaelApp\fonts:ads",
+        ] {
+            let err = ensure_safe_dir(Path::new(bad)).unwrap_err();
+            assert_eq!(
+                err, "Invalid directory path",
+                "expected rejection for {bad}"
+            );
+        }
+
+        let dir = TempDir::new().unwrap();
+        let ads = dir.path().join("Cael").join("CaelApp").join("fonts:hidden");
+        assert!(ensure_safe_dir_with_base(Some(dir.path()), &ads).is_err());
+
+        let file_path = dir.path().join("Cael").join("CaelApp").join("fonts");
+        std::fs::create_dir_all(file_path.parent().unwrap()).unwrap();
+        std::fs::write(&file_path, b"not a dir").unwrap();
+        let err = ensure_safe_dir_with_base(Some(dir.path()), &file_path).unwrap_err();
+        assert_eq!(err, "Invalid directory path");
+        assert!(!err.contains(&dir.path().to_string_lossy().to_string()));
+    }
+
+    #[test]
+    fn test_ensure_safe_dir_creates_and_accepts_regular_dir() {
+        let tmp = TempDir::new().unwrap();
+        let app_dir = tmp.path().join("Cael").join("CaelApp").join("fonts");
+        assert!(ensure_safe_dir_with_base(Some(tmp.path()), &app_dir).is_ok());
+        assert!(app_dir.is_dir());
+        assert!(ensure_safe_dir_with_base(Some(tmp.path()), &app_dir).is_ok());
+
+        let shared_dir = tmp.path().join("Cael").join("fonts");
+        assert!(ensure_safe_shared_dir(&shared_dir).is_ok());
+        assert!(shared_dir.is_dir());
+        assert!(ensure_safe_shared_dir(&shared_dir).is_ok());
+    }
+
+    #[test]
+    fn test_ensure_safe_dir_rejects_symlinks_in_tail_and_leaf() {
+        let tmp = TempDir::new().unwrap();
+        let outside = TempDir::new().unwrap();
+
+        let tail_link = tmp.path().join("Cael");
+        #[cfg(unix)]
+        let tail_ok = std::os::unix::fs::symlink(outside.path(), &tail_link).is_ok();
+        #[cfg(windows)]
+        let tail_ok = std::os::windows::fs::symlink_dir(outside.path(), &tail_link).is_ok();
+        if tail_ok {
+            let target = tail_link.join("CaelApp").join("fonts");
+            assert!(ensure_safe_dir_with_base(Some(tmp.path()), &target).is_err());
+        }
+
+        let leaf_parent = tmp.path().join("Real").join("CaelApp");
+        std::fs::create_dir_all(&leaf_parent).unwrap();
+        let leaf_link = leaf_parent.join("fonts");
+        #[cfg(unix)]
+        let leaf_ok = std::os::unix::fs::symlink(outside.path(), &leaf_link).is_ok();
+        #[cfg(windows)]
+        let leaf_ok = std::os::windows::fs::symlink_dir(outside.path(), &leaf_link).is_ok();
+        if leaf_ok {
+            assert!(ensure_safe_dir_with_base(Some(tmp.path()), &leaf_link).is_err());
         }
     }
 }

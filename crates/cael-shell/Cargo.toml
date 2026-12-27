@@ -8,6 +8,7 @@ description = "Shared tao/wry desktop runtime shell for CaelApps"
 
 [dependencies]
 cael-core = { path = "../cael-core" }
+cael-ui = { path = "../cael-ui" }
 tao = { workspace = true }
 wry = { workspace = true }
 serde = { workspace = true }
@@ -28,5 +29,4 @@ windows = { workspace = true, features = [
 ] }
 
 [dev-dependencies]
-cael-ui = { path = "../cael-ui" }
 tempfile = { workspace = true }

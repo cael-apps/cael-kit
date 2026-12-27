@@ -94,6 +94,26 @@
     "common.tabs.new_tab_aria": "नया टैब",
     "common.status.ready": "तैयार",
     "common.theme.default": "डिफ़ॉल्ट",
-    "common.theme.high_contrast": "उच्च कंट्रास्ट"
+    "common.theme.high_contrast": "उच्च कंट्रास्ट",
+    "common.prefs.font.heading": "फ़ॉन्ट",
+    "common.prefs.font.ui_label": "UI फ़ॉन्ट",
+    "common.prefs.font.content_label": "सामग्री / पठन फ़ॉन्ट",
+    "common.prefs.font.mono_label": "मोनोस्पेस फ़ॉन्ट",
+    "common.prefs.font.default_ui": "डिफ़ॉल्ट (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "डिफ़ॉल्ट (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "सिस्टम डिफ़ॉल्ट",
+    "common.prefs.font.preset_serif": "सेरिफ़ (Serif)",
+    "common.prefs.font.preset_monospace": "मोनोस्पेस",
+    "common.prefs.font.group_custom": "कस्टम फ़ॉन्ट",
+    "common.prefs.font.group_installed": "इंस्टॉल किए गए फ़ॉन्ट",
+    "common.prefs.font.group_monospace": "मोनोस्पेस फ़ॉन्ट",
+    "common.prefs.font.group_other_installed": "अन्य इंस्टॉल किए गए फ़ॉन्ट",
+    "common.prefs.font.loading": "इंस्टॉल किए गए फ़ॉन्ट लोड हो रहे हैं…",
+    "common.prefs.font.description": "पोर्टेबल कस्टम फ़ॉन्ट उपयोग करने के लिए अपने फ़ॉन्ट फ़ोल्डर में .woff2, .ttf या .otf फ़ाइलें रखें।",
+    "common.prefs.font.open_folder": "फ़ॉन्ट फ़ोल्डर खोलें",
+    "common.prefs.font.reload": "फ़ॉन्ट फिर से लोड करें",
+    "common.prefs.font.reloaded": "फ़ॉन्ट फिर से लोड किए गए।",
+    "common.prefs.font.warnings_title": "फ़ॉन्ट चेतावनियाँ",
+    "common.about.fonts_credit": "फ़ॉन्ट: Atkinson Hyperlegible ({license})"
   }
 }

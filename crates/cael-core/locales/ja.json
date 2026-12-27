@@ -92,6 +92,26 @@
     "common.tabs.new_tab_aria": "新しいタブ",
     "common.status.ready": "準備完了",
     "common.theme.default": "デフォルト",
-    "common.theme.high_contrast": "ハイコントラスト"
+    "common.theme.high_contrast": "ハイコントラスト",
+    "common.prefs.font.heading": "フォント",
+    "common.prefs.font.ui_label": "UI フォント",
+    "common.prefs.font.content_label": "本文・閲覧用フォント",
+    "common.prefs.font.mono_label": "等幅フォント",
+    "common.prefs.font.default_ui": "デフォルト (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "デフォルト (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "システムの既定",
+    "common.prefs.font.preset_serif": "セリフ",
+    "common.prefs.font.preset_monospace": "等幅",
+    "common.prefs.font.group_custom": "カスタムフォント",
+    "common.prefs.font.group_installed": "インストール済みフォント",
+    "common.prefs.font.group_monospace": "等幅フォント",
+    "common.prefs.font.group_other_installed": "その他のインストール済みフォント",
+    "common.prefs.font.loading": "インストール済みフォントを読み込み中…",
+    "common.prefs.font.description": ".woff2、.ttf、または .otf ファイルをフォントフォルダーに配置して、ポータブルなカスタムフォントを使用できます。",
+    "common.prefs.font.open_folder": "フォントフォルダーを開く",
+    "common.prefs.font.reload": "フォントを再読み込み",
+    "common.prefs.font.reloaded": "フォントを再読み込みしました。",
+    "common.prefs.font.warnings_title": "フォントの警告",
+    "common.about.fonts_credit": "フォント: Atkinson Hyperlegible ({license})"
   }
 }

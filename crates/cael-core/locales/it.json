@@ -94,6 +94,26 @@
     "common.tabs.new_tab_aria": "Nuova scheda",
     "common.status.ready": "Pronto",
     "common.theme.default": "Predefinito",
-    "common.theme.high_contrast": "Contrasto elevato"
+    "common.theme.high_contrast": "Contrasto elevato",
+    "common.prefs.font.heading": "Caratteri",
+    "common.prefs.font.ui_label": "Carattere interfaccia",
+    "common.prefs.font.content_label": "Carattere contenuti / lettura",
+    "common.prefs.font.mono_label": "Carattere a spaziatura fissa",
+    "common.prefs.font.default_ui": "Predefinito (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "Predefinito (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Predefinito di sistema",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "Spaziatura fissa",
+    "common.prefs.font.group_custom": "Caratteri personalizzati",
+    "common.prefs.font.group_installed": "Caratteri installati",
+    "common.prefs.font.group_monospace": "Caratteri a spaziatura fissa",
+    "common.prefs.font.group_other_installed": "Altri caratteri installati",
+    "common.prefs.font.loading": "Caricamento caratteri installati…",
+    "common.prefs.font.description": "Inserisci file .woff2, .ttf o .otf nella cartella dei caratteri per usare caratteri personalizzati portatili.",
+    "common.prefs.font.open_folder": "Apri cartella caratteri",
+    "common.prefs.font.reload": "Ricarica caratteri",
+    "common.prefs.font.reloaded": "Caratteri ricaricati.",
+    "common.prefs.font.warnings_title": "Avvisi caratteri",
+    "common.about.fonts_credit": "Caratteri: Atkinson Hyperlegible ({license})"
   }
 }

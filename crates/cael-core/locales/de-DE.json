@@ -94,6 +94,26 @@
     "common.tabs.new_tab_aria": "Neuer Tab",
     "common.status.ready": "Bereit",
     "common.theme.default": "Standard",
-    "common.theme.high_contrast": "Hoher Kontrast"
+    "common.theme.high_contrast": "Hoher Kontrast",
+    "common.prefs.font.heading": "Schriftarten",
+    "common.prefs.font.ui_label": "Oberflächenschrift",
+    "common.prefs.font.content_label": "Inhalts- / Leseschrift",
+    "common.prefs.font.mono_label": "Dicktengleiche Schrift",
+    "common.prefs.font.default_ui": "Standard (Atkinson Hyperlegible Next)",
+    "common.prefs.font.default_mono": "Standard (Atkinson Hyperlegible Mono)",
+    "common.prefs.font.system_default": "Systemstandard",
+    "common.prefs.font.preset_serif": "Serif",
+    "common.prefs.font.preset_monospace": "Dicktengleich",
+    "common.prefs.font.group_custom": "Benutzerdefinierte Schriftarten",
+    "common.prefs.font.group_installed": "Installierte Schriftarten",
+    "common.prefs.font.group_monospace": "Dicktengleiche Schriftarten",
+    "common.prefs.font.group_other_installed": "Weitere installierte Schriftarten",
+    "common.prefs.font.loading": "Installierte Schriftarten werden geladen…",
+    "common.prefs.font.description": "Legen Sie .woff2-, .ttf- oder .otf-Dateien in Ihrem Schriftartenordner ab, um portable eigene Schriftarten zu verwenden.",
+    "common.prefs.font.open_folder": "Schriftartenordner öffnen",
+    "common.prefs.font.reload": "Schriftarten neu laden",
+    "common.prefs.font.reloaded": "Schriftarten neu geladen.",
+    "common.prefs.font.warnings_title": "Schriftartenwarnungen",
+    "common.about.fonts_credit": "Schriftarten: Atkinson Hyperlegible ({license})"
   }
 }

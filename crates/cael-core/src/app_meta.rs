@@ -80,6 +80,30 @@ impl AppMeta {
         }
     }
 
+    pub fn fonts_dir(&self) -> PathBuf {
+        self.config_dir().join("fonts")
+    }
+
+    pub fn fonts_dir_with_base(&self, base: &Path) -> PathBuf {
+        self.config_dir_with_base(base).join("fonts")
+    }
+
+    pub fn shared_fonts_dir() -> PathBuf {
+        let base = dirs::config_dir().unwrap_or_else(|| PathBuf::from("."));
+        Self::shared_fonts_dir_with_base(&base)
+    }
+
+    pub fn shared_fonts_dir_with_base(base: &Path) -> PathBuf {
+        #[cfg(target_os = "windows")]
+        {
+            base.join("Cael").join("fonts")
+        }
+        #[cfg(not(target_os = "windows"))]
+        {
+            base.join("cael").join("fonts")
+        }
+    }
+
     pub fn custom_css_path(&self) -> PathBuf {
         self.config_dir().join("custom.css")
     }
@@ -227,6 +251,38 @@ mod tests {
             assert_eq!(
                 AppMeta::shared_locales_dir_with_base(base),
                 base.join("cael").join("locales")
+            );
+        }
+    }
+
+    #[test]
+    fn test_fonts_dir_paths() {
+        let base = Path::new("base");
+        let meta = AppMeta {
+            display_name: "CaelFoo",
+            slug: "caelfoo",
+            ..SAMPLE_META
+        };
+        #[cfg(target_os = "windows")]
+        {
+            assert_eq!(
+                meta.fonts_dir_with_base(base),
+                base.join("Cael").join("CaelFoo").join("fonts")
+            );
+            assert_eq!(
+                AppMeta::shared_fonts_dir_with_base(base),
+                base.join("Cael").join("fonts")
+            );
+        }
+        #[cfg(not(target_os = "windows"))]
+        {
+            assert_eq!(
+                meta.fonts_dir_with_base(base),
+                base.join("cael").join("caelfoo").join("fonts")
+            );
+            assert_eq!(
+                AppMeta::shared_fonts_dir_with_base(base),
+                base.join("cael").join("fonts")
             );
         }
     }
