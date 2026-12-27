@@ -129,6 +129,14 @@ fn generate_builtin_locales(manifest_dir: &Path, out_dir: &Path) {
                 .get("_meta")
                 .and_then(Value::as_object)
                 .unwrap_or_else(|| panic!("{file_name}: missing '_meta' object"));
+            assert!(
+                obj.get("strings").is_some_and(Value::is_object),
+                "{file_name}: 'strings' must be a JSON object"
+            );
+            assert!(
+                obj.keys().all(|k| k == "_meta" || k == "strings"),
+                "{file_name}: unexpected top-level key (only '_meta' and 'strings' allowed)"
+            );
 
             let code = meta
                 .get("code")
@@ -152,8 +160,7 @@ fn generate_builtin_locales(manifest_dir: &Path, out_dir: &Path) {
                 .unwrap_or(&code)
                 .to_string();
             let native_name = meta
-                .get("native_name")
-                .or_else(|| meta.get("nativeName"))
+                .get("nativeName")
                 .and_then(Value::as_str)
                 .unwrap_or(&name)
                 .to_string();

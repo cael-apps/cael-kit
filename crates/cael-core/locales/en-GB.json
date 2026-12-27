@@ -2,11 +2,13 @@
   "_meta": {
     "code": "en-GB",
     "name": "English (UK)",
-    "native_name": "English (UK)",
+    "nativeName": "English (UK)",
     "dir": "ltr",
     "fallback": "en-US"
   },
-  "common.prefs.language.description": "Changes apply across windows after reloading. Drop customised .json catalogues into your locales folder to override or add languages.",
-  "common.prefs.language.warnings_title": "Localisation warnings",
-  "common.about.license": "Licence"
+  "strings": {
+    "common.prefs.language.description": "Changes apply across windows after reloading. Drop customised .json catalogues into your locales folder to override or add languages.",
+    "common.prefs.language.warnings_title": "Localisation warnings",
+    "common.about.license": "Licence"
+  }
 }

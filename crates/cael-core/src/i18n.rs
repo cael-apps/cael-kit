@@ -137,6 +137,10 @@ fn safe_catalog_error_message(err: &str) -> String {
         "Catalog root must be a JSON object.".to_string()
     } else if err.contains("_meta") {
         "Catalog contains an invalid '_meta' object.".to_string()
+    } else if err.contains("'strings'") {
+        "Catalog 'strings' must be a JSON object.".to_string()
+    } else if err.contains("unexpected top-level key") {
+        "Catalog contains an unexpected top-level key.".to_string()
     } else if err.contains("plural") {
         "Catalog contains invalid plural forms.".to_string()
     } else if err.contains("control characters") {
@@ -665,20 +669,22 @@ pub fn export_merged_locale_json(
         fallback,
     };
 
-    let mut root = Map::with_capacity(localizer.strings().len() + 1);
+    let mut root = Map::with_capacity(2);
     root.insert(
         "_meta".to_string(),
         serde_json::to_value(&clean_meta).map_err(|e| format!("failed to encode _meta: {e}"))?,
     );
+    let mut strings_obj = Map::with_capacity(localizer.strings().len());
     for (key, value) in localizer.strings() {
         if key == "_meta" {
             continue;
         }
-        root.insert(
+        strings_obj.insert(
             key.clone(),
             serde_json::to_value(value).map_err(|e| format!("failed to encode entry: {e}"))?,
         );
     }
+    root.insert("strings".to_string(), Value::Object(strings_obj));
 
     let mut json = serde_json::to_string_pretty(&Value::Object(root))
         .map_err(|e| format!("failed to serialize locale JSON: {e}"))?;
@@ -754,13 +760,13 @@ mod tests {
         // 1. Valid file should load cleanly.
         std::fs::write(
             dir.path().join("fr-FR.json"),
-            r#"{"_meta":{"code":"fr-FR","name":"French","native_name":"Français"},"common.ok":"D'accord"}"#,
+            r#"{"_meta":{"code":"fr-FR","name":"French","nativeName":"Français"},"strings":{"common.ok":"D'accord"}}"#,
         )
         .unwrap();
 
         // 2. Oversize (> 512 KiB) file should be skipped with warning.
         let oversize = format!(
-            "{{\"common.ok\":\"{}\"}}",
+            "{{\"strings\":{{\"common.ok\":\"{}\"}}}}",
             "a".repeat((MAX_DROPIN_BYTES as usize) + 64)
         );
         std::fs::write(dir.path().join("de-DE.json"), oversize).unwrap();
@@ -774,10 +780,10 @@ mod tests {
 
         // 4. Invalid locale tag filename (with BiDi control) skipped with sanitized warning.
         let bidi_name = "bad\u{202E}tag.json";
-        let _ = std::fs::write(dir.path().join(bidi_name), r#"{"a":"b"}"#);
+        let _ = std::fs::write(dir.path().join(bidi_name), r#"{"strings":{"a":"b"}}"#);
         std::fs::write(
             dir.path().join("not_a_valid_locale_tag.json"),
-            r#"{"a":"b"}"#,
+            r#"{"strings":{"a":"b"}}"#,
         )
         .unwrap();
 
@@ -787,7 +793,7 @@ mod tests {
         // 6. Optional symlink test (guarded when creating symlinks lacks privilege on Windows/Wine).
         let outside = TempDir::new().unwrap();
         let outside_file = outside.path().join("it-IT.json");
-        std::fs::write(&outside_file, r#"{"common.ok":"Va bene"}"#).unwrap();
+        std::fs::write(&outside_file, r#"{"strings":{"common.ok":"Va bene"}}"#).unwrap();
         let symlink_path = dir.path().join("it-IT.json");
         #[cfg(unix)]
         let symlink_created = std::os::unix::fs::symlink(&outside_file, &symlink_path).is_ok();
@@ -841,7 +847,7 @@ mod tests {
             let a = (b'a' + ((i / 26) as u8)) as char;
             let b = (b'a' + ((i % 26) as u8)) as char;
             let path = cap_dir.path().join(format!("x{a}{b}.json"));
-            std::fs::write(path, r#"{"common.ok":"ok"}"#).unwrap();
+            std::fs::write(path, r#"{"strings":{"common.ok":"ok"}}"#).unwrap();
         }
         let (capped, cap_warnings) = load_dropin_dir(cap_dir.path(), "cap");
         assert_eq!(capped.len(), MAX_DROPIN_FILES);
@@ -862,7 +868,7 @@ mod tests {
         let dir = TempDir::new().unwrap();
         std::fs::write(
             dir.path().join("fr-FR.json"),
-            r#"{"_meta":{"code":"en-US","name":"Hijack"},"common.ok":"Bonjour"}"#,
+            r#"{"_meta":{"code":"fr-FR","name":"Hijack"},"strings":{"common.ok":"Bonjour"}}"#,
         )
         .unwrap();
         let (loaded, warnings) = load_dropin_dir(dir.path(), "app");
@@ -881,7 +887,7 @@ mod tests {
                 dir: TextDir::Ltr,
                 fallback: None,
                 gzip_json: gz_static(
-                    r#"{"k_en":"en-common","k_fb":"en-common","k_cb":"en-common","k_ab":"en-common","k_sd":"en-common","k_ad":"en-common"}"#,
+                    r#"{"strings":{"k_en":"en-common","k_fb":"en-common","k_cb":"en-common","k_ab":"en-common","k_sd":"en-common","k_ad":"en-common"}}"#,
                 ),
             },
             EmbeddedLocale {
@@ -890,7 +896,7 @@ mod tests {
                 native_name: "Français",
                 dir: TextDir::Ltr,
                 fallback: None,
-                gzip_json: gz_static(r#"{"k_fb":"fr-common"}"#),
+                gzip_json: gz_static(r#"{"strings":{"k_fb":"fr-common"}}"#),
             },
             EmbeddedLocale {
                 code: "fr-CA",
@@ -899,7 +905,7 @@ mod tests {
                 dir: TextDir::Ltr,
                 fallback: Some("fr-FR"),
                 gzip_json: gz_static(
-                    r#"{"k_cb":"ca-common","k_ab":"ca-common","k_sd":"ca-common","k_ad":"ca-common"}"#,
+                    r#"{"strings":{"k_cb":"ca-common","k_ab":"ca-common","k_sd":"ca-common","k_ad":"ca-common"}}"#,
                 ),
             },
         ];
@@ -911,7 +917,7 @@ mod tests {
             dir: TextDir::Ltr,
             fallback: Some("fr-FR"),
             gzip_json: gz_static(
-                r#"{"k_ab":"ca-app-builtin","k_sd":"ca-app-builtin","k_ad":"ca-app-builtin"}"#,
+                r#"{"strings":{"k_ab":"ca-app-builtin","k_sd":"ca-app-builtin","k_ad":"ca-app-builtin"}}"#,
             ),
         }];
 
@@ -1023,13 +1029,13 @@ mod tests {
             native_name: "العربية",
             dir: TextDir::Rtl,
             fallback: None,
-            gzip_json: gz_static(r#"{"common.ok":"حسناً"}"#),
+            gzip_json: gz_static(r#"{"strings":{"common.ok":"حسناً"}}"#),
         }];
         let mut app_dropins = BTreeMap::new();
         app_dropins.insert(
             "ar".to_string(),
             parse_and_sanitize_catalog(
-                r#"{"_meta":{"code":"ar","name":"Arabic (Custom)"},"common.ok":"موافق"}"#
+                r#"{"_meta":{"code":"ar","name":"Arabic (Custom)"},"strings":{"common.ok":"موافق"}}"#
                     .as_bytes(),
                 "ar",
             )
@@ -1057,7 +1063,7 @@ mod tests {
         regional_dropins.insert(
             "ar-EG".to_string(),
             parse_and_sanitize_catalog(
-                r#"{"_meta":{"code":"ar-EG","name":"Arabic (Egypt)","fallback":"ar"},"common.ok":"تمام"}"#.as_bytes(),
+                r#"{"_meta":{"code":"ar-EG","name":"Arabic (Egypt)","fallback":"ar"},"strings":{"common.ok":"تمام"}}"#.as_bytes(),
                 "ar-EG",
             )
             .unwrap(),
@@ -1079,7 +1085,7 @@ mod tests {
         explicit_ltr_dropins.insert(
             "ar".to_string(),
             parse_and_sanitize_catalog(
-                r#"{"_meta":{"code":"ar","name":"Arabic (LTR)","dir":"ltr"},"common.ok":"موافق"}"#
+                r#"{"_meta":{"code":"ar","name":"Arabic (LTR)","dir":"ltr"},"strings":{"common.ok":"موافق"}}"#
                     .as_bytes(),
                 "ar",
             )
@@ -1167,6 +1173,14 @@ mod tests {
         };
 
         let json = export_merged_locale_json(&loc, &meta).unwrap();
+        let raw_val: Value = serde_json::from_str(&json).unwrap();
+        let raw_obj = raw_val.as_object().unwrap();
+        assert_eq!(raw_obj.len(), 2, "expected only _meta and strings keys");
+        assert_eq!(
+            raw_obj["_meta"].get("nativeName").and_then(Value::as_str),
+            Some("Français")
+        );
+        assert!(raw_obj["strings"].is_object());
         let reparsed = parse_and_sanitize_catalog(json.as_bytes(), "en-US").unwrap();
         assert_eq!(reparsed.meta, meta);
         assert_eq!(
@@ -1213,7 +1227,7 @@ mod tests {
             native_name: "English (US)",
             dir: TextDir::Ltr,
             fallback: None,
-            gzip_json: gz_static(r#"{"common.ok":"OK"}"#),
+            gzip_json: gz_static(r#"{"strings":{"common.ok":"OK"}}"#),
         }];
         let payload = build_boot_payload(
             &meta,
@@ -1289,7 +1303,26 @@ mod tests {
             parsed_by_code.insert(entry.code, cat);
         }
 
-        // Verify en-US base keys and placeholder parity across all locales.
+        // Verify raw seed JSON files on disk contain no forbidden BiDi controls or HTML tags
+        // prior to sanitization in parse_and_sanitize_catalog.
+        let locales_dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("locales");
+        for code in expected {
+            let raw_text = std::fs::read_to_string(locales_dir.join(format!("{code}.json")))
+                .unwrap_or_else(|e| panic!("read raw {code}.json: {e}"));
+            assert!(
+                !raw_text.chars().any(|c| {
+                    ('\u{202A}'..='\u{202E}').contains(&c) || ('\u{2066}'..='\u{2069}').contains(&c)
+                }),
+                "{code}.json contains forbidden BiDi override/isolate control"
+            );
+            assert!(
+                !raw_text.contains('<') && !raw_text.contains('>'),
+                "{code}.json contains disallowed angle brackets / HTML tag"
+            );
+        }
+
+        // Verify en-US base keys, zero orphan keys, value kinds, and placeholder parity
+        // across all locales (including en-GB).
         let en_us = &parsed_by_code["en-US"];
         for code in ["ar", "uk", "ja"] {
             let cat = &parsed_by_code[code];
@@ -1298,11 +1331,17 @@ mod tests {
                 en_us.strings.len(),
                 "{code} key count mismatch vs en-US"
             );
-            for (k, en_val) in &en_us.strings {
-                let loc_val = cat
+            for k in en_us.strings.keys() {
+                assert!(cat.strings.contains_key(k), "{code} missing key {k}");
+            }
+        }
+        for code in ["en-GB", "ar", "uk", "ja"] {
+            let cat = &parsed_by_code[code];
+            for (k, loc_val) in &cat.strings {
+                let en_val = en_us
                     .strings
                     .get(k)
-                    .unwrap_or_else(|| panic!("{code} missing key {k}"));
+                    .unwrap_or_else(|| panic!("{code} contains orphan key {k}"));
                 match (en_val, loc_val) {
                     (CatalogValue::Text(en_s), CatalogValue::Text(loc_s)) => {
                         assert_eq!(
@@ -1313,13 +1352,17 @@ mod tests {
                     }
                     (CatalogValue::Plural(en_p), CatalogValue::Plural(loc_p)) => {
                         let en_ph = extract_placeholders(&en_p.other);
+                        assert_eq!(
+                            extract_placeholders(&loc_p.other),
+                            en_ph,
+                            "plural 'other' placeholder mismatch in {code}:{k}"
+                        );
                         for branch in [
                             loc_p.zero.as_deref(),
                             loc_p.one.as_deref(),
                             loc_p.two.as_deref(),
                             loc_p.few.as_deref(),
                             loc_p.many.as_deref(),
-                            Some(loc_p.other.as_str()),
                         ]
                         .into_iter()
                         .flatten()

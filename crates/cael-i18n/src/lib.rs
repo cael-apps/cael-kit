@@ -55,7 +55,7 @@ pub struct LocaleMeta {
     pub code: String,
     #[serde(default)]
     pub name: String,
-    #[serde(default)]
+    #[serde(default, rename = "nativeName")]
     pub native_name: String,
     #[serde(default)]
     pub dir: TextDir,

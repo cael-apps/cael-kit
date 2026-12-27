@@ -104,7 +104,7 @@ pub fn parse_and_sanitize_catalog(bytes: &[u8], fallback_tag: &str) -> Result<Ra
         sanitize_locale_tag(&meta.code).ok_or_else(|| "invalid '_meta.code'".to_string())?
     };
     meta.name = sanitize_value_string(&meta.name, "_meta.name")?;
-    meta.native_name = sanitize_value_string(&meta.native_name, "_meta.native_name")?;
+    meta.native_name = sanitize_value_string(&meta.native_name, "_meta.nativeName")?;
     meta.fallback = match meta.fallback.take() {
         Some(fb) if !fb.trim().is_empty() => {
             Some(sanitize_locale_tag(&fb).ok_or_else(|| "invalid '_meta.fallback'".to_string())?)
@@ -112,15 +112,23 @@ pub fn parse_and_sanitize_catalog(bytes: &[u8], fallback_tag: &str) -> Result<Ra
         _ => None,
     };
 
-    if map.len() > MAX_CATALOG_KEYS {
+    let strings_map = match map.remove("strings") {
+        Some(Value::Object(m)) => m,
+        _ => return Err("catalog 'strings' must be a JSON object".to_string()),
+    };
+    if !map.is_empty() {
+        return Err("catalog contains unexpected top-level key".to_string());
+    }
+
+    if strings_map.len() > MAX_CATALOG_KEYS {
         return Err(format!(
             "catalog contains {} keys, exceeding limit of {MAX_CATALOG_KEYS}",
-            map.len()
+            strings_map.len()
         ));
     }
 
     let mut strings = BTreeMap::new();
-    for (key, value) in map {
+    for (key, value) in strings_map {
         validate_key(&key)?;
         let entry = match value {
             Value::String(s) => CatalogValue::Text(sanitize_value_string(&s, &key)?),
@@ -164,9 +172,11 @@ mod tests {
     fn test_parse_catalog_caps_and_sanitization() {
         // Happy path + RLO stripping
         let raw = r#"{
-            "_meta": { "code": "ar", "name": "Arabic", "native_name": "العربية\u202E", "dir": "rtl" },
-            "greeting": "مرحبا\u202E",
-            "items": { "one": "ملف", "other": "{count} ملفات\u2066" }
+            "_meta": { "code": "ar", "name": "Arabic", "nativeName": "العربية\u202E", "dir": "rtl" },
+            "strings": {
+                "greeting": "مرحبا\u202E",
+                "items": { "one": "ملف", "other": "{count} ملفات\u2066" }
+            }
         }"#;
         let parsed = parse_and_sanitize_catalog(raw.as_bytes(), "en-US").unwrap();
         assert_eq!(parsed.meta.code, "ar");
@@ -183,22 +193,28 @@ mod tests {
         }
 
         // > 5,000 keys rejected
-        let mut too_many = String::from("{");
+        let mut too_many = String::from("{\"strings\":{");
         for i in 0..=MAX_CATALOG_KEYS {
             if i > 0 {
                 too_many.push(',');
             }
             too_many.push_str(&format!("\"k{i}\":\"v\""));
         }
-        too_many.push('}');
+        too_many.push_str("}}");
         assert!(parse_and_sanitize_catalog(too_many.as_bytes(), "en-US").is_err());
 
         // > 128-char key rejected
-        let long_key = format!("{{\"{}\":\"v\"}}", "a".repeat(MAX_KEY_LEN + 1));
+        let long_key = format!(
+            "{{\"strings\":{{\"{}\":\"v\"}}}}",
+            "a".repeat(MAX_KEY_LEN + 1)
+        );
         assert!(parse_and_sanitize_catalog(long_key.as_bytes(), "en-US").is_err());
 
         // > 4,096-char value rejected
-        let long_val = format!("{{\"k\":\"{}\"}}", "v".repeat(MAX_VALUE_LEN + 1));
+        let long_val = format!(
+            "{{\"strings\":{{\"k\":\"{}\"}}}}",
+            "v".repeat(MAX_VALUE_LEN + 1)
+        );
         assert!(parse_and_sanitize_catalog(long_val.as_bytes(), "en-US").is_err());
 
         // Non-UTF-8 rejected
@@ -210,27 +226,48 @@ mod tests {
         // Non-object root rejected
         assert!(parse_and_sanitize_catalog(b"[]", "en-US").is_err());
 
+        // Missing or non-object `strings` rejected
+        assert_eq!(
+            parse_and_sanitize_catalog(b"{}", "en-US").unwrap_err(),
+            "catalog 'strings' must be a JSON object"
+        );
+        assert_eq!(
+            parse_and_sanitize_catalog(br#"{"strings":[]}"#, "en-US").unwrap_err(),
+            "catalog 'strings' must be a JSON object"
+        );
+        // Flat drop-in or unexpected top-level key rejected loudly
+        assert!(parse_and_sanitize_catalog(
+            br#"{"_meta":{"code":"en-US"},"common.ok":"OK"}"#,
+            "en-US"
+        )
+        .is_err());
+        assert!(
+            parse_and_sanitize_catalog(br#"{"strings":{"k":"v"},"extra\u202E":1}"#, "en-US")
+                .unwrap_err()
+                .contains("unexpected top-level key")
+        );
+
         // Invalid plural branch rejected
         assert!(parse_and_sanitize_catalog(
-            b"{\"k\":{\"one\":\"a\",\"other\":\"b\",\"bogus\":\"c\"}}",
+            br#"{"strings":{"k":{"one":"a","other":"b","bogus":"c"}}}"#,
             "en-US"
         )
         .is_err());
 
         // `dir_explicit` distinguishes omitted `"dir"` from explicit `"ltr"`.
         let omitted_dir = parse_and_sanitize_catalog(
-            br#"{"_meta":{"code":"ar","name":"Arabic (Custom)"}}"#,
+            br#"{"_meta":{"code":"ar","name":"Arabic (Custom)"},"strings":{}}"#,
             "ar",
         )
         .unwrap();
         assert!(!omitted_dir.dir_explicit);
         assert_eq!(omitted_dir.meta.dir, TextDir::Ltr);
 
-        let no_meta = parse_and_sanitize_catalog(br#"{"k":"v"}"#, "ar").unwrap();
+        let no_meta = parse_and_sanitize_catalog(br#"{"strings":{"k":"v"}}"#, "ar").unwrap();
         assert!(!no_meta.dir_explicit);
 
         let explicit_ltr = parse_and_sanitize_catalog(
-            br#"{"_meta":{"code":"ar","name":"Arabic (LTR)","dir":"ltr"}}"#,
+            br#"{"_meta":{"code":"ar","name":"Arabic (LTR)","dir":"ltr"},"strings":{}}"#,
             "ar",
         )
         .unwrap();
@@ -259,21 +296,23 @@ mod tests {
         };
 
         // Invalid fallback_tag (when _meta.code is absent)
-        let err = parse_and_sanitize_catalog(b"{}", &hostile_payload).unwrap_err();
+        let err = parse_and_sanitize_catalog(br#"{"strings":{}}"#, &hostile_payload).unwrap_err();
         assert_safe_err(err);
 
         // Invalid _meta.code
-        let bad_code = serde_json::json!({ "_meta": { "code": hostile_payload } })
+        let bad_code = serde_json::json!({ "_meta": { "code": hostile_payload }, "strings": {} })
             .to_string()
             .into_bytes();
         let err = parse_and_sanitize_catalog(&bad_code, "en-US").unwrap_err();
         assert_safe_err(err);
 
         // Invalid _meta.fallback
-        let bad_fb =
-            serde_json::json!({ "_meta": { "code": "fr-FR", "fallback": hostile_payload } })
-                .to_string()
-                .into_bytes();
+        let bad_fb = serde_json::json!({
+            "_meta": { "code": "fr-FR", "fallback": hostile_payload },
+            "strings": {}
+        })
+        .to_string()
+        .into_bytes();
         let err = parse_and_sanitize_catalog(&bad_fb, "en-US").unwrap_err();
         assert_safe_err(err);
     }
