@@ -322,10 +322,6 @@ fn find_embedded<'a>(list: &'a [EmbeddedLocale], tag: &str) -> Option<&'a Embedd
         .find(|entry| sanitize_locale_tag(entry.code).as_deref() == Some(tag))
 }
 
-fn dropin_has_explicit_meta(meta: &LocaleMeta) -> bool {
-    !meta.name.is_empty() || !meta.native_name.is_empty() || meta.dir == TextDir::Rtl
-}
-
 fn locale_exists(
     tag: &str,
     app_builtins: &[EmbeddedLocale],
@@ -401,12 +397,12 @@ fn resolve_locale_dir(
 ) -> TextDir {
     for tag in chain {
         if let Some(cat) = app_dropins.get(tag) {
-            if dropin_has_explicit_meta(&cat.meta) {
+            if cat.dir_explicit {
                 return cat.meta.dir;
             }
         }
         if let Some(cat) = shared_dropins.get(tag) {
-            if dropin_has_explicit_meta(&cat.meta) {
+            if cat.dir_explicit {
                 return cat.meta.dir;
             }
         }
@@ -416,6 +412,8 @@ fn resolve_locale_dir(
         if let Some(entry) = find_embedded(common_builtins, tag) {
             return entry.dir;
         }
+    }
+    for tag in chain {
         if let Some(cat) = app_dropins.get(tag).or_else(|| shared_dropins.get(tag)) {
             return cat.meta.dir;
         }
@@ -525,12 +523,12 @@ pub fn list_available_locales(
         let name = if entry.name.is_empty() {
             code.clone()
         } else {
-            strip_bidi_controls(entry.name)
+            strip_unsafe_bidi_controls(entry.name)
         };
         let native_name = if entry.native_name.is_empty() {
             name.clone()
         } else {
-            strip_bidi_controls(entry.native_name)
+            strip_unsafe_bidi_controls(entry.native_name)
         };
         map.insert(
             code.clone(),
@@ -553,24 +551,24 @@ pub fn list_available_locales(
                 existing.source = "modified".to_string();
             }
             if !cat.meta.name.is_empty() {
-                existing.name = strip_bidi_controls(&cat.meta.name);
+                existing.name = strip_unsafe_bidi_controls(&cat.meta.name);
             }
             if !cat.meta.native_name.is_empty() {
-                existing.native_name = strip_bidi_controls(&cat.meta.native_name);
+                existing.native_name = strip_unsafe_bidi_controls(&cat.meta.native_name);
             }
-            if dropin_has_explicit_meta(&cat.meta) {
+            if cat.dir_explicit {
                 existing.dir = cat.meta.dir;
             }
         } else {
             let name = if cat.meta.name.is_empty() {
                 code.clone()
             } else {
-                strip_bidi_controls(&cat.meta.name)
+                strip_unsafe_bidi_controls(&cat.meta.name)
             };
             let native_name = if cat.meta.native_name.is_empty() {
                 name.clone()
             } else {
-                strip_bidi_controls(&cat.meta.native_name)
+                strip_unsafe_bidi_controls(&cat.meta.native_name)
             };
             map.insert(
                 code.clone(),
@@ -706,7 +704,11 @@ mod tests {
         for (k, v) in entries {
             strings.insert((*k).to_string(), CatalogValue::Text((*v).to_string()));
         }
-        RawCatalog { meta, strings }
+        RawCatalog {
+            meta,
+            strings,
+            dir_explicit: false,
+        }
     }
 
     fn gz_static(json: &str) -> &'static [u8] {
@@ -1024,13 +1026,12 @@ mod tests {
         let mut app_dropins = BTreeMap::new();
         app_dropins.insert(
             "ar".to_string(),
-            make_catalog(
-                LocaleMeta {
-                    code: "ar".to_string(),
-                    ..LocaleMeta::default()
-                },
-                &[("common.ok", "موافق")],
-            ),
+            parse_and_sanitize_catalog(
+                r#"{"_meta":{"code":"ar","name":"Arabic (Custom)"},"common.ok":"موافق"}"#
+                    .as_bytes(),
+                "ar",
+            )
+            .unwrap(),
         );
 
         let (loc, warnings) = build_localizer(
@@ -1044,6 +1045,95 @@ mod tests {
         assert!(warnings.is_empty());
         assert_eq!(loc.dir(), TextDir::Rtl);
         assert_eq!(loc.t("common.ok"), "موافق");
+
+        let list = list_available_locales(&[], &common_builtins, &app_dropins, &BTreeMap::new());
+        assert_eq!(list[0].name, "Arabic (Custom)");
+        assert_eq!(list[0].dir, TextDir::Rtl);
+
+        // Regional fallback drop-in omitting "dir" also inherits built-in RTL.
+        let mut regional_dropins = BTreeMap::new();
+        regional_dropins.insert(
+            "ar-EG".to_string(),
+            parse_and_sanitize_catalog(
+                r#"{"_meta":{"code":"ar-EG","name":"Arabic (Egypt)","fallback":"ar"},"common.ok":"تمام"}"#.as_bytes(),
+                "ar-EG",
+            )
+            .unwrap(),
+        );
+        let (loc_eg, warnings_eg) = build_localizer(
+            "ar-EG",
+            "en-US",
+            &[],
+            &common_builtins,
+            &regional_dropins,
+            &BTreeMap::new(),
+        );
+        assert!(warnings_eg.is_empty());
+        assert_eq!(loc_eg.dir(), TextDir::Rtl);
+        assert_eq!(loc_eg.t("common.ok"), "تمام");
+
+        // Explicit `"dir": "ltr"` overrides the built-in RTL direction.
+        let mut explicit_ltr_dropins = BTreeMap::new();
+        explicit_ltr_dropins.insert(
+            "ar".to_string(),
+            parse_and_sanitize_catalog(
+                r#"{"_meta":{"code":"ar","name":"Arabic (LTR)","dir":"ltr"},"common.ok":"موافق"}"#
+                    .as_bytes(),
+                "ar",
+            )
+            .unwrap(),
+        );
+        let (loc_ltr, warnings_ltr) = build_localizer(
+            "ar",
+            "en-US",
+            &[],
+            &common_builtins,
+            &explicit_ltr_dropins,
+            &BTreeMap::new(),
+        );
+        assert!(warnings_ltr.is_empty());
+        assert_eq!(loc_ltr.dir(), TextDir::Ltr);
+
+        let list_ltr = list_available_locales(
+            &[],
+            &common_builtins,
+            &explicit_ltr_dropins,
+            &BTreeMap::new(),
+        );
+        assert_eq!(list_ltr[0].dir, TextDir::Ltr);
+    }
+
+    #[test]
+    fn test_list_available_locales_preserves_lrm_rlm_and_strips_rlo() {
+        let builtins = [EmbeddedLocale {
+            code: "ar",
+            name: "Arabic\u{200E} (AR)\u{202E}",
+            native_name: "\u{200F}العربية\u{202E}",
+            dir: TextDir::Rtl,
+            fallback: None,
+            gzip_json: b"not-gzip",
+        }];
+        let mut app_dropins = BTreeMap::new();
+        app_dropins.insert(
+            "he".to_string(),
+            make_catalog(
+                LocaleMeta {
+                    code: "he".to_string(),
+                    name: "Hebrew\u{200E} (IL)\u{202E}".to_string(),
+                    native_name: "\u{200F}עברית\u{202E}".to_string(),
+                    dir: TextDir::Rtl,
+                    fallback: None,
+                },
+                &[("common.ok", "אישור")],
+            ),
+        );
+
+        let list = list_available_locales(&[], &builtins, &app_dropins, &BTreeMap::new());
+        let by_code: BTreeMap<_, _> = list.into_iter().map(|s| (s.code.clone(), s)).collect();
+        assert_eq!(by_code["ar"].name, "Arabic\u{200E} (AR)");
+        assert_eq!(by_code["ar"].native_name, "\u{200F}العربية");
+        assert_eq!(by_code["he"].name, "Hebrew\u{200E} (IL)");
+        assert_eq!(by_code["he"].native_name, "\u{200F}עברית");
     }
 
     #[test]

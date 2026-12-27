@@ -120,6 +120,8 @@ pub enum CatalogValue {
 pub struct RawCatalog {
     pub meta: LocaleMeta,
     pub strings: BTreeMap<String, CatalogValue>,
+    /// True iff the source JSON `_meta` object explicitly included a `"dir"` field.
+    pub dir_explicit: bool,
 }
 
 /// Lightweight summary of an available locale for UI pickers.

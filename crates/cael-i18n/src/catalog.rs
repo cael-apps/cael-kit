@@ -84,15 +84,17 @@ pub fn parse_and_sanitize_catalog(bytes: &[u8], fallback_tag: &str) -> Result<Ra
         return Err("catalog root must be a JSON object".to_string());
     };
 
-    let mut meta = match map.remove("_meta") {
+    let (mut meta, dir_explicit) = match map.remove("_meta") {
         Some(meta_val) => {
-            if !meta_val.is_object() {
+            let Some(meta_obj) = meta_val.as_object() else {
                 return Err("catalog '_meta' must be a JSON object".to_string());
-            }
-            serde_json::from_value::<LocaleMeta>(meta_val)
-                .map_err(|e| format!("invalid catalog '_meta': {e}"))?
+            };
+            let explicit = meta_obj.contains_key("dir");
+            let parsed = serde_json::from_value::<LocaleMeta>(meta_val)
+                .map_err(|e| format!("invalid catalog '_meta': {e}"))?;
+            (parsed, explicit)
         }
-        None => LocaleMeta::default(),
+        None => (LocaleMeta::default(), false),
     };
 
     meta.code = if meta.code.trim().is_empty() {
@@ -139,7 +141,11 @@ pub fn parse_and_sanitize_catalog(bytes: &[u8], fallback_tag: &str) -> Result<Ra
         strings.insert(key, entry);
     }
 
-    Ok(RawCatalog { meta, strings })
+    Ok(RawCatalog {
+        meta,
+        strings,
+        dir_explicit,
+    })
 }
 
 #[cfg(test)]
@@ -165,6 +171,7 @@ mod tests {
         let parsed = parse_and_sanitize_catalog(raw.as_bytes(), "en-US").unwrap();
         assert_eq!(parsed.meta.code, "ar");
         assert_eq!(parsed.meta.dir, TextDir::Rtl);
+        assert!(parsed.dir_explicit);
         assert_eq!(parsed.meta.native_name, "العربية");
         assert_eq!(
             parsed.strings.get("greeting"),
@@ -209,6 +216,26 @@ mod tests {
             "en-US"
         )
         .is_err());
+
+        // `dir_explicit` distinguishes omitted `"dir"` from explicit `"ltr"`.
+        let omitted_dir = parse_and_sanitize_catalog(
+            br#"{"_meta":{"code":"ar","name":"Arabic (Custom)"}}"#,
+            "ar",
+        )
+        .unwrap();
+        assert!(!omitted_dir.dir_explicit);
+        assert_eq!(omitted_dir.meta.dir, TextDir::Ltr);
+
+        let no_meta = parse_and_sanitize_catalog(br#"{"k":"v"}"#, "ar").unwrap();
+        assert!(!no_meta.dir_explicit);
+
+        let explicit_ltr = parse_and_sanitize_catalog(
+            br#"{"_meta":{"code":"ar","name":"Arabic (LTR)","dir":"ltr"}}"#,
+            "ar",
+        )
+        .unwrap();
+        assert!(explicit_ltr.dir_explicit);
+        assert_eq!(explicit_ltr.meta.dir, TextDir::Ltr);
     }
 
     #[test]
