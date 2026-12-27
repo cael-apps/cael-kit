@@ -32,6 +32,8 @@ pub struct EmbeddedLocale {
     pub gzip_json: &'static [u8],
 }
 
+include!(concat!(env!("OUT_DIR"), "/builtin_locales.rs"));
+
 /// Complete localization state sent to a frontend webview at startup.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct I18nBootPayload {
@@ -1238,5 +1240,201 @@ mod tests {
         assert_eq!(payload.load_warnings.len(), 1);
         assert!(payload.locales_dir_display.ends_with("locales"));
         assert!(payload.shared_locales_dir_display.ends_with("locales"));
+    }
+
+    fn extract_placeholders(s: &str) -> std::collections::BTreeSet<String> {
+        let mut out = std::collections::BTreeSet::new();
+        let bytes = s.as_bytes();
+        let mut i = 0;
+        while i < bytes.len() {
+            if bytes[i] == b'{' {
+                if let Some(rel_end) = bytes[i + 1..].iter().position(|&b| b == b'}') {
+                    let name = &s[i + 1..i + 1 + rel_end];
+                    if !name.is_empty()
+                        && name.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_')
+                    {
+                        out.insert(name.to_string());
+                    }
+                    i += rel_end + 2;
+                    continue;
+                }
+            }
+            i += 1;
+        }
+        out
+    }
+
+    #[test]
+    fn test_builtin_common_locales_all_decompress() {
+        let expected = ["en-US", "en-GB", "ar", "uk", "ja"];
+        assert_eq!(BUILTIN_COMMON_LOCALES.len(), expected.len());
+        assert_eq!(BUILTIN_COMMON_LOCALES[0].code, "en-US");
+
+        let mut parsed_by_code = BTreeMap::new();
+        for entry in BUILTIN_COMMON_LOCALES {
+            assert!(
+                expected.contains(&entry.code),
+                "unexpected builtin locale: {}",
+                entry.code
+            );
+            let bytes = decompress_catalog_gzip(entry.gzip_json, MAX_DECOMPRESSED_BYTES)
+                .unwrap_or_else(|e| panic!("{} failed to decompress: {e}", entry.code));
+            let cat = parse_and_sanitize_catalog(&bytes, entry.code)
+                .unwrap_or_else(|e| panic!("{} failed to parse: {e}", entry.code));
+            assert_eq!(cat.meta.code, entry.code);
+            assert_eq!(cat.meta.name, entry.name);
+            assert_eq!(cat.meta.native_name, entry.native_name);
+            assert_eq!(cat.meta.dir, entry.dir);
+            assert_eq!(cat.meta.fallback.as_deref(), entry.fallback);
+            parsed_by_code.insert(entry.code, cat);
+        }
+
+        // Verify en-US base keys and placeholder parity across all locales.
+        let en_us = &parsed_by_code["en-US"];
+        for code in ["ar", "uk", "ja"] {
+            let cat = &parsed_by_code[code];
+            assert_eq!(
+                cat.strings.len(),
+                en_us.strings.len(),
+                "{code} key count mismatch vs en-US"
+            );
+            for (k, en_val) in &en_us.strings {
+                let loc_val = cat
+                    .strings
+                    .get(k)
+                    .unwrap_or_else(|| panic!("{code} missing key {k}"));
+                match (en_val, loc_val) {
+                    (CatalogValue::Text(en_s), CatalogValue::Text(loc_s)) => {
+                        assert_eq!(
+                            extract_placeholders(loc_s),
+                            extract_placeholders(en_s),
+                            "placeholder mismatch in {code}:{k}"
+                        );
+                    }
+                    (CatalogValue::Plural(en_p), CatalogValue::Plural(loc_p)) => {
+                        let en_ph = extract_placeholders(&en_p.other);
+                        for branch in [
+                            loc_p.zero.as_deref(),
+                            loc_p.one.as_deref(),
+                            loc_p.two.as_deref(),
+                            loc_p.few.as_deref(),
+                            loc_p.many.as_deref(),
+                            Some(loc_p.other.as_str()),
+                        ]
+                        .into_iter()
+                        .flatten()
+                        {
+                            let ph = extract_placeholders(branch);
+                            // Count-less phrasing (e.g. Arabic zero/one/two) is valid;
+                            // never introduce unknown placeholders.
+                            assert!(
+                                ph.is_subset(&en_ph),
+                                "unexpected placeholder in {code}:{k}: {ph:?} vs {en_ph:?}"
+                            );
+                        }
+                    }
+                    _ => panic!("value kind mismatch in {code}:{k}"),
+                }
+            }
+        }
+
+        // en-GB must be a strict sparse regional delta (no keys duplicated identically from en-US).
+        let en_gb = &parsed_by_code["en-GB"];
+        assert!(!en_gb.strings.is_empty());
+        assert!(en_gb.strings.len() < en_us.strings.len());
+        for (k, gb_val) in &en_gb.strings {
+            assert_ne!(
+                en_us.strings.get(k),
+                Some(gb_val),
+                "en-GB duplicates identical en-US key {k}"
+            );
+        }
+    }
+
+    #[test]
+    fn test_builtin_seed_metadata_and_inheritance() {
+        let empty = BTreeMap::new();
+
+        // Arabic RTL + all 6 CLDR plural forms distinct for 0, 1, 2, 3, 11, 100.
+        let (ar, ar_warn) =
+            build_localizer("ar", "en-US", &[], BUILTIN_COMMON_LOCALES, &empty, &empty);
+        assert!(ar_warn.is_empty(), "ar warnings: {ar_warn:?}");
+        assert_eq!(ar.dir(), TextDir::Rtl);
+        for plural_key in ["common.palette.result_count", "common.status.items"] {
+            let forms: Vec<String> = [0u64, 1, 2, 3, 11, 100]
+                .into_iter()
+                .map(|n| ar.t_plural(plural_key, n, &[]))
+                .collect();
+            let unique: std::collections::HashSet<&String> = forms.iter().collect();
+            assert_eq!(
+                unique.len(),
+                6,
+                "expected 6 distinct Arabic plural forms for {plural_key}, got {forms:?}"
+            );
+        }
+
+        // en-GB inherits missing keys from en-US and keeps UK-distinct overrides.
+        let (gb, gb_warn) = build_localizer(
+            "en-GB",
+            "en-US",
+            &[],
+            BUILTIN_COMMON_LOCALES,
+            &empty,
+            &empty,
+        );
+        assert!(gb_warn.is_empty(), "en-GB warnings: {gb_warn:?}");
+        assert_eq!(gb.dir(), TextDir::Ltr);
+        assert_eq!(gb.t("common.about.license"), "Licence");
+        assert_eq!(gb.t("common.dialog.save"), "Save");
+        assert_eq!(gb.t("common.prefs.title"), "Preferences");
+
+        // Ukrainian LTR + distinct forms for 1, 2, 5.
+        let (uk, uk_warn) =
+            build_localizer("uk", "en-US", &[], BUILTIN_COMMON_LOCALES, &empty, &empty);
+        assert!(uk_warn.is_empty(), "uk warnings: {uk_warn:?}");
+        assert_eq!(uk.dir(), TextDir::Ltr);
+        for plural_key in ["common.palette.result_count", "common.status.items"] {
+            let f1 = uk.t_plural(plural_key, 1, &[]);
+            let f2 = uk.t_plural(plural_key, 2, &[]);
+            let f5 = uk.t_plural(plural_key, 5, &[]);
+            assert_ne!(f1, f2, "uk {plural_key} 1 vs 2");
+            assert_ne!(f2, f5, "uk {plural_key} 2 vs 5");
+            assert_ne!(f1, f5, "uk {plural_key} 1 vs 5");
+        }
+
+        // Japanese LTR + valid plural output for 0, 1, 5.
+        let (ja, ja_warn) =
+            build_localizer("ja", "en-US", &[], BUILTIN_COMMON_LOCALES, &empty, &empty);
+        assert!(ja_warn.is_empty(), "ja warnings: {ja_warn:?}");
+        assert_eq!(ja.dir(), TextDir::Ltr);
+        for plural_key in ["common.palette.result_count", "common.status.items"] {
+            for n in [0u64, 1, 5] {
+                let rendered = ja.t_plural(plural_key, n, &[]);
+                assert!(
+                    rendered.contains(&n.to_string()),
+                    "ja {plural_key}({n}) missing count: {rendered}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn test_embedded_gzip_smaller_than_raw() {
+        let raw_bytes = std::fs::read(
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("locales")
+                .join("en-US.json"),
+        )
+        .expect("read en-US.json");
+        let en_us = BUILTIN_COMMON_LOCALES
+            .iter()
+            .find(|e| e.code == "en-US")
+            .expect("en-US builtin locale");
+        assert!(
+            en_us.gzip_json.len() < raw_bytes.len(),
+            "expected compressed ({}) < raw ({})",
+            en_us.gzip_json.len(),
+            raw_bytes.len()
+        );
     }
 }
