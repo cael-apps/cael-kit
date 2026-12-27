@@ -1,3 +1,4 @@
+use cael_core::i18n::Localizer;
 use cael_core::util::strip_bidi_controls;
 use serde::Serialize;
 
@@ -22,11 +23,12 @@ pub struct AppDialogSpec {
 }
 
 impl AppDialogSpec {
-    pub fn notice(
+    fn notice_with_ok_label(
         level: &'static str,
         title: impl Into<String>,
         message: impl Into<String>,
         detail: Option<String>,
+        ok_label: &str,
     ) -> Self {
         Self {
             id: 0,
@@ -36,7 +38,7 @@ impl AppDialogSpec {
             detail: detail.map(|d| strip_bidi_controls(&d)),
             buttons: vec![AppDialogButton {
                 id: "ok".to_string(),
-                label: "OK".to_string(),
+                label: strip_bidi_controls(ok_label),
                 variant: "primary",
             }],
             cancel_id: "ok".to_string(),
@@ -44,8 +46,27 @@ impl AppDialogSpec {
         }
     }
 
+    pub fn notice(
+        level: &'static str,
+        title: impl Into<String>,
+        message: impl Into<String>,
+        detail: Option<String>,
+    ) -> Self {
+        Self::notice_with_ok_label(level, title, message, detail, "OK")
+    }
+
+    pub fn notice_i18n(
+        i18n: &Localizer,
+        level: &'static str,
+        title: impl Into<String>,
+        message: impl Into<String>,
+        detail: Option<String>,
+    ) -> Self {
+        Self::notice_with_ok_label(level, title, message, detail, i18n.t("common.dialog.ok"))
+    }
+
     #[allow(clippy::too_many_arguments)]
-    pub fn confirm(
+    fn confirm_with_cancel_label(
         id: u64,
         level: &'static str,
         title: impl Into<String>,
@@ -54,6 +75,7 @@ impl AppDialogSpec {
         confirm_id: impl Into<String>,
         confirm_label: impl Into<String>,
         confirm_variant: &'static str,
+        cancel_label: &str,
     ) -> Self {
         let confirm_id = confirm_id.into();
         let default_focus_id = if confirm_variant == "danger" {
@@ -75,7 +97,7 @@ impl AppDialogSpec {
                 },
                 AppDialogButton {
                     id: "cancel".to_string(),
-                    label: "Cancel".to_string(),
+                    label: strip_bidi_controls(cancel_label),
                     variant: "default",
                 },
             ],
@@ -84,29 +106,83 @@ impl AppDialogSpec {
         }
     }
 
-    pub fn unsaved_changes(id: u64, title: &str, closing: bool) -> Self {
-        let safe_title = strip_bidi_controls(title);
-        let action_verb = if closing { "closing" } else { "continuing" };
+    #[allow(clippy::too_many_arguments)]
+    pub fn confirm(
+        id: u64,
+        level: &'static str,
+        title: impl Into<String>,
+        message: impl Into<String>,
+        detail: Option<String>,
+        confirm_id: impl Into<String>,
+        confirm_label: impl Into<String>,
+        confirm_variant: &'static str,
+    ) -> Self {
+        Self::confirm_with_cancel_label(
+            id,
+            level,
+            title,
+            message,
+            detail,
+            confirm_id,
+            confirm_label,
+            confirm_variant,
+            "Cancel",
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub fn confirm_i18n(
+        i18n: &Localizer,
+        id: u64,
+        level: &'static str,
+        title: impl Into<String>,
+        message: impl Into<String>,
+        detail: Option<String>,
+        confirm_id: impl Into<String>,
+        confirm_label: impl Into<String>,
+        confirm_variant: &'static str,
+    ) -> Self {
+        Self::confirm_with_cancel_label(
+            id,
+            level,
+            title,
+            message,
+            detail,
+            confirm_id,
+            confirm_label,
+            confirm_variant,
+            i18n.t("common.dialog.cancel"),
+        )
+    }
+
+    fn unsaved_changes_with_strings(
+        id: u64,
+        title_label: &str,
+        message: String,
+        save_label: &str,
+        dont_save_label: &str,
+        cancel_label: &str,
+    ) -> Self {
         Self {
             id,
             level: "warning",
-            title: "Unsaved Changes".to_string(),
-            message: format!("Save changes to \"{safe_title}\" before {action_verb}?"),
+            title: strip_bidi_controls(title_label),
+            message: strip_bidi_controls(&message),
             detail: None,
             buttons: vec![
                 AppDialogButton {
                     id: "save".to_string(),
-                    label: "Save".to_string(),
+                    label: strip_bidi_controls(save_label),
                     variant: "primary",
                 },
                 AppDialogButton {
                     id: "discard".to_string(),
-                    label: "Don't Save".to_string(),
+                    label: strip_bidi_controls(dont_save_label),
                     variant: "danger",
                 },
                 AppDialogButton {
                     id: "cancel".to_string(),
-                    label: "Cancel".to_string(),
+                    label: strip_bidi_controls(cancel_label),
                     variant: "default",
                 },
             ],
@@ -115,28 +191,87 @@ impl AppDialogSpec {
         }
     }
 
-    pub fn confirm_external_link(id: u64, url: &str) -> Self {
+    pub fn unsaved_changes(id: u64, title: &str, closing: bool) -> Self {
+        let safe_title = strip_bidi_controls(title);
+        let action_verb = if closing { "closing" } else { "continuing" };
+        Self::unsaved_changes_with_strings(
+            id,
+            "Unsaved Changes",
+            format!("Save changes to \"{safe_title}\" before {action_verb}?"),
+            "Save",
+            "Don't Save",
+            "Cancel",
+        )
+    }
+
+    pub fn unsaved_changes_i18n(i18n: &Localizer, id: u64, title: &str, closing: bool) -> Self {
+        let safe_title = strip_bidi_controls(title);
+        let msg_key = if closing {
+            "common.dialog.unsaved_message_closing"
+        } else {
+            "common.dialog.unsaved_message_continuing"
+        };
+        Self::unsaved_changes_with_strings(
+            id,
+            i18n.t("common.dialog.unsaved_title"),
+            i18n.t_fmt(msg_key, &[("title", safe_title.as_str())]),
+            i18n.t("common.dialog.save"),
+            i18n.t("common.dialog.dont_save"),
+            i18n.t("common.dialog.cancel"),
+        )
+    }
+
+    fn confirm_external_link_with_strings(
+        id: u64,
+        url: &str,
+        title_label: &str,
+        message_label: &str,
+        open_label: &str,
+        cancel_label: &str,
+    ) -> Self {
         Self {
             id,
             level: "info",
-            title: "Open External Link".to_string(),
-            message: "Open this external link in your default application?".to_string(),
+            title: strip_bidi_controls(title_label),
+            message: strip_bidi_controls(message_label),
             detail: Some(strip_bidi_controls(url)),
             buttons: vec![
                 AppDialogButton {
                     id: "open".to_string(),
-                    label: "Open Link".to_string(),
+                    label: strip_bidi_controls(open_label),
                     variant: "primary",
                 },
                 AppDialogButton {
                     id: "cancel".to_string(),
-                    label: "Cancel".to_string(),
+                    label: strip_bidi_controls(cancel_label),
                     variant: "default",
                 },
             ],
             cancel_id: "cancel".to_string(),
             default_focus_id: "open".to_string(),
         }
+    }
+
+    pub fn confirm_external_link(id: u64, url: &str) -> Self {
+        Self::confirm_external_link_with_strings(
+            id,
+            url,
+            "Open External Link",
+            "Open this external link in your default application?",
+            "Open Link",
+            "Cancel",
+        )
+    }
+
+    pub fn confirm_external_link_i18n(i18n: &Localizer, id: u64, url: &str) -> Self {
+        Self::confirm_external_link_with_strings(
+            id,
+            url,
+            i18n.t("common.dialog.external_link_title"),
+            i18n.t("common.dialog.external_link_message"),
+            i18n.t("common.dialog.external_link_open"),
+            i18n.t("common.dialog.cancel"),
+        )
     }
 }
 
@@ -301,5 +436,158 @@ mod tests {
             Some(Kind::CloseWindow)
         );
         assert!(!guard.is_active());
+    }
+
+    #[test]
+    fn test_dialog_specs_i18n_en_ar_uk() {
+        use cael_core::i18n::{build_localizer, BUILTIN_COMMON_LOCALES};
+        use std::collections::BTreeMap;
+
+        let empty = BTreeMap::new();
+        let (en, _) = build_localizer(
+            "en-US",
+            "en-US",
+            &[],
+            BUILTIN_COMMON_LOCALES,
+            &empty,
+            &empty,
+        );
+        let (ar, _) = build_localizer("ar", "en-US", &[], BUILTIN_COMMON_LOCALES, &empty, &empty);
+        let (uk, _) = build_localizer("uk", "en-US", &[], BUILTIN_COMMON_LOCALES, &empty, &empty);
+
+        for (code, loc) in [("en-US", &en), ("ar", &ar), ("uk", &uk)] {
+            let notice = AppDialogSpec::notice_i18n(
+                loc,
+                "warning",
+                "Bad\u{202E}Title",
+                "Msg\u{202E}Body",
+                Some("C:\\temp\\\u{202E}cod.exe".to_string()),
+            );
+            assert_eq!(notice.id, 0, "{code}");
+            assert_eq!(notice.title, "BadTitle", "{code}");
+            assert_eq!(notice.message, "MsgBody", "{code}");
+            assert_eq!(
+                notice.detail.as_deref(),
+                Some("C:\\temp\\cod.exe"),
+                "{code}"
+            );
+            assert_eq!(notice.buttons[0].id, "ok", "{code}");
+            assert_eq!(notice.buttons[0].label, loc.t("common.dialog.ok"), "{code}");
+            if code != "en-US" {
+                assert_ne!(notice.buttons[0].label, "OK", "{code}");
+            }
+
+            let danger = AppDialogSpec::confirm_i18n(
+                loc,
+                8,
+                "warning",
+                "Overwrite\u{200F}",
+                "Proceed?\u{202E}",
+                None,
+                "overwrite",
+                "Overwrite\u{202D}",
+                "danger",
+            );
+            assert_eq!(danger.id, 8, "{code}");
+            assert_eq!(danger.title, "Overwrite", "{code}");
+            assert_eq!(danger.message, "Proceed?", "{code}");
+            assert_eq!(danger.buttons[0].label, "Overwrite", "{code}");
+            assert_eq!(
+                danger.buttons[1].label,
+                loc.t("common.dialog.cancel"),
+                "{code}"
+            );
+            assert_eq!(danger.default_focus_id, "cancel", "{code}");
+            if code != "en-US" {
+                assert_ne!(danger.buttons[1].label, "Cancel", "{code}");
+            }
+
+            let unsaved_close = AppDialogSpec::unsaved_changes_i18n(loc, 7, "doc\u{202E}.md", true);
+            assert_eq!(unsaved_close.id, 7, "{code}");
+            assert_eq!(
+                unsaved_close.title,
+                loc.t("common.dialog.unsaved_title"),
+                "{code}"
+            );
+            assert!(unsaved_close.message.contains("doc.md"), "{code}");
+            assert!(!unsaved_close.message.contains('\u{202E}'), "{code}");
+            assert_eq!(
+                unsaved_close.message,
+                loc.t_fmt(
+                    "common.dialog.unsaved_message_closing",
+                    &[("title", "doc.md")]
+                ),
+                "{code}"
+            );
+            assert_eq!(
+                unsaved_close.buttons[0].label,
+                loc.t("common.dialog.save"),
+                "{code}"
+            );
+            assert_eq!(
+                unsaved_close.buttons[1].label,
+                loc.t("common.dialog.dont_save"),
+                "{code}"
+            );
+            assert_eq!(
+                unsaved_close.buttons[2].label,
+                loc.t("common.dialog.cancel"),
+                "{code}"
+            );
+            assert_eq!(unsaved_close.default_focus_id, "save", "{code}");
+            if code != "en-US" {
+                assert_ne!(unsaved_close.title, "Unsaved Changes", "{code}");
+                assert_ne!(unsaved_close.buttons[0].label, "Save", "{code}");
+                assert_ne!(unsaved_close.buttons[1].label, "Don't Save", "{code}");
+            }
+
+            let unsaved_cont =
+                AppDialogSpec::unsaved_changes_i18n(loc, 9, "notes\u{202E}.txt", false);
+            assert_eq!(
+                unsaved_cont.message,
+                loc.t_fmt(
+                    "common.dialog.unsaved_message_continuing",
+                    &[("title", "notes.txt")]
+                ),
+                "{code}"
+            );
+
+            let link = AppDialogSpec::confirm_external_link_i18n(
+                loc,
+                5,
+                "https://example.com/\u{202E}exe",
+            );
+            assert_eq!(link.id, 5, "{code}");
+            assert_eq!(
+                link.title,
+                loc.t("common.dialog.external_link_title"),
+                "{code}"
+            );
+            assert_eq!(
+                link.message,
+                loc.t("common.dialog.external_link_message"),
+                "{code}"
+            );
+            assert_eq!(
+                link.detail.as_deref(),
+                Some("https://example.com/exe"),
+                "{code}"
+            );
+            assert_eq!(
+                link.buttons[0].label,
+                loc.t("common.dialog.external_link_open"),
+                "{code}"
+            );
+            assert_eq!(
+                link.buttons[1].label,
+                loc.t("common.dialog.cancel"),
+                "{code}"
+            );
+            assert_eq!(link.default_focus_id, "open", "{code}");
+            if code != "en-US" {
+                assert_ne!(link.title, "Open External Link", "{code}");
+                assert_ne!(link.buttons[0].label, "Open Link", "{code}");
+            }
+        }
     }
 }
