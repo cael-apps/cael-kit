@@ -5,6 +5,21 @@ All notable changes to `cael-kit` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-26
+
+### Added
+- **`cael-i18n` Pure-Rust Localization Engine:** Added the `cael-i18n` workspace crate providing BCP 47 tag canonicalization and fallback-chain resolution (`resolve_fallback_chain`), CLDR cardinal plural selection (`cldr_cardinal_category`), `O(N)` single-pass `{name}` placeholder interpolation (`interpolate`), gzipped catalog decompression (`decompress_catalog_gzip`), and strict JSON catalog parsing/sanitization (`parse_and_sanitize_catalog`, `Localizer`).
+- **`cael-core::i18n` & Embedded 5-Locale Seed:** Added `cael-core/locales/` embedding `flate2`-compressed common UI catalogs for `en-US`, `en-GB`, `ar`, `ja`, and `uk` via `build.rs`, along with OS locale detection (`detect_system_locale`, `parse_posix_locale`), safe drop-in directory loading (`load_dropin_dir`, bounded to 64 files and 512 KiB per file), `build_localizer`, `build_boot_payload` (`I18nBootPayload`), and atomic locale template/override export (`export_merged_locale_json`, `write_exported_locale_atomic`).
+- **`cael-shell::dialog` Localized Dialog Builders:** Added `AppDialogSpec::notice_i18n`, `confirm_i18n`, `ok_cancel_i18n`, and `yes_no_i18n` builders using `Localizer` common dialog labels.
+- **`cael-ui` Frontend Localization, RTL CSS, & Language Preferences:**
+  - Added embedded `/cael/i18n.js` (`I18N_JS` / `window.CaelI18n`) with `init`, `t`, `applyDom` (`data-i18n`, `data-i18n-attr`, `data-i18n-title`), `Intl`-backed `formatNumber`/`formatPercent`/`formatDate`/`formatCurrency`, `formatBytes`, `getLocale`/`getDir`, and `onChange` notifications.
+  - Updated `base-tokens.css` and `chrome.css` with CSS logical properties (`inset-inline-*`, `margin-inline-*`, `padding-inline-*`, `border-inline-*`) and `[dir="rtl"]` icon mirroring support.
+  - Added `buildLanguagePrefsCategory` to `chrome.js` (`renderPreferencesModal`) with System Default / locale picker, Custom/Modified badges, Open Locales Folder, Export Template, Export Current, Reload Locales, and load warning display.
+- **Locale Catalog CI Validation:** Added `scripts/ci/check_locales.py` and wired `--self-test` plus `--strict crates/cael-core/locales` and `crates/cael-ui/assets/i18n.js` Biome linting into GitHub Actions and Forgejo CI workflows.
+
+### Security
+- Enforced pre-open symlink/reparse checks, `MAX_DROPIN_BYTES` (512 KiB), `MAX_DROPIN_FILES` (64), `MAX_CATALOG_KEYS` (5,000), `MAX_DECOMPRESSED_BYTES` (1 MiB), duplicate-key rejection, BiDi override/isolate stripping (`U+202A..=U+202E`, `U+2066..=U+2069`), HTML tag stripping/rejection, and prototype-pollution key guards (`__proto__`, `constructor`, `prototype`) across Rust, JS, and CI catalog checks.
+
 ## [0.2.2] - 2026-12-25
 
 ### Added

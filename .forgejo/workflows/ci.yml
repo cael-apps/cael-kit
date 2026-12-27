@@ -22,6 +22,7 @@ jobs:
         run: |
           python3 -I scripts/ci/privacy_check.py --self-test
           python3 -I scripts/ci/already_passed.py --self-test
+          python3 -I scripts/ci/check_locales.py --self-test
 
       - name: Scan repository and history for privacy leaks
         env:
@@ -54,6 +55,10 @@ jobs:
           curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | \
             sh -s -- -y --profile minimal --default-toolchain stable --component rustfmt --component clippy
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+
+      - name: Validate locale catalogs
+        if: env.ALREADY_PASSED != '1'
+        run: python3 -I scripts/ci/check_locales.py --strict crates/cael-core/locales
 
       - name: Check formatting
         if: env.ALREADY_PASSED != '1'
