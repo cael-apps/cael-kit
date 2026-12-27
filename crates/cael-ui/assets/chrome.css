@@ -377,6 +377,8 @@ body.tabs-reordering .tab-wrapper {
   white-space: nowrap;
   min-width: 0;
   flex: 0 100 auto;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .sb-mono {

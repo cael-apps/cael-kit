@@ -5,6 +5,20 @@ All notable changes to `cael-kit` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.1] - 2026-12-27
+
+### Added
+- **Shared Toolbar, Menu, & Tab Bar Localization (`cael-core` / `cael-ui`):** Added 25 `common.toolbar.*`, `common.menu.fallback_aria`, and `common.tabs.*` keys across `en-US`, `ar`, `uk`, and `ja`, and wired `renderStandardToolbar`, `openMenuPopover`, and `renderTabBar` in `chrome.js` to `tr(...)`.
+
+### Changed
+- **Alphabetical Preferences Category Ordering:** `orderPrefsCategories` in `chrome.js` now sorts sidebar tabs alphabetically by their localized display label using `Intl.Collator(activeLocale, { sensitivity: "base", numeric: true })`.
+- **Auto-Formatted Plural `{count}`:** `window.CaelI18n.t(key, vars)` now formats numeric `{count}` with `Intl.NumberFormat(activeLocale)` after CLDR plural category selection (without mutating `vars`).
+- **Live Preferences Refresh:** `openPrefsModal` accepts `opts.preserveFocus` to keep keyboard focus on `#pref-language-select` during live language changes.
+- **Language Description Copy:** Updated `common.prefs.language.description` across all 5 seed locales to reflect that changes apply immediately.
+
+### Fixed
+- **RTL Popovers & Status Bar Metrics:** `openMenuPopover` aligns popovers from `rect.right` and mirrors `ArrowLeft`/`ArrowRight` menu cycling under `dir="rtl"`. Added `direction: ltr; unicode-bidi: isolate;` to `.sb-metrics` and `.cael-ltr-isolate` on `#btn-zoom-reset`.
+
 ## [0.3.0] - 2026-12-26
 
 ### Added

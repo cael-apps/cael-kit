@@ -165,7 +165,11 @@
       }
       const form = selectPluralForm(entry, rawCount);
       if (!form) return key;
-      return interpolate(form, vars);
+      const formattedVars =
+        Number.isFinite(rawCount) && vars && typeof vars === "object"
+          ? { ...vars, count: formatNumber(rawCount) }
+          : vars;
+      return interpolate(form, formattedVars);
     }
     return key;
   }

@@ -1,16 +1,6 @@
 (() => {
   "use strict";
 
-  const CANONICAL_PREFS_TRAILING = [
-    "behavior",
-    "performance",
-    "security",
-    "print",
-    "export",
-    "windows",
-    "desktop",
-  ];
-
   let activeModalEl = null;
   let activeModalKeyHandler = null;
   let modalReturnFocus = null;
@@ -550,35 +540,21 @@
   function orderPrefsCategories(categories) {
     if (!Array.isArray(categories)) return [];
     const list = categories.filter((c) => c && typeof c.id === "string");
-    const byId = new Map();
-    list.forEach((c) => {
-      byId.set(c.id, c);
-    });
-    const ordered = [];
-    const used = new Set();
-    const pushIfPresent = (id) => {
-      if (byId.has(id) && !used.has(id)) {
-        used.add(id);
-        ordered.push(byId.get(id));
+    const locale = window.CaelI18n?.getLocale?.() || "en-US";
+    let collator = null;
+    if (typeof Intl !== "undefined" && typeof Intl.Collator === "function") {
+      try {
+        collator = new Intl.Collator(locale, { sensitivity: "base", numeric: true });
+      } catch (_err) {
+        collator = null;
       }
-    };
-    pushIfPresent("appearance");
-    pushIfPresent("language");
-    list.forEach((c) => {
-      if (
-        c.id !== "appearance" &&
-        c.id !== "language" &&
-        !CANONICAL_PREFS_TRAILING.includes(c.id) &&
-        !used.has(c.id)
-      ) {
-        used.add(c.id);
-        ordered.push(c);
-      }
+    }
+    return list.slice().sort((a, b) => {
+      const la = String(a.label || a.id);
+      const lb = String(b.label || b.id);
+      if (collator) return collator.compare(la, lb);
+      return la.localeCompare(lb);
     });
-    CANONICAL_PREFS_TRAILING.forEach((id) => {
-      pushIfPresent(id);
-    });
-    return ordered;
   }
 
   function resolveLocaleNativeName(availableLocales, code) {
@@ -999,13 +975,16 @@
   function openPrefsModal(opts = {}) {
     const categories = orderPrefsCategories(opts.categories || []);
     const activeTab = opts.activeTab || (categories[0] ? categories[0].id : "appearance");
+    const modal = document.getElementById("prefs-modal");
+    const alreadyOpen = Boolean(modal && !modal.classList.contains("hidden"));
+    const isInitialOpen = !(opts.preserveFocus === true && alreadyOpen);
     prefsState = {
       title: opts.title || tr("common.prefs.title", "Preferences"),
       categories,
       activeTab,
       onClose: opts.onClose,
     };
-    renderPrefsModal(true);
+    renderPrefsModal(isInitialOpen);
   }
 
   // --- About Modal ---
@@ -1521,27 +1500,33 @@
       .map((t, idx) => {
         const tabId = String(t.id);
         const isActive = Boolean(t.active) || (!hasActive && idx === 0);
-        const title = String(t.title || "Untitled");
+        const title = String(t.title || tr("common.tabs.untitled", "Untitled"));
         const tooltip = String(t.file_path || title);
+        const unsavedSr = escapeHtml(tr("common.tabs.unsaved_sr", " (unsaved changes)"));
         const dirtyDot = t.dirty
-          ? '<span class="tab-dirty-dot" aria-hidden="true">●</span><span class="sr-only"> (unsaved changes)</span>'
+          ? `<span class="tab-dirty-dot" aria-hidden="true">●</span><span class="sr-only">${unsavedSr}</span>`
           : "";
-        const closeLabel = t.dirty
-          ? `Close ${escapeHtml(title)} (unsaved changes)`
-          : `Close ${escapeHtml(title)}`;
+        const closeLabel = escapeHtml(
+          t.dirty
+            ? tr("common.tabs.close_unsaved_aria", "Close {title} (unsaved changes)", { title })
+            : tr("common.tabs.close_aria", "Close {title}", { title }),
+        );
+        const closeTitle = escapeHtml(tr("common.tabs.close_title", "Close Tab (Ctrl+W)"));
         const controlsAttr = controlsId ? ` aria-controls="${escapeHtml(controlsId)}"` : "";
         return `<div class="tab-wrapper ${isActive ? "active cael-active" : ""}" data-wrap-tab-id="${escapeHtml(tabId)}">
           <button class="tab-item ${isActive ? "active cael-active" : ""}" data-tab-id="${escapeHtml(tabId)}" type="button" role="tab" aria-selected="${isActive ? "true" : "false"}"${controlsAttr} aria-keyshortcuts="Delete Control+W" tabindex="${isActive ? "0" : "-1"}" title="${escapeHtml(tooltip)}">
             ${dirtyDot}<span class="tab-title">${escapeHtml(title)}</span>
           </button>
-          ${list.length >= 2 ? `<button class="tab-close" type="button" tabindex="-1" data-close-id="${escapeHtml(tabId)}" title="Close Tab (Ctrl+W)" aria-label="${closeLabel}">×</button>` : ""}
+          ${list.length >= 2 ? `<button class="tab-close" type="button" tabindex="-1" data-close-id="${escapeHtml(tabId)}" title="${closeTitle}" aria-label="${closeLabel}">×</button>` : ""}
         </div>`;
       })
       .join("");
 
+    const newTabTitle = escapeHtml(tr("common.tabs.new_tab_title", "New Tab (Ctrl+T)"));
+    const newTabAria = escapeHtml(tr("common.tabs.new_tab_aria", "New tab"));
     const addBtnHtml =
       opts.showNewTab !== false && typeof opts.onNewTab === "function"
-        ? '<button class="tab-add-btn" id="btn-new-tab" type="button" title="New Tab (Ctrl+T)" aria-label="New tab">+</button>'
+        ? `<button class="tab-add-btn" id="btn-new-tab" type="button" title="${newTabTitle}" aria-label="${newTabAria}">+</button>`
         : "";
     bar.innerHTML = itemsHtml + addBtnHtml;
 
@@ -2043,7 +2028,7 @@
     const kind = String(opts.kind || "");
     const anchorId = String(opts.anchorId || "");
     const items = Array.isArray(opts.items) ? opts.items : [];
-    const ariaLabel = String(opts.ariaLabel || "Menu");
+    const ariaLabel = String(opts.ariaLabel || tr("common.menu.fallback_aria", "Menu"));
     const focusFirst = opts.focusFirst !== false;
     const anchor = anchorId ? document.getElementById(anchorId) : null;
     if (!anchor) return;
@@ -2127,8 +2112,11 @@
     root.appendChild(pop);
 
     const rect = anchor.getBoundingClientRect();
-    const maxLeft = Math.max(8, window.innerWidth - 260);
-    pop.style.left = `${Math.max(8, Math.min(Math.round(rect.left), maxLeft))}px`;
+    const isRtl = document.documentElement.dir === "rtl";
+    const popWidth = pop.offsetWidth || 220;
+    const maxLeft = Math.max(8, window.innerWidth - popWidth - 8);
+    const desiredLeft = isRtl ? rect.right - popWidth : rect.left;
+    pop.style.left = `${Math.max(8, Math.min(Math.round(desiredLeft), maxLeft))}px`;
     pop.style.top = `${Math.round(rect.bottom + 4)}px`;
 
     syncMenuBtnExpanded(anchorId, true);
@@ -2174,7 +2162,8 @@
         const curIdx = popoverMenuCycle.findIndex((m) => m.kind === kind);
         if (curIdx >= 0) {
           e.preventDefault();
-          const delta = e.key === "ArrowRight" ? 1 : -1;
+          const rtlDir = document.documentElement.dir === "rtl";
+          const delta = (e.key === "ArrowRight" ? 1 : -1) * (rtlDir ? -1 : 1);
           const next = popoverMenuCycle[(curIdx + delta + popoverMenuCycle.length) % popoverMenuCycle.length];
           popoverOnOpenMenu(next.kind, next.anchorId, true);
         }
@@ -2299,8 +2288,8 @@
         createToolbarButton({
           id: "btn-menu-commands",
           extraClass: "tb-menu-btn",
-          label: "Commands",
-          title: "Command Palette (Ctrl+K)",
+          label: tr("common.toolbar.commands", "Commands"),
+          title: tr("common.toolbar.commands_title", "Command Palette (Ctrl+K)"),
           ariaHasPopup: "dialog",
           onClick: () => {
             closeMenuPopover(false);
@@ -2315,7 +2304,7 @@
         createToolbarButton({
           id: "btn-menu-about",
           extraClass: "tb-menu-btn",
-          label: "About",
+          label: tr("common.toolbar.about", "About"),
           ariaHasPopup: "dialog",
           onClick: () => {
             closeMenuPopover(false);
@@ -2353,22 +2342,23 @@
       const zoomGroup = document.createElement("div");
       zoomGroup.className = "zoom-group";
       zoomGroup.setAttribute("role", "group");
-      zoomGroup.setAttribute("aria-label", "Zoom");
+      zoomGroup.setAttribute("aria-label", tr("common.toolbar.zoom_aria", "Zoom"));
       zoomGroup.appendChild(
         createToolbarButton({
           id: "btn-zoom-out",
           label: "−",
-          title: "Zoom Out (Ctrl+-)",
-          ariaLabel: "Zoom out",
+          title: tr("common.toolbar.zoom_out_title", "Zoom Out (Ctrl+-)"),
+          ariaLabel: tr("common.toolbar.zoom_out_aria", "Zoom out"),
           onClick: opts.zoom.onOut,
         })
       );
       zoomGroup.appendChild(
         createToolbarButton({
           id: "btn-zoom-reset",
+          extraClass: "cael-ltr-isolate",
           label: `${pct}%`,
-          title: "Reset Zoom (Ctrl+0)",
-          ariaLabel: `Reset zoom, ${pct}%`,
+          title: tr("common.toolbar.zoom_reset_title", "Reset Zoom (Ctrl+0)"),
+          ariaLabel: tr("common.toolbar.zoom_reset_aria", "Reset zoom, {percent}%", { percent: pct }),
           onClick: opts.zoom.onReset,
         })
       );
@@ -2376,8 +2366,8 @@
         createToolbarButton({
           id: "btn-zoom-in",
           label: "+",
-          title: "Zoom In (Ctrl+=)",
-          ariaLabel: "Zoom in",
+          title: tr("common.toolbar.zoom_in_title", "Zoom In (Ctrl+=)"),
+          ariaLabel: tr("common.toolbar.zoom_in_aria", "Zoom in"),
           onClick: opts.zoom.onIn,
         })
       );
@@ -2386,14 +2376,19 @@
 
     if (opts.theme && typeof opts.theme === "object") {
       const mode = String(opts.theme.mode || "system");
-      const label = mode === "light" ? "Light" : mode === "dark" ? "Dark" : "System";
+      const label =
+        mode === "light"
+          ? tr("common.toolbar.theme_light", "Light")
+          : mode === "dark"
+            ? tr("common.toolbar.theme_dark", "Dark")
+            : tr("common.toolbar.theme_system", "System");
       rightGroup.appendChild(
         createToolbarButton({
           id: "btn-theme",
           icon: "sun",
           label,
-          title: "Cycle Theme (Ctrl+Shift+T)",
-          ariaLabel: `Theme: ${label}. Cycle theme mode`,
+          title: tr("common.toolbar.theme_cycle_title", "Cycle Theme (Ctrl+Shift+T)"),
+          ariaLabel: tr("common.toolbar.theme_cycle_aria", "Theme: {mode}. Cycle theme mode", { mode: label }),
           onClick: opts.theme.onCycle,
         })
       );
@@ -2406,8 +2401,8 @@
           id: "btn-pin",
           icon: "pin",
           active: pinned,
-          title: "Always on Top (Ctrl+Shift+P)",
-          ariaLabel: "Always on top",
+          title: tr("common.toolbar.always_on_top_title", "Always on Top (Ctrl+Shift+P)"),
+          ariaLabel: tr("common.toolbar.always_on_top_aria", "Always on top"),
           ariaPressed: pinned,
           onClick: opts.pin.onToggle,
         })
