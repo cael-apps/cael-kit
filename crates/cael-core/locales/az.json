@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "Davam etməzdən əvvəl “{title}” üzərindəki dəyişikliklər saxlanılsın?",
     "common.dialog.external_link_title": "Xarici keçidi aç",
     "common.dialog.external_link_message": "Bu xarici keçid defolt tətbiqinizdə açılsın?",
-    "common.dialog.external_link_open": "Keçidi aç",
+    "common.dialog.external_link_open": "Brauzerdə aç",
     "common.prefs.title": "Parametrlər",
     "common.prefs.language.tab": "Dil",
     "common.prefs.language.heading": "Dil",
@@ -122,6 +122,9 @@
     "common.prefs.theme.export_current": "Cari mövzunu ixrac et…",
     "common.prefs.theme.reloaded": "Mövzular yenidən yükləndi.",
     "common.prefs.theme.exported": "Mövzu ixrac edildi: {file}.",
-    "common.prefs.theme.warnings_title": "Mövzu xəbərdarlıqları"
+    "common.prefs.theme.warnings_title": "Mövzu xəbərdarlıqları",
+    "common.dialog.external_link_copy": "Keçidi kopyala",
+    "common.dialog.external_link_copied": "Keçid mübadilə buferinə kopyalandı.",
+    "common.dialog.external_link_copy_failed": "Keçidi kopyalamaq mümkün olmadı."
   }
 }

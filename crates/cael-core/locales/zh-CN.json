@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "继续前是否保存对“{title}”的更改？",
     "common.dialog.external_link_title": "打开外部链接",
     "common.dialog.external_link_message": "是否在默认应用程序中打开此外部链接？",
-    "common.dialog.external_link_open": "打开链接",
+    "common.dialog.external_link_open": "在浏览器中打开",
     "common.prefs.title": "偏好设置",
     "common.prefs.language.tab": "语言",
     "common.prefs.language.heading": "语言",
@@ -120,6 +120,9 @@
     "common.prefs.theme.export_current": "导出当前主题…",
     "common.prefs.theme.reloaded": "主题已重新加载。",
     "common.prefs.theme.exported": "主题已导出到 {file}。",
-    "common.prefs.theme.warnings_title": "主题警告"
+    "common.prefs.theme.warnings_title": "主题警告",
+    "common.dialog.external_link_copy": "复制链接",
+    "common.dialog.external_link_copied": "链接已复制到剪贴板。",
+    "common.dialog.external_link_copy_failed": "无法复制链接。"
   }
 }

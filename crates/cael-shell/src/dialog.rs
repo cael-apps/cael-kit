@@ -227,6 +227,7 @@ impl AppDialogSpec {
         title_label: &str,
         message_label: &str,
         open_label: &str,
+        copy_label: &str,
         cancel_label: &str,
     ) -> Self {
         Self {
@@ -240,6 +241,11 @@ impl AppDialogSpec {
                     id: "open".to_string(),
                     label: strip_bidi_controls(open_label),
                     variant: "primary",
+                },
+                AppDialogButton {
+                    id: "copy".to_string(),
+                    label: strip_bidi_controls(copy_label),
+                    variant: "default",
                 },
                 AppDialogButton {
                     id: "cancel".to_string(),
@@ -258,7 +264,8 @@ impl AppDialogSpec {
             url,
             "Open External Link",
             "Open this external link in your default application?",
-            "Open Link",
+            "Open in Browser",
+            "Copy Link",
             "Cancel",
         )
     }
@@ -270,6 +277,7 @@ impl AppDialogSpec {
             i18n.t("common.dialog.external_link_title"),
             i18n.t("common.dialog.external_link_message"),
             i18n.t("common.dialog.external_link_open"),
+            i18n.t("common.dialog.external_link_copy"),
             i18n.t("common.dialog.cancel"),
         )
     }
@@ -375,6 +383,14 @@ mod tests {
         let link = AppDialogSpec::confirm_external_link(5, "https://example.com/\u{202E}exe");
         assert_eq!(link.id, 5);
         assert_eq!(link.detail.as_deref(), Some("https://example.com/exe"));
+        assert_eq!(link.buttons.len(), 3);
+        assert_eq!(link.buttons[0].id, "open");
+        assert_eq!(link.buttons[0].label, "Open in Browser");
+        assert_eq!(link.buttons[0].variant, "primary");
+        assert_eq!(link.buttons[1].id, "copy");
+        assert_eq!(link.buttons[1].label, "Copy Link");
+        assert_eq!(link.buttons[1].variant, "default");
+        assert_eq!(link.buttons[2].id, "cancel");
         assert_eq!(link.default_focus_id, "open");
 
         let unsaved = AppDialogSpec::unsaved_changes(7, "doc\u{202E}.md", true);
@@ -573,20 +589,28 @@ mod tests {
                 Some("https://example.com/exe"),
                 "{code}"
             );
+            assert_eq!(link.buttons.len(), 3, "{code}");
             assert_eq!(
                 link.buttons[0].label,
                 loc.t("common.dialog.external_link_open"),
                 "{code}"
             );
+            assert_eq!(link.buttons[1].id, "copy", "{code}");
             assert_eq!(
                 link.buttons[1].label,
+                loc.t("common.dialog.external_link_copy"),
+                "{code}"
+            );
+            assert_eq!(
+                link.buttons[2].label,
                 loc.t("common.dialog.cancel"),
                 "{code}"
             );
             assert_eq!(link.default_focus_id, "open", "{code}");
             if code != "en-US" {
                 assert_ne!(link.title, "Open External Link", "{code}");
-                assert_ne!(link.buttons[0].label, "Open Link", "{code}");
+                assert_ne!(link.buttons[0].label, "Open in Browser", "{code}");
+                assert_ne!(link.buttons[1].label, "Copy Link", "{code}");
             }
         }
     }

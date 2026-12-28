@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "Сачувати промене у „{title}” пре наставка?",
     "common.dialog.external_link_title": "Отвори спољну везу",
     "common.dialog.external_link_message": "Отворити ову спољну везу у подразумеваној апликацији?",
-    "common.dialog.external_link_open": "Отвори везу",
+    "common.dialog.external_link_open": "Отвори у прегледачу",
     "common.prefs.title": "Подешавања",
     "common.prefs.language.tab": "Језик",
     "common.prefs.language.heading": "Језик",
@@ -124,6 +124,9 @@
     "common.prefs.theme.export_current": "Извези тренутну тему…",
     "common.prefs.theme.reloaded": "Теме су поново учитане.",
     "common.prefs.theme.exported": "Тема је извезена у {file}.",
-    "common.prefs.theme.warnings_title": "Упозорења тема"
+    "common.prefs.theme.warnings_title": "Упозорења тема",
+    "common.dialog.external_link_copy": "Копирај везу",
+    "common.dialog.external_link_copied": "Веза је копирана у привремену меморију.",
+    "common.dialog.external_link_copy_failed": "Није могуће копирати везу."
   }
 }

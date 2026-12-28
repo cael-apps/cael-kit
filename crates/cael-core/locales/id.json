@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "Simpan perubahan ke \"{title}\" sebelum melanjutkan?",
     "common.dialog.external_link_title": "Buka Tautan Eksternal",
     "common.dialog.external_link_message": "Buka tautan eksternal ini di aplikasi bawaan Anda?",
-    "common.dialog.external_link_open": "Buka Tautan",
+    "common.dialog.external_link_open": "Buka di Browser",
     "common.prefs.title": "Preferensi",
     "common.prefs.language.tab": "Bahasa",
     "common.prefs.language.heading": "Bahasa",
@@ -120,6 +120,9 @@
     "common.prefs.theme.export_current": "Ekspor Tema Saat Ini…",
     "common.prefs.theme.reloaded": "Tema dimuat ulang.",
     "common.prefs.theme.exported": "Tema diekspor ke {file}.",
-    "common.prefs.theme.warnings_title": "Peringatan tema"
+    "common.prefs.theme.warnings_title": "Peringatan tema",
+    "common.dialog.external_link_copy": "Salin Tautan",
+    "common.dialog.external_link_copied": "Tautan disalin ke papan klip.",
+    "common.dialog.external_link_copy_failed": "Tidak dapat menyalin tautan."
   }
 }

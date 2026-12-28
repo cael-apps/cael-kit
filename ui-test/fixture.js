@@ -236,16 +236,15 @@
         ),
         detail: cleanUrl,
         cancel_id: "cancel",
-        default_focus_id: "cancel",
+        default_focus_id: "open",
         buttons: [
-          { id: "copy", label: "Copy Address", variant: "secondary" },
-          { id: "open", label: tr("common.dialog.external_link_open", "Open Link"), variant: "primary" },
-          { id: "cancel", label: tr("common.dialog.cancel", "Cancel"), variant: "secondary" },
+          { id: "open", label: tr("common.dialog.external_link_open", "Open in Browser"), variant: "primary" },
+          { id: "copy", label: tr("common.dialog.external_link_copy", "Copy Link"), variant: "default" },
+          { id: "cancel", label: tr("common.dialog.cancel", "Cancel"), variant: "default" },
         ],
       },
       (choice) => {
         if (choice === "copy") {
-          navigator.clipboard?.writeText(cleanUrl).catch(() => {});
           state.lastOpenedUrl = `copied:${cleanUrl}`;
         } else if (choice === "open") {
           state.lastOpenedUrl = `opened:${cleanUrl}`;

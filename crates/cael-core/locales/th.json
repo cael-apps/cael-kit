@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "บันทึกการเปลี่ยนแปลงใน \"{title}\" ก่อนดำเนินการต่อหรือไม่?",
     "common.dialog.external_link_title": "เปิดลิงก์ภายนอก",
     "common.dialog.external_link_message": "เปิดลิงก์ภายนอกนี้ในแอปพลิเคชันเริ่มต้นของคุณหรือไม่?",
-    "common.dialog.external_link_open": "เปิดลิงก์",
+    "common.dialog.external_link_open": "เปิดในเบราว์เซอร์",
     "common.prefs.title": "การตั้งค่า",
     "common.prefs.language.tab": "ภาษา",
     "common.prefs.language.heading": "ภาษา",
@@ -120,6 +120,9 @@
     "common.prefs.theme.export_current": "ส่งออกธีมปัจจุบัน…",
     "common.prefs.theme.reloaded": "โหลดธีมใหม่แล้ว",
     "common.prefs.theme.exported": "ส่งออกธีมไปยัง {file} แล้ว",
-    "common.prefs.theme.warnings_title": "คำเตือนธีม"
+    "common.prefs.theme.warnings_title": "คำเตือนธีม",
+    "common.dialog.external_link_copy": "คัดลอกลิงก์",
+    "common.dialog.external_link_copied": "คัดลอกลิงก์ไปยังคลิปบอร์ดแล้ว",
+    "common.dialog.external_link_copy_failed": "ไม่สามารถคัดลอกลิงก์ได้"
   }
 }

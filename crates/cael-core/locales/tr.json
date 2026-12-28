@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "\"{title}\" içindeki değişiklikler devam etmeden önce kaydedilsin mi?",
     "common.dialog.external_link_title": "Harici Bağlantıyı Aç",
     "common.dialog.external_link_message": "Bu harici bağlantı varsayılan uygulamanızda açılsın mı?",
-    "common.dialog.external_link_open": "Bağlantıyı Aç",
+    "common.dialog.external_link_open": "Tarayıcıda Aç",
     "common.prefs.title": "Tercihler",
     "common.prefs.language.tab": "Dil",
     "common.prefs.language.heading": "Dil",
@@ -122,6 +122,9 @@
     "common.prefs.theme.export_current": "Geçerli Temayı Dışa Aktar…",
     "common.prefs.theme.reloaded": "Temalar yeniden yüklendi.",
     "common.prefs.theme.exported": "Tema {file} konumuna dışa aktarıldı.",
-    "common.prefs.theme.warnings_title": "Tema uyarıları"
+    "common.prefs.theme.warnings_title": "Tema uyarıları",
+    "common.dialog.external_link_copy": "Bağlantıyı Kopyala",
+    "common.dialog.external_link_copied": "Bağlantı panoya kopyalandı.",
+    "common.dialog.external_link_copy_failed": "Bağlantı kopyalanamadı."
   }
 }

@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "Salvați modificările din „{title}” înainte de a continua?",
     "common.dialog.external_link_title": "Deschide link extern",
     "common.dialog.external_link_message": "Deschideți acest link extern în aplicația implicită?",
-    "common.dialog.external_link_open": "Deschide linkul",
+    "common.dialog.external_link_open": "Deschide în browser",
     "common.prefs.title": "Preferințe",
     "common.prefs.language.tab": "Limbă",
     "common.prefs.language.heading": "Limbă",
@@ -124,6 +124,9 @@
     "common.prefs.theme.export_current": "Exportă tema curentă…",
     "common.prefs.theme.reloaded": "Temele au fost reîncărcate.",
     "common.prefs.theme.exported": "Tema a fost exportată în {file}.",
-    "common.prefs.theme.warnings_title": "Avertismente pentru teme"
+    "common.prefs.theme.warnings_title": "Avertismente pentru teme",
+    "common.dialog.external_link_copy": "Copiază linkul",
+    "common.dialog.external_link_copied": "Linkul a fost copiat în clipboard.",
+    "common.dialog.external_link_copy_failed": "Linkul nu a putut fi copiat."
   }
 }

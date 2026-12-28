@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "Ṣé kí a fi àwọn àyípadà sí \"{title}\" pamọ́ kí a tó tẹ̀síwájú?",
     "common.dialog.external_link_title": "Ṣí Àsopọ̀ Ìta",
     "common.dialog.external_link_message": "Ṣé kí a ṣí àsopọ̀ ìta yìí nínú àpù àìyípadà rẹ?",
-    "common.dialog.external_link_open": "Ṣí Àsopọ̀",
+    "common.dialog.external_link_open": "Ṣí nínú aṣàwákiri",
     "common.prefs.title": "Àwọn ààyò",
     "common.prefs.language.tab": "Èdè",
     "common.prefs.language.heading": "Èdè",
@@ -120,6 +120,9 @@
     "common.prefs.theme.export_current": "Gbe Àwòrán Lọ́wọ́lọ́wọ́ Jáde…",
     "common.prefs.theme.reloaded": "A ti tun àwòrán gbé jáde.",
     "common.prefs.theme.exported": "A ti gbe àwòrán jáde sí {file}.",
-    "common.prefs.theme.warnings_title": "Ìkìlọ̀ àwòrán"
+    "common.prefs.theme.warnings_title": "Ìkìlọ̀ àwòrán",
+    "common.dialog.external_link_copy": "Da àjápọ̀ kọ̀",
+    "common.dialog.external_link_copied": "A ti da àjápọ̀ kọ̀ sínú pátákó àfìmọ́.",
+    "common.dialog.external_link_copy_failed": "Kò ṣe é ṣe láti da àjápọ̀ kọ̀."
   }
 }

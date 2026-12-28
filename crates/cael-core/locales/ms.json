@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "Simpan perubahan pada \"{title}\" sebelum meneruskan?",
     "common.dialog.external_link_title": "Buka Pautan Luaran",
     "common.dialog.external_link_message": "Buka pautan luaran ini dalam aplikasi lalai anda?",
-    "common.dialog.external_link_open": "Buka Pautan",
+    "common.dialog.external_link_open": "Buka dalam Pelayar",
     "common.prefs.title": "Keutamaan",
     "common.prefs.language.tab": "Bahasa",
     "common.prefs.language.heading": "Bahasa",
@@ -120,6 +120,9 @@
     "common.prefs.theme.export_current": "Eksport Tema Semasa…",
     "common.prefs.theme.reloaded": "Tema dimuat semula.",
     "common.prefs.theme.exported": "Tema dieksport ke {file}.",
-    "common.prefs.theme.warnings_title": "Amaran tema"
+    "common.prefs.theme.warnings_title": "Amaran tema",
+    "common.dialog.external_link_copy": "Salin Pautan",
+    "common.dialog.external_link_copied": "Pautan disalin ke papan klip.",
+    "common.dialog.external_link_copy_failed": "Tidak dapat menyalin pautan."
   }
 }

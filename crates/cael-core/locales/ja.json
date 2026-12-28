@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "続行する前に「{title}」への変更を保存しますか？",
     "common.dialog.external_link_title": "外部リンクを開く",
     "common.dialog.external_link_message": "この外部リンクを既定のアプリケーションで開きますか？",
-    "common.dialog.external_link_open": "リンクを開く",
+    "common.dialog.external_link_open": "ブラウザーで開く",
     "common.prefs.title": "設定",
     "common.prefs.language.tab": "言語",
     "common.prefs.language.heading": "言語",
@@ -120,6 +120,9 @@
     "common.prefs.theme.export_current": "現在のテーマをエクスポート…",
     "common.prefs.theme.reloaded": "テーマを再読み込みしました。",
     "common.prefs.theme.exported": "テーマを {file} にエクスポートしました。",
-    "common.prefs.theme.warnings_title": "テーマの警告"
+    "common.prefs.theme.warnings_title": "テーマの警告",
+    "common.dialog.external_link_copy": "リンクをコピー",
+    "common.dialog.external_link_copied": "リンクをクリップボードにコピーしました。",
+    "common.dialog.external_link_copy_failed": "リンクをコピーできませんでした。"
   }
 }

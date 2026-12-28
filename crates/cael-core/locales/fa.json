@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "آیا تغییرات «{title}» پیش از ادامه ذخیره شوند؟",
     "common.dialog.external_link_title": "باز کردن پیوند خارجی",
     "common.dialog.external_link_message": "آیا این پیوند خارجی در برنامه پیش‌فرض شما باز شود؟",
-    "common.dialog.external_link_open": "باز کردن پیوند",
+    "common.dialog.external_link_open": "باز کردن در مرورگر",
     "common.prefs.title": "ترجیحات",
     "common.prefs.language.tab": "زبان",
     "common.prefs.language.heading": "زبان",
@@ -122,6 +122,9 @@
     "common.prefs.theme.export_current": "خروجی گرفتن از پوسته فعلی…",
     "common.prefs.theme.reloaded": "پوسته‌ها دوباره بارگذاری شدند.",
     "common.prefs.theme.exported": "پوسته در {file} ذخیره شد.",
-    "common.prefs.theme.warnings_title": "هشدارهای پوسته"
+    "common.prefs.theme.warnings_title": "هشدارهای پوسته",
+    "common.dialog.external_link_copy": "کپی پیوند",
+    "common.dialog.external_link_copied": "پیوند در کلیپ‌بورد کپی شد.",
+    "common.dialog.external_link_copy_failed": "کپی پیوند انجام نشد."
   }
 }

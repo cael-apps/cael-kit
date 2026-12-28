@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "Änderungen an „{title}“ vor dem Fortfahren speichern?",
     "common.dialog.external_link_title": "Externen Link öffnen",
     "common.dialog.external_link_message": "Diesen externen Link in der Standardanwendung öffnen?",
-    "common.dialog.external_link_open": "Link öffnen",
+    "common.dialog.external_link_open": "Im Browser öffnen",
     "common.prefs.title": "Einstellungen",
     "common.prefs.language.tab": "Sprache",
     "common.prefs.language.heading": "Sprache",
@@ -122,6 +122,9 @@
     "common.prefs.theme.export_current": "Aktuelles Theme exportieren…",
     "common.prefs.theme.reloaded": "Themes neu geladen.",
     "common.prefs.theme.exported": "Theme nach {file} exportiert.",
-    "common.prefs.theme.warnings_title": "Theme-Warnungen"
+    "common.prefs.theme.warnings_title": "Theme-Warnungen",
+    "common.dialog.external_link_copy": "Link kopieren",
+    "common.dialog.external_link_copied": "Link in die Zwischenablage kopiert.",
+    "common.dialog.external_link_copy_failed": "Link konnte nicht kopiert werden."
   }
 }

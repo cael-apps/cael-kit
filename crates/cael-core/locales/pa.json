@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "ਜਾਰੀ ਰੱਖਣ ਤੋਂ ਪਹਿਲਾਂ \"{title}\" ਵਿੱਚ ਕੀਤੀਆਂ ਤਬਦੀਲੀਆਂ ਸੰਭਾਲਣੀਆਂ ਹਨ?",
     "common.dialog.external_link_title": "ਬਾਹਰੀ ਲਿੰਕ ਖੋਲ੍ਹੋ",
     "common.dialog.external_link_message": "ਕੀ ਇਹ ਬਾਹਰੀ ਲਿੰਕ ਆਪਣੀ ਡਿਫਾਲਟ ਐਪਲੀਕੇਸ਼ਨ ਵਿੱਚ ਖੋਲ੍ਹਣਾ ਹੈ?",
-    "common.dialog.external_link_open": "ਲਿੰਕ ਖੋਲ੍ਹੋ",
+    "common.dialog.external_link_open": "ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਖੋਲ੍ਹੋ",
     "common.prefs.title": "ਤਰਜੀਹਾਂ",
     "common.prefs.language.tab": "ਭਾਸ਼ਾ",
     "common.prefs.language.heading": "ਭਾਸ਼ਾ",
@@ -122,6 +122,9 @@
     "common.prefs.theme.export_current": "ਮੌਜੂਦਾ ਥੀਮ ਨਿਰਯਾਤ ਕਰੋ…",
     "common.prefs.theme.reloaded": "ਥੀਮ ਮੁੜ ਲੋਡ ਕੀਤੇ ਗਏ।",
     "common.prefs.theme.exported": "ਥੀਮ {file} ਵਿੱਚ ਨਿਰਯਾਤ ਕੀਤਾ ਗਿਆ।",
-    "common.prefs.theme.warnings_title": "ਥੀਮ ਚੇਤਾਵਨੀਆਂ"
+    "common.prefs.theme.warnings_title": "ਥੀਮ ਚੇਤਾਵਨੀਆਂ",
+    "common.dialog.external_link_copy": "ਲਿੰਕ ਕਾਪੀ ਕਰੋ",
+    "common.dialog.external_link_copied": "ਲਿੰਕ ਕਲਿੱਪਬੋਰਡ ਵਿੱਚ ਕਾਪੀ ਹੋ ਗਿਆ।",
+    "common.dialog.external_link_copy_failed": "ਲਿੰਕ ਕਾਪੀ ਨਹੀਂ ਹੋ ਸਕਿਆ।"
   }
 }

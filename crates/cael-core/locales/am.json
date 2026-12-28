@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "ከመቀጠልዎ በፊት በ\"{title}\" ላይ የተደረጉ ለውጦችን ማስቀመጥ ይፈልጋሉ?",
     "common.dialog.external_link_title": "ውጫዊ አገናኝ ክፈት",
     "common.dialog.external_link_message": "ይህን ውጫዊ አገናኝ በነባሪ መተግበሪያዎ ውስጥ መክፈት ይፈልጋሉ?",
-    "common.dialog.external_link_open": "አገናኝ ክፈት",
+    "common.dialog.external_link_open": "በአሳሽ ውስጥ ክፈት",
     "common.prefs.title": "ምርጫዎች",
     "common.prefs.language.tab": "ቋንቋ",
     "common.prefs.language.heading": "ቋንቋ",
@@ -122,6 +122,9 @@
     "common.prefs.theme.export_current": "የአሁኑን ገጽታ ላክ…",
     "common.prefs.theme.reloaded": "ገጽታዎች ዳግም ተጭነዋል።",
     "common.prefs.theme.exported": "ገጽታ ወደ {file} ተልኳል።",
-    "common.prefs.theme.warnings_title": "የገጽታ ማስጠንቀቂያዎች"
+    "common.prefs.theme.warnings_title": "የገጽታ ማስጠንቀቂያዎች",
+    "common.dialog.external_link_copy": "አገናኝ ቅዳ",
+    "common.dialog.external_link_copied": "አገናኝ ወደ ቅንጥብ ሰሌዳ ተቀድቷል።",
+    "common.dialog.external_link_copy_failed": "አገናኙን መቅዳት አልተቻለም።"
   }
 }

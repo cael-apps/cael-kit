@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "కొనసాగించే ముందు \"{title}\" లో చేసిన మార్పులను సేవ్ చేయాలా?",
     "common.dialog.external_link_title": "బాహ్య లింక్ తెరువు",
     "common.dialog.external_link_message": "ఈ బాహ్య లింక్‌ను మీ డిఫాల్ట్ అప్లికేషన్‌లో తెరవాలా?",
-    "common.dialog.external_link_open": "లింక్ తెరువు",
+    "common.dialog.external_link_open": "బ్రౌజర్‌లో తెరవండి",
     "common.prefs.title": "ప్రాధాన్యతలు",
     "common.prefs.language.tab": "భాష",
     "common.prefs.language.heading": "భాష",
@@ -122,6 +122,9 @@
     "common.prefs.theme.export_current": "ప్రస్తుత థీమ్ ఎగుమతి చేయి…",
     "common.prefs.theme.reloaded": "థీమ్‌లు మళ్ళీ లోడ్ చేయబడ్డాయి.",
     "common.prefs.theme.exported": "థీమ్ {file} కు ఎగుమతి చేయబడింది.",
-    "common.prefs.theme.warnings_title": "థీమ్ హెచ్చరికలు"
+    "common.prefs.theme.warnings_title": "థీమ్ హెచ్చరికలు",
+    "common.dialog.external_link_copy": "లింక్ కాపీ చేయండి",
+    "common.dialog.external_link_copied": "లింక్ క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది.",
+    "common.dialog.external_link_copy_failed": "లింక్‌ను కాపీ చేయలేకపోయింది."
   }
 }

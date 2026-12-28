@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "Жалғастыру алдында «{title}» өзгерістерін сақтау керек пе?",
     "common.dialog.external_link_title": "Сыртқы сілтемені ашу",
     "common.dialog.external_link_message": "Бұл сыртқы сілтемені әдепкі қолданбада ашу керек пе?",
-    "common.dialog.external_link_open": "Сілтемені ашу",
+    "common.dialog.external_link_open": "Браузерде ашу",
     "common.prefs.title": "Параметрлер",
     "common.prefs.language.tab": "Тіл",
     "common.prefs.language.heading": "Тіл",
@@ -122,6 +122,9 @@
     "common.prefs.theme.export_current": "Ағымдағы тақырыпты экспорттау…",
     "common.prefs.theme.reloaded": "Тақырыптар қайта жүктелді.",
     "common.prefs.theme.exported": "Тақырып {file} файлына экспортталды.",
-    "common.prefs.theme.warnings_title": "Тақырып ескертулері"
+    "common.prefs.theme.warnings_title": "Тақырып ескертулері",
+    "common.dialog.external_link_copy": "Сілтемені көшіру",
+    "common.dialog.external_link_copied": "Сілтеме алмасу буферіне көшірілді.",
+    "common.dialog.external_link_copy_failed": "Сілтемені көшіру мүмкін болмады."
   }
 }

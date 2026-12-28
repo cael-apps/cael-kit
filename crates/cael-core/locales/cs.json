@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "Uložit změny v „{title}“ před pokračováním?",
     "common.dialog.external_link_title": "Otevřít externí odkaz",
     "common.dialog.external_link_message": "Otevřít tento externí odkaz ve výchozí aplikaci?",
-    "common.dialog.external_link_open": "Otevřít odkaz",
+    "common.dialog.external_link_open": "Otevřít v prohlížeči",
     "common.prefs.title": "Předvolby",
     "common.prefs.language.tab": "Jazyk",
     "common.prefs.language.heading": "Jazyk",
@@ -126,6 +126,9 @@
     "common.prefs.theme.export_current": "Exportovat aktuální motiv…",
     "common.prefs.theme.reloaded": "Motivy byly znovu načteny.",
     "common.prefs.theme.exported": "Motiv byl exportován do {file}.",
-    "common.prefs.theme.warnings_title": "Upozornění k motivům"
+    "common.prefs.theme.warnings_title": "Upozornění k motivům",
+    "common.dialog.external_link_copy": "Kopírovat odkaz",
+    "common.dialog.external_link_copied": "Odkaz byl zkopírován do schránky.",
+    "common.dialog.external_link_copy_failed": "Odkaz se nepodařilo zkopírovat."
   }
 }

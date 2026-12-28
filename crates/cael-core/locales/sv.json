@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "Spara ändringarna i ”{title}” innan du fortsätter?",
     "common.dialog.external_link_title": "Öppna extern länk",
     "common.dialog.external_link_message": "Öppna den här externa länken i standardprogrammet?",
-    "common.dialog.external_link_open": "Öppna länk",
+    "common.dialog.external_link_open": "Öppna i webbläsare",
     "common.prefs.title": "Inställningar",
     "common.prefs.language.tab": "Språk",
     "common.prefs.language.heading": "Språk",
@@ -122,6 +122,9 @@
     "common.prefs.theme.export_current": "Exportera aktuellt tema…",
     "common.prefs.theme.reloaded": "Teman inlästa igen.",
     "common.prefs.theme.exported": "Tema exporterat till {file}.",
-    "common.prefs.theme.warnings_title": "Temavarningar"
+    "common.prefs.theme.warnings_title": "Temavarningar",
+    "common.dialog.external_link_copy": "Kopiera länk",
+    "common.dialog.external_link_copied": "Länk kopierad till urklipp.",
+    "common.dialog.external_link_copy_failed": "Kunde inte kopiera länken."
   }
 }

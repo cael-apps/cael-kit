@@ -350,6 +350,11 @@ fn acceptance_dialog_guard_bidi_neutralization_and_stale_state_rejection() {
     assert!(!contains_bidi_control(&link_spec.title));
     assert!(!contains_bidi_control(&link_spec.message));
     assert!(!contains_bidi_control(link_spec.detail.as_deref().unwrap()));
+    assert_eq!(link_spec.buttons.len(), 3);
+    assert_eq!(link_spec.buttons[0].id, "open");
+    assert_eq!(link_spec.buttons[1].id, "copy");
+    assert_eq!(link_spec.buttons[2].id, "cancel");
+    assert_eq!(link_spec.default_focus_id, "open");
     let link_json = safe_json_for_script_tag(&link_spec);
     assert!(!link_json.contains("</script>"));
     assert!(!contains_bidi_control(&link_json));

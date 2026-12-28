@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "계속하기 전에 \"{title}\"의 변경 사항을 저장하시겠습니까?",
     "common.dialog.external_link_title": "외부 링크 열기",
     "common.dialog.external_link_message": "이 외부 링크를 기본 애플리케이션에서 여시겠습니까?",
-    "common.dialog.external_link_open": "링크 열기",
+    "common.dialog.external_link_open": "브라우저에서 열기",
     "common.prefs.title": "환경설정",
     "common.prefs.language.tab": "언어",
     "common.prefs.language.heading": "언어",
@@ -120,6 +120,9 @@
     "common.prefs.theme.export_current": "현재 테마 내보내기…",
     "common.prefs.theme.reloaded": "테마를 다시 불러왔습니다.",
     "common.prefs.theme.exported": "테마를 {file}(으)로 내보냈습니다.",
-    "common.prefs.theme.warnings_title": "테마 경고"
+    "common.prefs.theme.warnings_title": "테마 경고",
+    "common.dialog.external_link_copy": "링크 복사",
+    "common.dialog.external_link_copied": "링크가 클립보드에 복사되었습니다.",
+    "common.dialog.external_link_copy_failed": "링크를 복사할 수 없습니다."
   }
 }

@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "Wijzigingen in \"{title}\" opslaan voor het doorgaan?",
     "common.dialog.external_link_title": "Externe koppeling openen",
     "common.dialog.external_link_message": "Deze externe koppeling openen in de standaardtoepassing?",
-    "common.dialog.external_link_open": "Koppeling openen",
+    "common.dialog.external_link_open": "Openen in browser",
     "common.prefs.title": "Voorkeuren",
     "common.prefs.language.tab": "Taal",
     "common.prefs.language.heading": "Taal",
@@ -122,6 +122,9 @@
     "common.prefs.theme.export_current": "Huidig thema exporteren…",
     "common.prefs.theme.reloaded": "Thema's herladen.",
     "common.prefs.theme.exported": "Thema geëxporteerd naar {file}.",
-    "common.prefs.theme.warnings_title": "Themawaarschuwingen"
+    "common.prefs.theme.warnings_title": "Themawaarschuwingen",
+    "common.dialog.external_link_copy": "Link kopiëren",
+    "common.dialog.external_link_copied": "Link gekopieerd naar klembord.",
+    "common.dialog.external_link_copy_failed": "Kan link niet kopiëren."
   }
 }

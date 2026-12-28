@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "Kas salvestada „{title}“ muudatused enne jätkamist?",
     "common.dialog.external_link_title": "Välislingi avamine",
     "common.dialog.external_link_message": "Kas avada see välislink vaikerakenduses?",
-    "common.dialog.external_link_open": "Ava link",
+    "common.dialog.external_link_open": "Ava brauseris",
     "common.prefs.title": "Eelistused",
     "common.prefs.language.tab": "Keel",
     "common.prefs.language.heading": "Keel",
@@ -122,6 +122,9 @@
     "common.prefs.theme.export_current": "Ekspordi praegune teema…",
     "common.prefs.theme.reloaded": "Teemad laaditi uuesti.",
     "common.prefs.theme.exported": "Teema eksporditi faili {file}.",
-    "common.prefs.theme.warnings_title": "Teemahoiatused"
+    "common.prefs.theme.warnings_title": "Teemahoiatused",
+    "common.dialog.external_link_copy": "Kopeeri link",
+    "common.dialog.external_link_copied": "Link kopeeriti lõikelauale.",
+    "common.dialog.external_link_copy_failed": "Linki ei õnnestunud kopeerida."
   }
 }

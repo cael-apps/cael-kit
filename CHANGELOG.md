@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-28
+
+### Changed
+- **Standardized External Link Confirmation Dialog (Option A):** Updated `AppDialogSpec::confirm_external_link` / `confirm_external_link_i18n` (`cael-shell`) to present three consistent actions—**Open in Browser** (`open`, primary, default focus), **Copy Link** (`copy`, default), and **Cancel** (`cancel`, default)—across the exact BiDi-stripped destination URL.
+- **Shared Clipboard Handling & About Hover Tooltips (`cael-ui`):** Added clipboard copy with `<textarea>` fallback and localized confirmation/error toast handling in `chrome.js`'s `closeAppDialog("copy")` path, and added `title` URL hover tooltips on `#btn-about-repo`, `#btn-about-license`, `#link-about-license`, `#link-about-ofl`, and `#btn-open-release`.
+- **66-Locale Catalog Update (`cael-core`):** Updated `common.dialog.external_link_open` ("Open in Browser") and added `common.dialog.external_link_copy`, `common.dialog.external_link_copied`, and `common.dialog.external_link_copy_failed` across all 59 full locales plus sparse delta `pt-PT`.
+
 ## [0.7.0] - 2026-12-27
 
 ### Added

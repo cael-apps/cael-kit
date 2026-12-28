@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "Enregistrer les modifications apportées à « {title} » avant de continuer ?",
     "common.dialog.external_link_title": "Ouvrir le lien externe",
     "common.dialog.external_link_message": "Ouvrir ce lien externe dans votre application par défaut ?",
-    "common.dialog.external_link_open": "Ouvrir le lien",
+    "common.dialog.external_link_open": "Ouvrir dans le navigateur",
     "common.prefs.title": "Préférences",
     "common.prefs.language.tab": "Langue",
     "common.prefs.language.heading": "Langue",
@@ -122,6 +122,9 @@
     "common.prefs.theme.export_current": "Exporter le thème actuel…",
     "common.prefs.theme.reloaded": "Thèmes rechargés.",
     "common.prefs.theme.exported": "Thème exporté vers {file}.",
-    "common.prefs.theme.warnings_title": "Avertissements de thème"
+    "common.prefs.theme.warnings_title": "Avertissements de thème",
+    "common.dialog.external_link_copy": "Copier le lien",
+    "common.dialog.external_link_copied": "Lien copié dans le presse-papiers.",
+    "common.dialog.external_link_copy_failed": "Impossible de copier le lien."
   }
 }

@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "Të ruhen ndryshimet te «{title}» përpara vazhdimit?",
     "common.dialog.external_link_title": "Hap lidhjen e jashtme",
     "common.dialog.external_link_message": "Të hapet kjo lidhje e jashtme në aplikacionin tuaj të parazgjedhur?",
-    "common.dialog.external_link_open": "Hap lidhjen",
+    "common.dialog.external_link_open": "Hape në shfletues",
     "common.prefs.title": "Preferencat",
     "common.prefs.language.tab": "Gjuha",
     "common.prefs.language.heading": "Gjuha",
@@ -122,6 +122,9 @@
     "common.prefs.theme.export_current": "Eksporto temën aktuale…",
     "common.prefs.theme.reloaded": "Temat u ringarkuan.",
     "common.prefs.theme.exported": "Tema u eksportua te {file}.",
-    "common.prefs.theme.warnings_title": "Paralajmërime për temat"
+    "common.prefs.theme.warnings_title": "Paralajmërime për temat",
+    "common.dialog.external_link_copy": "Kopjo lidhjen",
+    "common.dialog.external_link_copied": "Lidhja u kopjua në kujtesë.",
+    "common.dialog.external_link_copy_failed": "Lidhja nuk u kopjua dot."
   }
 }

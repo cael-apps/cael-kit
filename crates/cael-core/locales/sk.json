@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "Uložiť zmeny v „{title}“ pred pokračovaním?",
     "common.dialog.external_link_title": "Otvoriť externý odkaz",
     "common.dialog.external_link_message": "Otvoriť tento externý odkaz v predvolenej aplikácii?",
-    "common.dialog.external_link_open": "Otvoriť odkaz",
+    "common.dialog.external_link_open": "Otvoriť v prehliadači",
     "common.prefs.title": "Predvoľby",
     "common.prefs.language.tab": "Jazyk",
     "common.prefs.language.heading": "Jazyk",
@@ -126,6 +126,9 @@
     "common.prefs.theme.export_current": "Exportovať aktuálnu tému…",
     "common.prefs.theme.reloaded": "Témy boli znova načítané.",
     "common.prefs.theme.exported": "Téma bola exportovaná do {file}.",
-    "common.prefs.theme.warnings_title": "Upozornenia k témam"
+    "common.prefs.theme.warnings_title": "Upozornenia k témam",
+    "common.dialog.external_link_copy": "Kopírovať odkaz",
+    "common.dialog.external_link_copied": "Odkaz bol skopírovaný do schránky.",
+    "common.dialog.external_link_copy_failed": "Odkaz sa nepodarilo skopírovať."
   }
 }

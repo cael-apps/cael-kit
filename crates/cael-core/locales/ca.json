@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "Voleu desar els canvis a «{title}» abans de continuar?",
     "common.dialog.external_link_title": "Obre l'enllaç extern",
     "common.dialog.external_link_message": "Voleu obrir aquest enllaç extern a l'aplicació predeterminada?",
-    "common.dialog.external_link_open": "Obre l'enllaç",
+    "common.dialog.external_link_open": "Obre al navegador",
     "common.prefs.title": "Preferències",
     "common.prefs.language.tab": "Idioma",
     "common.prefs.language.heading": "Idioma",
@@ -122,6 +122,9 @@
     "common.prefs.theme.export_current": "Exporta el tema actual…",
     "common.prefs.theme.reloaded": "Temes recarregats.",
     "common.prefs.theme.exported": "Tema exportat a {file}.",
-    "common.prefs.theme.warnings_title": "Avisos de temes"
+    "common.prefs.theme.warnings_title": "Avisos de temes",
+    "common.dialog.external_link_copy": "Copia l'enllaç",
+    "common.dialog.external_link_copied": "Enllaç copiat al porta-retalls.",
+    "common.dialog.external_link_copy_failed": "No s'ha pogut copiar l'enllaç."
   }
 }

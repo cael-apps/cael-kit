@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "Queres gardar os cambios en «{title}» antes de continuar?",
     "common.dialog.external_link_title": "Abrir ligazón externa",
     "common.dialog.external_link_message": "Queres abrir esta ligazón externa na túa aplicación predeterminada?",
-    "common.dialog.external_link_open": "Abrir ligazón",
+    "common.dialog.external_link_open": "Abrir no navegador",
     "common.prefs.title": "Preferencias",
     "common.prefs.language.tab": "Idioma",
     "common.prefs.language.heading": "Idioma",
@@ -122,6 +122,9 @@
     "common.prefs.theme.export_current": "Exportar tema actual…",
     "common.prefs.theme.reloaded": "Temas recargados.",
     "common.prefs.theme.exported": "Tema exportado a {file}.",
-    "common.prefs.theme.warnings_title": "Avisos de temas"
+    "common.prefs.theme.warnings_title": "Avisos de temas",
+    "common.dialog.external_link_copy": "Copiar ligazón",
+    "common.dialog.external_link_copied": "Ligazón copiada ao portapapeis.",
+    "common.dialog.external_link_copy_failed": "Non se puido copiar a ligazón."
   }
 }

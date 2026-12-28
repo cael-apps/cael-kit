@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "Menti a(z) „{title}” módosításait folytatás előtt?",
     "common.dialog.external_link_title": "Külső hivatkozás megnyitása",
     "common.dialog.external_link_message": "Megnyitja ezt a külső hivatkozást az alapértelmezett alkalmazásban?",
-    "common.dialog.external_link_open": "Hivatkozás megnyitása",
+    "common.dialog.external_link_open": "Megnyitás böngészőben",
     "common.prefs.title": "Beállítások",
     "common.prefs.language.tab": "Nyelv",
     "common.prefs.language.heading": "Nyelv",
@@ -122,6 +122,9 @@
     "common.prefs.theme.export_current": "Aktuális téma exportálása…",
     "common.prefs.theme.reloaded": "Témák újratöltve.",
     "common.prefs.theme.exported": "Téma exportálva ide: {file}.",
-    "common.prefs.theme.warnings_title": "Témafigyelmeztetések"
+    "common.prefs.theme.warnings_title": "Témafigyelmeztetések",
+    "common.dialog.external_link_copy": "Hivatkozás másolása",
+    "common.dialog.external_link_copied": "Hivatkozás a vágólapra másolva.",
+    "common.dialog.external_link_copy_failed": "Nem sikerült másolni a hivatkozást."
   }
 }

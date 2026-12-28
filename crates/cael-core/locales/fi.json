@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "Tallennetaanko kohteen ”{title}” muutokset ennen jatkamista?",
     "common.dialog.external_link_title": "Avaa ulkoinen linkki",
     "common.dialog.external_link_message": "Avataanko tämä ulkoinen linkki oletussovelluksessa?",
-    "common.dialog.external_link_open": "Avaa linkki",
+    "common.dialog.external_link_open": "Avaa selaimessa",
     "common.prefs.title": "Asetukset",
     "common.prefs.language.tab": "Kieli",
     "common.prefs.language.heading": "Kieli",
@@ -122,6 +122,9 @@
     "common.prefs.theme.export_current": "Vie nykyinen teema…",
     "common.prefs.theme.reloaded": "Teemat ladattu uudelleen.",
     "common.prefs.theme.exported": "Teema viety tiedostoon {file}.",
-    "common.prefs.theme.warnings_title": "Teemavaroitukset"
+    "common.prefs.theme.warnings_title": "Teemavaroitukset",
+    "common.dialog.external_link_copy": "Kopioi linkki",
+    "common.dialog.external_link_copied": "Linkki kopioitu leikepöydälle.",
+    "common.dialog.external_link_copy_failed": "Linkin kopiointi epäonnistui."
   }
 }

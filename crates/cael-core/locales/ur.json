@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "جاری رکھنے سے پہلے \"{title}\" میں تبدیلیاں محفوظ کریں؟",
     "common.dialog.external_link_title": "بیرونی لنک کھولیں",
     "common.dialog.external_link_message": "کیا آپ یہ بیرونی لنک اپنی ڈیفالٹ ایپلیکیشن میں کھولنا چاہتے ہیں؟",
-    "common.dialog.external_link_open": "لنک کھولیں",
+    "common.dialog.external_link_open": "براؤزر میں کھولیں",
     "common.prefs.title": "ترجیحات",
     "common.prefs.language.tab": "زبان",
     "common.prefs.language.heading": "زبان",
@@ -122,6 +122,9 @@
     "common.prefs.theme.export_current": "موجودہ تھیم برآمد کریں…",
     "common.prefs.theme.reloaded": "تھیمز دوبارہ لوڈ ہو گئے۔",
     "common.prefs.theme.exported": "تھیم {file} میں برآمد کر دیا گیا۔",
-    "common.prefs.theme.warnings_title": "تھیم تنبیہات"
+    "common.prefs.theme.warnings_title": "تھیم تنبیہات",
+    "common.dialog.external_link_copy": "ربط کاپی کریں",
+    "common.dialog.external_link_copied": "ربط کلپ بورڈ میں کاپی ہو گیا۔",
+    "common.dialog.external_link_copy_failed": "ربط کاپی نہیں ہو سکا۔"
   }
 }

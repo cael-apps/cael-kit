@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "Ajiye canje-canjen \"{title}\" kafin a ci gaba?",
     "common.dialog.external_link_title": "Buɗe Hanyar Haɗi ta Waje",
     "common.dialog.external_link_message": "A buɗe wannan hanyar haɗi ta waje a manhajar ku ta asali?",
-    "common.dialog.external_link_open": "Buɗe Hanyar Haɗi",
+    "common.dialog.external_link_open": "Buɗe a cikin burauza",
     "common.prefs.title": "Zaɓuɓɓuka",
     "common.prefs.language.tab": "Harshe",
     "common.prefs.language.heading": "Harshe",
@@ -122,6 +122,9 @@
     "common.prefs.theme.export_current": "Fitar da jigon yanzu…",
     "common.prefs.theme.reloaded": "An sake loda jigogi.",
     "common.prefs.theme.exported": "An fitar da jigo zuwa {file}.",
-    "common.prefs.theme.warnings_title": "Gargaɗin jigo"
+    "common.prefs.theme.warnings_title": "Gargaɗin jigo",
+    "common.dialog.external_link_copy": "Kwafi hanyar haɗi",
+    "common.dialog.external_link_copied": "An kwafi hanyar haɗi zuwa allon allo.",
+    "common.dialog.external_link_copy_failed": "Ba a iya kwafin hanyar haɗin ba."
   }
 }

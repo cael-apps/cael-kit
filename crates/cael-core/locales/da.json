@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "Vil du gemme ændringerne i ”{title}”, før du fortsætter?",
     "common.dialog.external_link_title": "Åbn eksternt link",
     "common.dialog.external_link_message": "Vil du åbne dette eksterne link i standardprogrammet?",
-    "common.dialog.external_link_open": "Åbn link",
+    "common.dialog.external_link_open": "Åbn i browser",
     "common.prefs.title": "Indstillinger",
     "common.prefs.language.tab": "Sprog",
     "common.prefs.language.heading": "Sprog",
@@ -122,6 +122,9 @@
     "common.prefs.theme.export_current": "Eksporter aktuelt tema…",
     "common.prefs.theme.reloaded": "Temaer genindlæst.",
     "common.prefs.theme.exported": "Tema eksporteret til {file}.",
-    "common.prefs.theme.warnings_title": "Temaadvarsler"
+    "common.prefs.theme.warnings_title": "Temaadvarsler",
+    "common.dialog.external_link_copy": "Kopiér link",
+    "common.dialog.external_link_copied": "Link kopieret til udklipsholder.",
+    "common.dialog.external_link_copy_failed": "Kunne ikke kopiere link."
   }
 }

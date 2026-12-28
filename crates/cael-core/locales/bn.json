@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "চালিয়ে যাওয়ার আগে \"{title}\"-এর পরিবর্তনগুলো সংরক্ষণ করবেন?",
     "common.dialog.external_link_title": "বহিরাগত লিংক খুলুন",
     "common.dialog.external_link_message": "এই বহিরাগত লিংকটি আপনার ডিফল্ট অ্যাপ্লিকেশনে খুলবেন?",
-    "common.dialog.external_link_open": "লিংক খুলুন",
+    "common.dialog.external_link_open": "ব্রাউজারে খুলুন",
     "common.prefs.title": "পছন্দসমূহ",
     "common.prefs.language.tab": "ভাষা",
     "common.prefs.language.heading": "ভাষা",
@@ -122,6 +122,9 @@
     "common.prefs.theme.export_current": "বর্তমান থিম রপ্তানি করুন…",
     "common.prefs.theme.reloaded": "থিম পুনরায় লোড হয়েছে।",
     "common.prefs.theme.exported": "থিম {file}-এ রপ্তানি করা হয়েছে।",
-    "common.prefs.theme.warnings_title": "থিম সতর্কবার্তা"
+    "common.prefs.theme.warnings_title": "থিম সতর্কবার্তা",
+    "common.dialog.external_link_copy": "লিঙ্ক অনুলিপি করুন",
+    "common.dialog.external_link_copied": "লিঙ্ক ক্লিপবোর্ডে অনুলিপি করা হয়েছে।",
+    "common.dialog.external_link_copy_failed": "লিঙ্ক অনুলিপি করা যায়নি।"
   }
 }

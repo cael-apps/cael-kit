@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "આગળ વધતા પહેલાં \"{title}\" માં કરેલા ફેરફારો સાચવવા છે?",
     "common.dialog.external_link_title": "બાહ્ય લિંક ખોલો",
     "common.dialog.external_link_message": "આ બાહ્ય લિંકને તમારી ડિફોલ્ટ એપ્લિકેશનમાં ખોલવી છે?",
-    "common.dialog.external_link_open": "લિંક ખોલો",
+    "common.dialog.external_link_open": "બ્રાઉઝરમાં ખોલો",
     "common.prefs.title": "પસંદગીઓ",
     "common.prefs.language.tab": "ભાષા",
     "common.prefs.language.heading": "ભાષા",
@@ -122,6 +122,9 @@
     "common.prefs.theme.export_current": "વર્તમાન થીમ નિકાસ કરો…",
     "common.prefs.theme.reloaded": "થીમ્સ ફરીથી લોડ થઈ.",
     "common.prefs.theme.exported": "થીમ {file} માં નિકાસ કરવામાં આવી.",
-    "common.prefs.theme.warnings_title": "થીમ ચેતવણીઓ"
+    "common.prefs.theme.warnings_title": "થીમ ચેતવણીઓ",
+    "common.dialog.external_link_copy": "લિંક કૉપિ કરો",
+    "common.dialog.external_link_copied": "લિંક ક્લિપબોર્ડ પર કૉપિ થઈ.",
+    "common.dialog.external_link_copy_failed": "લિંક કૉપિ થઈ શકી નથી."
   }
 }

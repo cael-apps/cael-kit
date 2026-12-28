@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "Stoor wysigings aan \"{title}\" voordat jy voortgaan?",
     "common.dialog.external_link_title": "Maak eksterne skakel oop",
     "common.dialog.external_link_message": "Maak hierdie eksterne skakel in jou verstektoepassing oop?",
-    "common.dialog.external_link_open": "Maak skakel oop",
+    "common.dialog.external_link_open": "Open in blaaier",
     "common.prefs.title": "Voorkeure",
     "common.prefs.language.tab": "Taal",
     "common.prefs.language.heading": "Taal",
@@ -122,6 +122,9 @@
     "common.prefs.theme.export_current": "Voer huidige tema uit…",
     "common.prefs.theme.reloaded": "Temas herlaai.",
     "common.prefs.theme.exported": "Tema uitgevoer na {file}.",
-    "common.prefs.theme.warnings_title": "Temawaarskuwings"
+    "common.prefs.theme.warnings_title": "Temawaarskuwings",
+    "common.dialog.external_link_copy": "Kopieer skakel",
+    "common.dialog.external_link_copied": "Skakel na knipbord gekopieer.",
+    "common.dialog.external_link_copy_failed": "Kon nie skakel kopieer nie."
   }
 }

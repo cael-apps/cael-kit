@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "Да се запазят ли промените в „{title}“ преди продължаване?",
     "common.dialog.external_link_title": "Отваряне на външна връзка",
     "common.dialog.external_link_message": "Да се отвори ли тази външна връзка в приложението по подразбиране?",
-    "common.dialog.external_link_open": "Отваряне на връзката",
+    "common.dialog.external_link_open": "Отвори в браузъра",
     "common.prefs.title": "Предпочитания",
     "common.prefs.language.tab": "Език",
     "common.prefs.language.heading": "Език",
@@ -122,6 +122,9 @@
     "common.prefs.theme.export_current": "Експортирай текущата тема…",
     "common.prefs.theme.reloaded": "Темите са презаредени.",
     "common.prefs.theme.exported": "Темата е експортирана в {file}.",
-    "common.prefs.theme.warnings_title": "Предупреждения за теми"
+    "common.prefs.theme.warnings_title": "Предупреждения за теми",
+    "common.dialog.external_link_copy": "Копирай връзката",
+    "common.dialog.external_link_copied": "Връзката е копирана в клипборда.",
+    "common.dialog.external_link_copy_failed": "Връзката не можа да бъде копирана."
   }
 }

@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "Hifadhi mabadiliko ya \"{title}\" kabla ya kuendelea?",
     "common.dialog.external_link_title": "Fungua Kiungo cha Nje",
     "common.dialog.external_link_message": "Fungua kiungo hiki cha nje katika programu yako chaguomsingi?",
-    "common.dialog.external_link_open": "Fungua Kiungo",
+    "common.dialog.external_link_open": "Fungua katika kivinjari",
     "common.prefs.title": "Mapendeleo",
     "common.prefs.language.tab": "Lugha",
     "common.prefs.language.heading": "Lugha",
@@ -122,6 +122,9 @@
     "common.prefs.theme.export_current": "Hamisha Mandhari ya Sasa…",
     "common.prefs.theme.reloaded": "Mandhari imepakiwa upya.",
     "common.prefs.theme.exported": "Mandhari imehamishwa kwenda {file}.",
-    "common.prefs.theme.warnings_title": "Maonyo ya mandhari"
+    "common.prefs.theme.warnings_title": "Maonyo ya mandhari",
+    "common.dialog.external_link_copy": "Nakili kiungo",
+    "common.dialog.external_link_copied": "Kiungo kimenakiliwa kwenye ubao wa kunakili.",
+    "common.dialog.external_link_copy_failed": "Imeshindwa kunakili kiungo."
   }
 }

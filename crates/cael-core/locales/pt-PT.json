@@ -17,7 +17,6 @@
     "common.dialog.unsaved_message_continuing": "Guardar as alterações em «{title}» antes de continuar?",
     "common.dialog.external_link_title": "Abrir ligação externa",
     "common.dialog.external_link_message": "Abrir esta ligação externa na aplicação predefinida?",
-    "common.dialog.external_link_open": "Abrir ligação",
     "common.prefs.language.label": "Idioma de apresentação",
     "common.prefs.language.system_default": "Predefinição do sistema ({locale})",
     "common.prefs.language.description": "As alterações aplicam-se de imediato. Coloque catálogos .json personalizados na pasta de idiomas para substituir ou adicionar idiomas.",
@@ -44,6 +43,9 @@
     "common.tabs.close_unsaved_aria": "Fechar {title} (alterações por guardar)",
     "common.tabs.new_tab_title": "Novo separador (Ctrl+T)",
     "common.tabs.new_tab_aria": "Novo separador",
-    "common.theme.default": "Predefinido"
+    "common.theme.default": "Predefinido",
+    "common.dialog.external_link_copy": "Copiar ligação",
+    "common.dialog.external_link_copied": "Ligação copiada para a área de transferência.",
+    "common.dialog.external_link_copy_failed": "Não foi possível copiar a ligação."
   }
 }

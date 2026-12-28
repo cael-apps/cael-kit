@@ -26,7 +26,7 @@
     "common.dialog.unsaved_message_continuing": "தொடர்வதற்கு முன் \"{title}\" இல் செய்யப்பட்ட மாற்றங்களைச் சேமிக்கவா?",
     "common.dialog.external_link_title": "வெளிப்புற இணைப்பைத் திற",
     "common.dialog.external_link_message": "இந்த வெளிப்புற இணைப்பை உங்கள் இயல்புநிலை பயன்பாட்டில் திறக்கவா?",
-    "common.dialog.external_link_open": "இணைப்பைத் திற",
+    "common.dialog.external_link_open": "உலாவியில் திற",
     "common.prefs.title": "விருப்பத்தேர்வுகள்",
     "common.prefs.language.tab": "மொழி",
     "common.prefs.language.heading": "மொழி",
@@ -122,6 +122,9 @@
     "common.prefs.theme.export_current": "தற்போதைய தீமை ஏற்றுமதி செய்…",
     "common.prefs.theme.reloaded": "தீம்கள் மீண்டும் ஏற்றப்பட்டன.",
     "common.prefs.theme.exported": "தீம் {file} க்கு ஏற்றுமதி செய்யப்பட்டது.",
-    "common.prefs.theme.warnings_title": "தீம் எச்சரிக்கைகள்"
+    "common.prefs.theme.warnings_title": "தீம் எச்சரிக்கைகள்",
+    "common.dialog.external_link_copy": "இணைப்பை நகலெடு",
+    "common.dialog.external_link_copied": "இணைப்பு கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது.",
+    "common.dialog.external_link_copy_failed": "இணைப்பை நகலெடுக்க முடியவில்லை."
   }
 }
