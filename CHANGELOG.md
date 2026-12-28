@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-27
+
+### Added
+- **66-Locale Baseline (`crates/cael-core/locales`):** Expanded embedded `common.*` catalogs from 47 → **66 locales** (**59 full base catalogs + 7 sparse regional deltas**, **3 RTL**: `ar`, `fa`, `ur`; `ru` and `he` remain excluded) by adding `bn`, `ur` (RTL), `fil`, `ms`, `ta`, `te`, `mr`, `gu`, `pa`, `sr` (Cyrillic), `sl`, `lv`, `sq`, `ka`, `az`, `kk`, `is`, `eu`, and `gl`.
+- **Filipino & Tagalog Alias (`cael-i18n`):** Added `tl`/`tl-PH` → `fil` canonical alias and exact CLDR cardinal plural rule for `fil`/`tl`, plus `is` (`i % 10 == 1 && i % 100 != 11`) and `pa` (`0..1` → `one`).
+
+### Fixed
+- **CLDR Plural Alignment (`cael-i18n`):** Aligned `ka`, `az`, and `kk` to `one`/`other` (matching ICU `Intl.PluralRules`).
+- **Drop-In Directory Cap (`cael-core::i18n`):** Raised `MAX_DROPIN_FILES` from `64` → `128` to support the 66-locale baseline and user drop-in catalogs.
+- **Forgejo CI Wine & Playwright Guards (`.forgejo/workflows/ci.yml`):** Skipped `hostile_user_font_store_blocks_unc_ads_symlinks_and_bidi_warnings` under Wine (passes on real Windows GitHub CI) and hardened Playwright Chromium / `rustup` install guards with `set -euo pipefail`.
+
+### Changed
+- **UI Conformance & Validator Scripts (`scripts/ci/`):** Synced `check_locales.py` (`MAX_DIR_FILES = 128`) and `cael_ui_conformance.py` (`CANONICAL_66_LOCALES`, `assert_66_locale_selector`, `ur` RTL, `sl`/`sr`/`lv`/`ms` plural checks).
+
 ## [0.6.2] - 2026-12-27
 
 ### Fixed

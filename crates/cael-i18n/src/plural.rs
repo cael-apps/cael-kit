@@ -35,10 +35,8 @@ pub fn cldr_cardinal_category(tag: &str, count: f64) -> PluralCategory {
 
     match base {
         // Other-only languages
-        b"ja" | b"ko" | b"zh" | b"vi" | b"th" | b"id" | b"ms" | b"my" | b"km" | b"lo" | b"ka"
-        | b"az" | b"kk" | b"uz" | b"ky" | b"yo" | b"ig" | b"su" | b"jv" | b"dz" | b"bo" => {
-            PluralCategory::Other
-        }
+        b"ja" | b"ko" | b"zh" | b"vi" | b"th" | b"id" | b"ms" | b"my" | b"km" | b"lo" | b"uz"
+        | b"ky" | b"yo" | b"ig" | b"su" | b"jv" | b"dz" | b"bo" => PluralCategory::Other,
         // Arabic
         b"ar" => {
             if !v_zero {
@@ -194,20 +192,41 @@ pub fn cldr_cardinal_category(tag: &str, count: f64) -> PluralCategory {
                 PluralCategory::Other
             }
         }
-        // Hindi, Persian, Bengali, Gujarati, Kannada, Zulu (0 and 1 -> One)
-        b"hi" | b"fa" | b"bn" | b"gu" | b"kn" | b"zu" | b"am" => {
+        // Hindi, Persian, Bengali, Gujarati, Punjabi, Kannada, Zulu (0 and 1 -> One)
+        b"hi" | b"fa" | b"bn" | b"gu" | b"pa" | b"kn" | b"zu" | b"am" => {
             if (v_zero && i == 0) || n == 1.0 || (!v_zero && n < 1.0) {
                 PluralCategory::One
             } else {
                 PluralCategory::Other
             }
         }
-        // Macedonian
-        b"mk" => {
+        // Macedonian, Icelandic
+        b"mk" | b"is" => {
             if v_zero && i % 10 == 1 && i % 100 != 11 {
                 PluralCategory::One
             } else {
                 PluralCategory::Other
+            }
+        }
+        // Filipino / Tagalog (CLDR: integers not ending in 4, 6, 9 -> One; others -> Other)
+        b"fil" | b"tl" => {
+            if v_zero {
+                let d = i % 10;
+                if d != 4 && d != 6 && d != 9 {
+                    PluralCategory::One
+                } else {
+                    PluralCategory::Other
+                }
+            } else {
+                // Check final significant decimal digit from formatted representation.
+                let s = format!("{n}");
+                let last_digit = s
+                    .split_once('.')
+                    .and_then(|(_, frac)| frac.trim_end_matches('0').bytes().last());
+                match last_digit {
+                    Some(b'4' | b'6' | b'9') => PluralCategory::Other,
+                    _ => PluralCategory::One,
+                }
             }
         }
         // Welsh
@@ -332,6 +351,48 @@ mod tests {
         assert_eq!(cldr_cardinal_category("ro", 2.0), PluralCategory::Few);
         assert_eq!(cldr_cardinal_category("ro", 19.0), PluralCategory::Few);
         assert_eq!(cldr_cardinal_category("ro", 20.0), PluralCategory::Other);
+
+        // 66-locale baseline new languages (matching ICU Intl.PluralRules)
+        assert_eq!(cldr_cardinal_category("bn", 0.0), PluralCategory::One);
+        assert_eq!(cldr_cardinal_category("bn", 1.0), PluralCategory::One);
+        assert_eq!(cldr_cardinal_category("bn", 2.0), PluralCategory::Other);
+        assert_eq!(cldr_cardinal_category("gu", 0.0), PluralCategory::One);
+        assert_eq!(cldr_cardinal_category("pa", 0.0), PluralCategory::One);
+        assert_eq!(cldr_cardinal_category("pa", 2.0), PluralCategory::Other);
+        assert_eq!(cldr_cardinal_category("ur", 0.0), PluralCategory::Other);
+        assert_eq!(cldr_cardinal_category("ur", 1.0), PluralCategory::One);
+        assert_eq!(cldr_cardinal_category("ms", 1.0), PluralCategory::Other);
+        assert_eq!(cldr_cardinal_category("ms", 5.0), PluralCategory::Other);
+        for lang in ["ta", "te", "mr", "sq", "ka", "az", "kk", "eu", "gl"] {
+            assert_eq!(cldr_cardinal_category(lang, 0.0), PluralCategory::Other);
+            assert_eq!(cldr_cardinal_category(lang, 1.0), PluralCategory::One);
+            assert_eq!(cldr_cardinal_category(lang, 2.0), PluralCategory::Other);
+        }
+        assert_eq!(cldr_cardinal_category("fil", 1.0), PluralCategory::One);
+        assert_eq!(cldr_cardinal_category("fil", 3.0), PluralCategory::One);
+        assert_eq!(cldr_cardinal_category("fil", 4.0), PluralCategory::Other);
+        assert_eq!(cldr_cardinal_category("fil", 6.0), PluralCategory::Other);
+        assert_eq!(cldr_cardinal_category("fil", 9.0), PluralCategory::Other);
+        assert_eq!(cldr_cardinal_category("fil", 10.0), PluralCategory::One);
+        assert_eq!(cldr_cardinal_category("fil", 19.0), PluralCategory::Other);
+        assert_eq!(cldr_cardinal_category("is", 1.0), PluralCategory::One);
+        assert_eq!(cldr_cardinal_category("is", 11.0), PluralCategory::Other);
+        assert_eq!(cldr_cardinal_category("is", 21.0), PluralCategory::One);
+        assert_eq!(cldr_cardinal_category("sr", 1.0), PluralCategory::One);
+        assert_eq!(cldr_cardinal_category("sr", 2.0), PluralCategory::Few);
+        assert_eq!(cldr_cardinal_category("sr", 5.0), PluralCategory::Other);
+        assert_eq!(cldr_cardinal_category("sr", 21.0), PluralCategory::One);
+        assert_eq!(cldr_cardinal_category("sl", 1.0), PluralCategory::One);
+        assert_eq!(cldr_cardinal_category("sl", 2.0), PluralCategory::Two);
+        assert_eq!(cldr_cardinal_category("sl", 3.0), PluralCategory::Few);
+        assert_eq!(cldr_cardinal_category("sl", 5.0), PluralCategory::Other);
+        assert_eq!(cldr_cardinal_category("sl", 101.0), PluralCategory::One);
+        assert_eq!(cldr_cardinal_category("sl", 102.0), PluralCategory::Two);
+        assert_eq!(cldr_cardinal_category("lv", 0.0), PluralCategory::Zero);
+        assert_eq!(cldr_cardinal_category("lv", 1.0), PluralCategory::One);
+        assert_eq!(cldr_cardinal_category("lv", 2.0), PluralCategory::Other);
+        assert_eq!(cldr_cardinal_category("lv", 11.0), PluralCategory::Zero);
+        assert_eq!(cldr_cardinal_category("lv", 21.0), PluralCategory::One);
 
         // Non-finite floats and values >= u64::MAX as f64 (2^64) are always Other.
         assert_eq!(

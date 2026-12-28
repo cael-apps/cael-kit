@@ -32,14 +32,14 @@
 
 ## Usage & Tag Pinning
 
-Downstream repositories **MUST** pin `cael-kit` by an immutable git tag (such as `v0.6.2`), never by relative `path = "..."` in tracked `Cargo.toml`:
+Downstream repositories **MUST** pin `cael-kit` by an immutable git tag (such as `v0.7.0`), never by relative `path = "..."` in tracked `Cargo.toml`:
 
 ```toml
 [dependencies]
-cael-core = { git = "https://github.com/cael-apps/cael-kit", tag = "v0.6.2" }
-cael-i18n = { git = "https://github.com/cael-apps/cael-kit", tag = "v0.6.2" }
-cael-shell = { git = "https://github.com/cael-apps/cael-kit", tag = "v0.6.2" }
-cael-ui = { git = "https://github.com/cael-apps/cael-kit", tag = "v0.6.2" }
+cael-core = { git = "https://github.com/cael-apps/cael-kit", tag = "v0.7.0" }
+cael-i18n = { git = "https://github.com/cael-apps/cael-kit", tag = "v0.7.0" }
+cael-shell = { git = "https://github.com/cael-apps/cael-kit", tag = "v0.7.0" }
+cael-ui = { git = "https://github.com/cael-apps/cael-kit", tag = "v0.7.0" }
 ```
 
 For simultaneous local development across repositories, use an untracked `.cargo/config.toml` `[patch]` override rather than modifying tracked `Cargo.toml` files:
@@ -57,7 +57,7 @@ cael-ui = { path = "../cael-kit/crates/cael-ui" }
 
 ## Localization
 
-`cael-core` embeds 47 shared `common.*` localization catalogs offline (40 full base locales + 7 sparse regional deltas, excluding `ru` and `he`). Non-English built-in catalogs were initially AI-translated and validated structurally; native-speaker corrections are welcome via GitHub issues, pull requests, or local drop-in overrides — see [`crates/cael-core/locales/README.md`](crates/cael-core/locales/README.md).
+`cael-core` embeds 66 shared `common.*` localization catalogs offline (59 full base locales + 7 sparse regional deltas, 3 RTL: `ar`, `fa`, `ur`; excluding `ru` and `he`). Non-English built-in catalogs were initially AI-translated and validated structurally; native-speaker corrections are welcome via GitHub issues, pull requests, or local drop-in overrides — see [`crates/cael-core/locales/README.md`](crates/cael-core/locales/README.md).
 
 ---
 

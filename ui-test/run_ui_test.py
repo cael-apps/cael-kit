@@ -102,7 +102,7 @@ def main() -> int:
                 conf.assert_prefs_categories_sorted(page)
                 page.click('[data-prefs-tab="language"]')
                 sess.wait_js(page, "() => Boolean(document.getElementById('pref-language-select'))")
-                conf.assert_47_locale_selector(page)
+                conf.assert_66_locale_selector(page)
                 conf.assert_modal_a11y_and_focus_trap(
                     page,
                     "#prefs-modal",
@@ -123,15 +123,20 @@ def main() -> int:
                 sess.wait_js(page, "() => document.documentElement.lang === 'ar' && document.documentElement.dir === 'rtl'")
                 assert page.evaluate("() => document.activeElement && document.activeElement.id === 'pref-language-select'")
                 conf.assert_prefs_categories_sorted(page)
-                conf.assert_47_locale_selector(page)
+                conf.assert_66_locale_selector(page)
                 conf.assert_rtl_chrome_and_ltr_isolates(page, ltr_selectors=["#tech-pane"], expected_lang="ar")
                 arrow_transform = page.evaluate("() => getComputedStyle(document.querySelector('#dir-arrow-sample svg')).transform")
                 assert arrow_transform != "none", f"expected mirrored directional icon in RTL, got {arrow_transform}"
                 page.select_option("#pref-language-select", "fa")
                 sess.wait_js(page, "() => document.documentElement.lang === 'fa' && document.documentElement.dir === 'rtl'")
                 conf.assert_prefs_categories_sorted(page)
-                conf.assert_47_locale_selector(page)
+                conf.assert_66_locale_selector(page)
                 conf.assert_rtl_chrome_and_ltr_isolates(page, ltr_selectors=["#tech-pane"], expected_lang="fa")
+                page.select_option("#pref-language-select", "ur")
+                sess.wait_js(page, "() => document.documentElement.lang === 'ur' && document.documentElement.dir === 'rtl'")
+                conf.assert_prefs_categories_sorted(page)
+                conf.assert_66_locale_selector(page)
+                conf.assert_rtl_chrome_and_ltr_isolates(page, ltr_selectors=["#tech-pane"], expected_lang="ur")
                 page.click('[data-prefs-tab="behavior"]')
                 assert page.is_checked("#pref-uncommitted-flag"), "uncommitted edit lost on live language switch"
                 page.click('[data-prefs-tab="language"]')
@@ -145,7 +150,7 @@ def main() -> int:
                 for loc in ("fr-FR", "de-DE", "ja"):
                     switch_fn(loc)
                     conf.assert_prefs_categories_sorted(page)
-                    conf.assert_47_locale_selector(page)
+                    conf.assert_66_locale_selector(page)
                 switch_fn("de-CH")
                 conf.assert_de_ch_zero_eszett(page, page.evaluate("() => window.__FIXTURE.getMergedStrings()"))
                 for delta, key, needle in (

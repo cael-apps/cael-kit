@@ -71,6 +71,7 @@ pub fn sanitize_locale_tag(raw: &str) -> Option<String> {
 fn canonical_alias(tag: &str) -> Option<&'static str> {
     match tag {
         "no" | "no-NO" => Some("nb"),
+        "tl" | "tl-PH" => Some("fil"),
         "zh" | "zh-Hans" | "zh-SG" | "zh-Hans-CN" | "zh-Hans-SG" => Some("zh-CN"),
         "zh-Hant" | "zh-HK" | "zh-MO" | "zh-Hant-TW" | "zh-Hant-HK" | "zh-Hant-MO" => Some("zh-TW"),
         _ => None,
@@ -83,6 +84,9 @@ fn static_fallback(tag: &str) -> Option<&str> {
     }
     if tag.starts_with("no-") {
         return Some("nb");
+    }
+    if tag.starts_with("tl-") {
+        return Some("fil");
     }
     if tag.starts_with("zh-Hant-") {
         return Some("zh-TW");
@@ -198,6 +202,8 @@ mod tests {
         assert_eq!(sanitize_config_language("bad/tag"), "system");
         assert_eq!(sanitize_config_language(""), "system");
         assert_eq!(sanitize_config_language("NO"), "nb");
+        assert_eq!(sanitize_config_language("tl"), "fil");
+        assert_eq!(sanitize_config_language("tl-PH"), "fil");
         assert_eq!(sanitize_config_language("zh-Hans"), "zh-CN");
         assert_eq!(sanitize_config_language("zh-HK"), "zh-TW");
     }
@@ -206,6 +212,11 @@ mod tests {
     fn test_fallback_chain_aliases_and_cycles() {
         let empty = HashMap::new();
         assert_eq!(resolve_fallback_chain("no", &empty), vec!["nb", "en-US"]);
+        assert_eq!(resolve_fallback_chain("tl", &empty), vec!["fil", "en-US"]);
+        assert_eq!(
+            resolve_fallback_chain("tl-US", &empty),
+            vec!["fil", "en-US"]
+        );
         assert_eq!(
             resolve_fallback_chain("zh-HK", &empty),
             vec!["zh-TW", "en-US"]

@@ -17,7 +17,7 @@ pub use cael_i18n::*;
 /// Maximum allowed byte size for a single user drop-in locale JSON file.
 pub const MAX_DROPIN_BYTES: u64 = 512 * 1024;
 /// Maximum number of `.json` files loaded from a single drop-in directory.
-pub const MAX_DROPIN_FILES: usize = 64;
+pub const MAX_DROPIN_FILES: usize = 128;
 
 const MAX_WARNING_FILE_LEN: usize = 128;
 
@@ -837,7 +837,7 @@ mod tests {
             );
         }
 
-        // 7. > MAX_DROPIN_FILES (64) .json files capped with warning.
+        // 7. > MAX_DROPIN_FILES (128) .json files capped with warning.
         let cap_dir = TempDir::new().unwrap();
         let total = MAX_DROPIN_FILES + 5;
         for i in 0..total {
@@ -849,8 +849,8 @@ mod tests {
         let (capped, cap_warnings) = load_dropin_dir(cap_dir.path(), "cap");
         assert_eq!(capped.len(), MAX_DROPIN_FILES);
         assert!(
-            cap_warnings.iter().any(|w| w.message.contains("64")),
-            "expected cap warning mentioning 64, got {cap_warnings:?}"
+            cap_warnings.iter().any(|w| w.message.contains("128")),
+            "expected cap warning mentioning 128, got {cap_warnings:?}"
         );
 
         // Missing directory returns empty without warning.
@@ -1280,15 +1280,24 @@ mod tests {
         let expected = [
             "en-US", "en-GB", "en-CA", "en-AU", "es-ES", "es-419", "fr-FR", "fr-CA", "de-DE",
             "de-CH", "pt-BR", "pt-PT", "ht", "nl", "it", "fi", "sv", "nb", "da", "ca", "uk", "pl",
-            "cs", "sk", "hr", "ro", "lt", "hu", "tr", "el", "bg", "et", "ar", "fa", "sw", "af",
-            "am", "ha", "yo", "ja", "ko", "zh-CN", "zh-TW", "hi", "id", "vi", "th",
+            "cs", "sk", "hr", "sr", "sl", "ro", "lt", "lv", "hu", "tr", "el", "bg", "et", "sq",
+            "is", "eu", "gl", "ka", "az", "kk", "ar", "fa", "ur", "sw", "af", "am", "ha", "yo",
+            "ja", "ko", "zh-CN", "zh-TW", "hi", "bn", "ta", "te", "mr", "gu", "pa", "id", "ms",
+            "fil", "vi", "th",
         ];
         let deltas = [
             "en-GB", "en-CA", "en-AU", "es-419", "fr-CA", "de-CH", "pt-PT",
         ];
-        assert_eq!(expected.len(), 47);
+        assert_eq!(expected.len(), 66);
         assert_eq!(BUILTIN_COMMON_LOCALES.len(), expected.len());
         assert_eq!(BUILTIN_COMMON_LOCALES[0].code, "en-US");
+        assert!(
+            BUILTIN_COMMON_LOCALES
+                .iter()
+                .find(|e| e.code == "ur")
+                .is_some_and(|e| e.dir == TextDir::Rtl),
+            "ur must be marked RTL"
+        );
         assert!(
             !BUILTIN_COMMON_LOCALES
                 .iter()
@@ -1334,7 +1343,7 @@ mod tests {
         }
 
         // Verify en-US base keys, zero orphan keys, value kinds, and placeholder parity
-        // across all 47 locales (40 full base + 7 sparse regional deltas).
+        // across all 66 locales (59 full base + 7 sparse regional deltas).
         let en_us = &parsed_by_code["en-US"];
         for code in expected {
             if code == "en-US" {
