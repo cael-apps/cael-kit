@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-27
+
+### Fixed
+- **Preferences Language Selector Sorting (`cael-ui/assets/chrome.js`):** Sorted `#pref-language-select` options alphabetically after `System default` by displayed label using `Intl.Collator(activeLocale, { sensitivity: "base", numeric: true })` (tie-breaking on BCP 47 tag), and exported `orderPrefsCategories` and `orderLocales` on `window.CaelUI`.
+
+### Changed
+- **UI Conformance Suite (`scripts/ci/cael_ui_conformance.py`, `ui-test/run_ui_test.py`):** Updated `assert_47_locale_selector` to verify locale-aware alphabetical ordering of the 47 language options, and asserted language option ordering across `ar`, `fa`, `fr-FR`, `de-DE`, and `ja` live switches.
+
 ## [0.6.1] - 2026-12-27
 
 ### Added
