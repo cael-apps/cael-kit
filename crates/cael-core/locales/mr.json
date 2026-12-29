@@ -125,6 +125,24 @@
     "common.prefs.theme.warnings_title": "थीम इशारे",
     "common.dialog.external_link_copy": "लिंक कॉपी करा",
     "common.dialog.external_link_copied": "लिंक क्लिपबोर्डवर कॉपी झाली.",
-    "common.dialog.external_link_copy_failed": "लिंक कॉपी करता आली नाही."
+    "common.dialog.external_link_copy_failed": "लिंक कॉपी करता आली नाही.",
+    "common.prefs.accent.light": "फिका अ‍ॅक्सेंट",
+    "common.prefs.accent.dark": "गडद अ‍ॅक्सेंट",
+    "common.prefs.accent.default": "थीम डीफॉल्ट",
+    "common.prefs.accent.active": "सक्रिय",
+    "common.prefs.accent.custom_title": "सानुकूल अ‍ॅक्सेंट निवडा",
+    "common.prefs.accent.light_custom": "सानुकूल फिका अ‍ॅक्सेंट",
+    "common.prefs.accent.dark_custom": "सानुकूल गडद अ‍ॅक्सेंट",
+    "common.prefs.accent.light_hex": "फिक्या अ‍ॅक्सेंटचा हेक्स कोड",
+    "common.prefs.accent.dark_hex": "गडद अ‍ॅक्सेंटचा हेक्स कोड",
+    "common.prefs.accent.low_contrast": "पार्श्वभूमीसह कमी कॉन्ट्रास्ट ({ratio}:1) — वाचायला कठीण असू शकते.",
+    "common.prefs.accent.blue": "निळा",
+    "common.prefs.accent.emerald": "पाचू",
+    "common.prefs.accent.teal": "टील",
+    "common.prefs.accent.amber": "अंबर",
+    "common.prefs.accent.coral": "कोरल",
+    "common.prefs.accent.rose": "गुलाबी",
+    "common.prefs.accent.violet": "जांभळा",
+    "common.prefs.accent.slate": "स्लेट"
   }
 }

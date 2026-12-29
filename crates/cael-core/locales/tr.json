@@ -125,6 +125,24 @@
     "common.prefs.theme.warnings_title": "Tema uyarıları",
     "common.dialog.external_link_copy": "Bağlantıyı Kopyala",
     "common.dialog.external_link_copied": "Bağlantı panoya kopyalandı.",
-    "common.dialog.external_link_copy_failed": "Bağlantı kopyalanamadı."
+    "common.dialog.external_link_copy_failed": "Bağlantı kopyalanamadı.",
+    "common.prefs.accent.light": "Açık Vurgu",
+    "common.prefs.accent.dark": "Koyu Vurgu",
+    "common.prefs.accent.default": "Tema Varsayılanı",
+    "common.prefs.accent.active": "Etkin",
+    "common.prefs.accent.custom_title": "Özel bir vurgu rengi seç",
+    "common.prefs.accent.light_custom": "Özel açık vurgu",
+    "common.prefs.accent.dark_custom": "Özel koyu vurgu",
+    "common.prefs.accent.light_hex": "Açık vurgu hex kodu",
+    "common.prefs.accent.dark_hex": "Koyu vurgu hex kodu",
+    "common.prefs.accent.low_contrast": "Arka planla düşük kontrast ({ratio}:1) — okumak zor olabilir.",
+    "common.prefs.accent.blue": "Mavi",
+    "common.prefs.accent.emerald": "Zümrüt",
+    "common.prefs.accent.teal": "Turkuaz",
+    "common.prefs.accent.amber": "Kehribar",
+    "common.prefs.accent.coral": "Mercan",
+    "common.prefs.accent.rose": "Gül",
+    "common.prefs.accent.violet": "Mor",
+    "common.prefs.accent.slate": "Arduvaz"
   }
 }

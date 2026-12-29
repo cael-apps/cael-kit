@@ -125,6 +125,24 @@
     "common.prefs.theme.warnings_title": "Mövzu xəbərdarlıqları",
     "common.dialog.external_link_copy": "Keçidi kopyala",
     "common.dialog.external_link_copied": "Keçid mübadilə buferinə kopyalandı.",
-    "common.dialog.external_link_copy_failed": "Keçidi kopyalamaq mümkün olmadı."
+    "common.dialog.external_link_copy_failed": "Keçidi kopyalamaq mümkün olmadı.",
+    "common.prefs.accent.light": "Açıq vurğu",
+    "common.prefs.accent.dark": "Tünd vurğu",
+    "common.prefs.accent.default": "Mövzu defoltu",
+    "common.prefs.accent.active": "Aktiv",
+    "common.prefs.accent.custom_title": "Fərdi vurğu rəngi seçin",
+    "common.prefs.accent.light_custom": "Fərdi açıq vurğu",
+    "common.prefs.accent.dark_custom": "Fərdi tünd vurğu",
+    "common.prefs.accent.light_hex": "Açıq vurğu hex kodu",
+    "common.prefs.accent.dark_hex": "Tünd vurğu hex kodu",
+    "common.prefs.accent.low_contrast": "Fonla aşağı kontrast ({ratio}:1) — oxumaq çətin ola bilər.",
+    "common.prefs.accent.blue": "Mavi",
+    "common.prefs.accent.emerald": "Zümrüd",
+    "common.prefs.accent.teal": "Firuzəyi",
+    "common.prefs.accent.amber": "Kəhrəba",
+    "common.prefs.accent.coral": "Mərcan",
+    "common.prefs.accent.rose": "Çəhrayı",
+    "common.prefs.accent.violet": "Bənövşəyi",
+    "common.prefs.accent.slate": "Şifer"
   }
 }

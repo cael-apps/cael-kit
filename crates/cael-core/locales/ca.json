@@ -125,6 +125,24 @@
     "common.prefs.theme.warnings_title": "Avisos de temes",
     "common.dialog.external_link_copy": "Copia l'enllaç",
     "common.dialog.external_link_copied": "Enllaç copiat al porta-retalls.",
-    "common.dialog.external_link_copy_failed": "No s'ha pogut copiar l'enllaç."
+    "common.dialog.external_link_copy_failed": "No s'ha pogut copiar l'enllaç.",
+    "common.prefs.accent.light": "Accent clar",
+    "common.prefs.accent.dark": "Accent fosc",
+    "common.prefs.accent.default": "Predeterminat del tema",
+    "common.prefs.accent.active": "Actiu",
+    "common.prefs.accent.custom_title": "Tria un accent personalitzat",
+    "common.prefs.accent.light_custom": "Accent clar personalitzat",
+    "common.prefs.accent.dark_custom": "Accent fosc personalitzat",
+    "common.prefs.accent.light_hex": "Codi hex de l'accent clar",
+    "common.prefs.accent.dark_hex": "Codi hex de l'accent fosc",
+    "common.prefs.accent.low_contrast": "Contrast baix ({ratio}:1) amb el fons — pot ser difícil de llegir.",
+    "common.prefs.accent.blue": "Blau",
+    "common.prefs.accent.emerald": "Maragda",
+    "common.prefs.accent.teal": "Verd blavós",
+    "common.prefs.accent.amber": "Ambre",
+    "common.prefs.accent.coral": "Corall",
+    "common.prefs.accent.rose": "Rosa",
+    "common.prefs.accent.violet": "Violeta",
+    "common.prefs.accent.slate": "Pissarra"
   }
 }

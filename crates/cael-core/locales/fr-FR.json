@@ -125,6 +125,24 @@
     "common.prefs.theme.warnings_title": "Avertissements de thème",
     "common.dialog.external_link_copy": "Copier le lien",
     "common.dialog.external_link_copied": "Lien copié dans le presse-papiers.",
-    "common.dialog.external_link_copy_failed": "Impossible de copier le lien."
+    "common.dialog.external_link_copy_failed": "Impossible de copier le lien.",
+    "common.prefs.accent.light": "Accent clair",
+    "common.prefs.accent.dark": "Accent sombre",
+    "common.prefs.accent.default": "Défaut du thème",
+    "common.prefs.accent.active": "Actif",
+    "common.prefs.accent.custom_title": "Choisir un accent personnalisé",
+    "common.prefs.accent.light_custom": "Accent clair personnalisé",
+    "common.prefs.accent.dark_custom": "Accent sombre personnalisé",
+    "common.prefs.accent.light_hex": "Code hex de l'accent clair",
+    "common.prefs.accent.dark_hex": "Code hex de l'accent sombre",
+    "common.prefs.accent.low_contrast": "Faible contraste ({ratio}:1) avec l'arrière-plan — peut être difficile à lire.",
+    "common.prefs.accent.blue": "Bleu",
+    "common.prefs.accent.emerald": "Émeraude",
+    "common.prefs.accent.teal": "Sarcelle",
+    "common.prefs.accent.amber": "Ambre",
+    "common.prefs.accent.coral": "Corail",
+    "common.prefs.accent.rose": "Rose",
+    "common.prefs.accent.violet": "Violet",
+    "common.prefs.accent.slate": "Ardoise"
   }
 }

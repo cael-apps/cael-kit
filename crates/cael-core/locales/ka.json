@@ -125,6 +125,24 @@
     "common.prefs.theme.warnings_title": "თემების გაფრთხილებები",
     "common.dialog.external_link_copy": "ბმულის კოპირება",
     "common.dialog.external_link_copied": "ბმული კოპირებულია გაცვლის ბუფერში.",
-    "common.dialog.external_link_copy_failed": "ბმულის კოპირება ვერ მოხერხდა."
+    "common.dialog.external_link_copy_failed": "ბმულის კოპირება ვერ მოხერხდა.",
+    "common.prefs.accent.light": "ღია აქცენტი",
+    "common.prefs.accent.dark": "მუქი აქცენტი",
+    "common.prefs.accent.default": "თემის ნაგულისხმევი",
+    "common.prefs.accent.active": "აქტიური",
+    "common.prefs.accent.custom_title": "აირჩიეთ მორგებული აქცენტი",
+    "common.prefs.accent.light_custom": "მორგებული ღია აქცენტი",
+    "common.prefs.accent.dark_custom": "მორგებული მუქი აქცენტი",
+    "common.prefs.accent.light_hex": "ღია აქცენტის hex კოდი",
+    "common.prefs.accent.dark_hex": "მუქი აქცენტის hex კოდი",
+    "common.prefs.accent.low_contrast": "ფონთან დაბალი კონტრასტი ({ratio}:1) — შეიძლება რთული წასაკითხი იყოს.",
+    "common.prefs.accent.blue": "ლურჯი",
+    "common.prefs.accent.emerald": "ზურმუხტისფერი",
+    "common.prefs.accent.teal": "ფირუზისფერი",
+    "common.prefs.accent.amber": "ქარვისფერი",
+    "common.prefs.accent.coral": "მარჯნისფერი",
+    "common.prefs.accent.rose": "ვარდისფერი",
+    "common.prefs.accent.violet": "იისფერი",
+    "common.prefs.accent.slate": "ფიქალი"
   }
 }

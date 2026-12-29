@@ -129,6 +129,24 @@
     "common.prefs.theme.warnings_title": "Ostrzeżenia dotyczące motywów",
     "common.dialog.external_link_copy": "Kopiuj link",
     "common.dialog.external_link_copied": "Link skopiowany do schowka.",
-    "common.dialog.external_link_copy_failed": "Nie udało się skopiować linku."
+    "common.dialog.external_link_copy_failed": "Nie udało się skopiować linku.",
+    "common.prefs.accent.light": "Jasny akcent",
+    "common.prefs.accent.dark": "Ciemny akcent",
+    "common.prefs.accent.default": "Domyślny motywu",
+    "common.prefs.accent.active": "Aktywny",
+    "common.prefs.accent.custom_title": "Wybierz własny akcent",
+    "common.prefs.accent.light_custom": "Własny jasny akcent",
+    "common.prefs.accent.dark_custom": "Własny ciemny akcent",
+    "common.prefs.accent.light_hex": "Kod hex jasnego akcentu",
+    "common.prefs.accent.dark_hex": "Kod hex ciemnego akcentu",
+    "common.prefs.accent.low_contrast": "Niski kontrast ({ratio}:1) względem tła — może być trudny do odczytania.",
+    "common.prefs.accent.blue": "Niebieski",
+    "common.prefs.accent.emerald": "Szmaragdowy",
+    "common.prefs.accent.teal": "Morski",
+    "common.prefs.accent.amber": "Bursztynowy",
+    "common.prefs.accent.coral": "Koralowy",
+    "common.prefs.accent.rose": "Różany",
+    "common.prefs.accent.violet": "Fioletowy",
+    "common.prefs.accent.slate": "Łupkowy"
   }
 }

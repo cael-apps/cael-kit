@@ -125,6 +125,24 @@
     "common.prefs.theme.warnings_title": "Themawaarschuwingen",
     "common.dialog.external_link_copy": "Link kopiëren",
     "common.dialog.external_link_copied": "Link gekopieerd naar klembord.",
-    "common.dialog.external_link_copy_failed": "Kan link niet kopiëren."
+    "common.dialog.external_link_copy_failed": "Kan link niet kopiëren.",
+    "common.prefs.accent.light": "Licht accent",
+    "common.prefs.accent.dark": "Donker accent",
+    "common.prefs.accent.default": "Themastandaard",
+    "common.prefs.accent.active": "Actief",
+    "common.prefs.accent.custom_title": "Kies een aangepast accent",
+    "common.prefs.accent.light_custom": "Aangepast licht accent",
+    "common.prefs.accent.dark_custom": "Aangepast donker accent",
+    "common.prefs.accent.light_hex": "Hex-code licht accent",
+    "common.prefs.accent.dark_hex": "Hex-code donker accent",
+    "common.prefs.accent.low_contrast": "Laag contrast ({ratio}:1) met achtergrond — mogelijk moeilijk leesbaar.",
+    "common.prefs.accent.blue": "Blauw",
+    "common.prefs.accent.emerald": "Smaragd",
+    "common.prefs.accent.teal": "Teal",
+    "common.prefs.accent.amber": "Amber",
+    "common.prefs.accent.coral": "Koraal",
+    "common.prefs.accent.rose": "Roze",
+    "common.prefs.accent.violet": "Violet",
+    "common.prefs.accent.slate": "Leisteen"
   }
 }

@@ -125,6 +125,24 @@
     "common.prefs.theme.warnings_title": "Gargaɗin jigo",
     "common.dialog.external_link_copy": "Kwafi hanyar haɗi",
     "common.dialog.external_link_copied": "An kwafi hanyar haɗi zuwa allon allo.",
-    "common.dialog.external_link_copy_failed": "Ba a iya kwafin hanyar haɗin ba."
+    "common.dialog.external_link_copy_failed": "Ba a iya kwafin hanyar haɗin ba.",
+    "common.prefs.accent.light": "Launin Haske",
+    "common.prefs.accent.dark": "Launin Duhu",
+    "common.prefs.accent.default": "Tsoffin Jigo",
+    "common.prefs.accent.active": "Mai aiki",
+    "common.prefs.accent.custom_title": "Zaɓi launin da aka keɓance",
+    "common.prefs.accent.light_custom": "Launin haske na musamman",
+    "common.prefs.accent.dark_custom": "Launin duhu na musamman",
+    "common.prefs.accent.light_hex": "Lambar hex ta launin haske",
+    "common.prefs.accent.dark_hex": "Lambar hex ta launin duhu",
+    "common.prefs.accent.low_contrast": "Ƙarancin bambanci ({ratio}:1) da bango — yana iya yin wahalar karatu.",
+    "common.prefs.accent.blue": "Shuɗi",
+    "common.prefs.accent.emerald": "Zumaradi",
+    "common.prefs.accent.teal": "Teal",
+    "common.prefs.accent.amber": "Amber",
+    "common.prefs.accent.coral": "Murjani",
+    "common.prefs.accent.rose": "Fure",
+    "common.prefs.accent.violet": "Violet",
+    "common.prefs.accent.slate": "Slate"
   }
 }

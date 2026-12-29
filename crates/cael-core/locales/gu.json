@@ -125,6 +125,24 @@
     "common.prefs.theme.warnings_title": "થીમ ચેતવણીઓ",
     "common.dialog.external_link_copy": "લિંક કૉપિ કરો",
     "common.dialog.external_link_copied": "લિંક ક્લિપબોર્ડ પર કૉપિ થઈ.",
-    "common.dialog.external_link_copy_failed": "લિંક કૉપિ થઈ શકી નથી."
+    "common.dialog.external_link_copy_failed": "લિંક કૉપિ થઈ શકી નથી.",
+    "common.prefs.accent.light": "હળવો એક્સેન્ટ",
+    "common.prefs.accent.dark": "ઘાટો એક્સેન્ટ",
+    "common.prefs.accent.default": "થીમ ડિફોલ્ટ",
+    "common.prefs.accent.active": "સક્રિય",
+    "common.prefs.accent.custom_title": "કસ્ટમ એક્સેન્ટ પસંદ કરો",
+    "common.prefs.accent.light_custom": "કસ્ટમ હળવો એક્સેન્ટ",
+    "common.prefs.accent.dark_custom": "કસ્ટમ ઘાટો એક્સેન્ટ",
+    "common.prefs.accent.light_hex": "હળવા એક્સેન્ટનો હેક્સ કોડ",
+    "common.prefs.accent.dark_hex": "ઘાટા એક્સેન્ટનો હેક્સ કોડ",
+    "common.prefs.accent.low_contrast": "પૃષ્ઠભૂમિ સામે ઓછો કોન્ટ્રાસ્ટ ({ratio}:1) — વાંચવું મુશ્કેલ બની શકે છે.",
+    "common.prefs.accent.blue": "વાદળી",
+    "common.prefs.accent.emerald": "નીલમણિ",
+    "common.prefs.accent.teal": "ટીલ",
+    "common.prefs.accent.amber": "અંબર",
+    "common.prefs.accent.coral": "કોરલ",
+    "common.prefs.accent.rose": "ગુલાબી",
+    "common.prefs.accent.violet": "જાંબલી",
+    "common.prefs.accent.slate": "સ્લેટ"
   }
 }

@@ -125,6 +125,24 @@
     "common.prefs.theme.warnings_title": "থিম সতর্কবার্তা",
     "common.dialog.external_link_copy": "লিঙ্ক অনুলিপি করুন",
     "common.dialog.external_link_copied": "লিঙ্ক ক্লিপবোর্ডে অনুলিপি করা হয়েছে।",
-    "common.dialog.external_link_copy_failed": "লিঙ্ক অনুলিপি করা যায়নি।"
+    "common.dialog.external_link_copy_failed": "লিঙ্ক অনুলিপি করা যায়নি।",
+    "common.prefs.accent.light": "হালকা অ্যাকসেন্ট",
+    "common.prefs.accent.dark": "গাঢ় অ্যাকসেন্ট",
+    "common.prefs.accent.default": "থিমের ডিফল্ট",
+    "common.prefs.accent.active": "সক্রিয়",
+    "common.prefs.accent.custom_title": "কাস্টম অ্যাকসেন্ট বেছে নিন",
+    "common.prefs.accent.light_custom": "কাস্টম হালকা অ্যাকসেন্ট",
+    "common.prefs.accent.dark_custom": "কাস্টম গাঢ় অ্যাকসেন্ট",
+    "common.prefs.accent.light_hex": "হালকা অ্যাকসেন্ট হেক্স কোড",
+    "common.prefs.accent.dark_hex": "গাঢ় অ্যাকসেন্ট হেক্স কোড",
+    "common.prefs.accent.low_contrast": "পটভূমির সাথে কম কনট্রাস্ট ({ratio}:1) — পড়তে অসুবিধা হতে পারে।",
+    "common.prefs.accent.blue": "নীল",
+    "common.prefs.accent.emerald": "পান্না",
+    "common.prefs.accent.teal": "টিল",
+    "common.prefs.accent.amber": "অ্যাম্বার",
+    "common.prefs.accent.coral": "কোরাল",
+    "common.prefs.accent.rose": "গোলাপি",
+    "common.prefs.accent.violet": "বেগুনি",
+    "common.prefs.accent.slate": "স্লেট"
   }
 }

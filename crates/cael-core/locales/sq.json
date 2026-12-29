@@ -125,6 +125,24 @@
     "common.prefs.theme.warnings_title": "Paralajmërime për temat",
     "common.dialog.external_link_copy": "Kopjo lidhjen",
     "common.dialog.external_link_copied": "Lidhja u kopjua në kujtesë.",
-    "common.dialog.external_link_copy_failed": "Lidhja nuk u kopjua dot."
+    "common.dialog.external_link_copy_failed": "Lidhja nuk u kopjua dot.",
+    "common.prefs.accent.light": "Theksimi i çelët",
+    "common.prefs.accent.dark": "Theksimi i errët",
+    "common.prefs.accent.default": "Parazgjedhja e temës",
+    "common.prefs.accent.active": "Aktiv",
+    "common.prefs.accent.custom_title": "Zgjidh një theksim të personalizuar",
+    "common.prefs.accent.light_custom": "Theksim i çelët i personalizuar",
+    "common.prefs.accent.dark_custom": "Theksim i errët i personalizuar",
+    "common.prefs.accent.light_hex": "Kodi hex i theksimit të çelët",
+    "common.prefs.accent.dark_hex": "Kodi hex i theksimit të errët",
+    "common.prefs.accent.low_contrast": "Kontrast i ulët ({ratio}:1) me sfondin — mund të jetë i vështirë për t'u lexuar.",
+    "common.prefs.accent.blue": "Blu",
+    "common.prefs.accent.emerald": "Smerald",
+    "common.prefs.accent.teal": "Teal",
+    "common.prefs.accent.amber": "Qelibar",
+    "common.prefs.accent.coral": "Koral",
+    "common.prefs.accent.rose": "Trëndafil",
+    "common.prefs.accent.violet": "Vjollcë",
+    "common.prefs.accent.slate": "Rrasë"
   }
 }

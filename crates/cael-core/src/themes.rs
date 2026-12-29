@@ -20,6 +20,205 @@ pub const MAX_USER_THEME_SCANNED_ENTRIES: usize = 256;
 pub const MAX_USER_THEME_WARNINGS: usize = 32;
 pub const MAX_THEME_ID_LEN: usize = 64;
 pub const MAX_THEME_DISPLAY_NAME_CHARS: usize = 64;
+pub const ACCENT_VALUE_DEFAULT: &str = "default";
+const MAX_ACCENT_PREF_BYTES: usize = 16;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct AccentPreset {
+    pub id: &'static str,
+    pub label: &'static str,
+    pub light_hex: &'static str,
+    pub dark_hex: &'static str,
+}
+
+pub const ACCENT_PRESETS: &[AccentPreset] = &[
+    AccentPreset {
+        id: "blue",
+        label: "Blue",
+        light_hex: "#0969da",
+        dark_hex: "#58a6ff",
+    },
+    AccentPreset {
+        id: "emerald",
+        label: "Emerald",
+        light_hex: "#0d7a52",
+        dark_hex: "#2dd49c",
+    },
+    AccentPreset {
+        id: "teal",
+        label: "Teal",
+        light_hex: "#0c7489",
+        dark_hex: "#38d9e8",
+    },
+    AccentPreset {
+        id: "amber",
+        label: "Amber",
+        light_hex: "#9a5b00",
+        dark_hex: "#f5b83d",
+    },
+    AccentPreset {
+        id: "coral",
+        label: "Coral",
+        light_hex: "#c82829",
+        dark_hex: "#ff7b72",
+    },
+    AccentPreset {
+        id: "rose",
+        label: "Rose",
+        light_hex: "#c12767",
+        dark_hex: "#f778ba",
+    },
+    AccentPreset {
+        id: "violet",
+        label: "Violet",
+        light_hex: "#7c3aed",
+        dark_hex: "#b392f0",
+    },
+    AccentPreset {
+        id: "slate",
+        label: "Slate",
+        light_hex: "#475569",
+        dark_hex: "#cbd5e1",
+    },
+];
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ResolvedAccent {
+    pub accent: String,
+    pub accent_fg: &'static str,
+    pub bg_active: String,
+}
+
+pub fn sanitize_accent_pref(raw: &str) -> String {
+    let trimmed = raw.trim_matches(|c: char| c.is_ascii_whitespace());
+    if trimmed.is_empty() || trimmed.len() > MAX_ACCENT_PREF_BYTES || !trimmed.is_ascii() {
+        return ACCENT_VALUE_DEFAULT.to_string();
+    }
+    let lower = trimmed.to_ascii_lowercase();
+    if lower == ACCENT_VALUE_DEFAULT || lower == "theme" {
+        return ACCENT_VALUE_DEFAULT.to_string();
+    }
+    if let Some(preset) = ACCENT_PRESETS.iter().find(|p| p.id == lower) {
+        return preset.id.to_string();
+    }
+    if let Some(hex) = lower.strip_prefix('#') {
+        if hex.bytes().all(|b| b.is_ascii_hexdigit()) {
+            if hex.len() == 6 {
+                return format!("#{hex}");
+            }
+            if hex.len() == 3 {
+                let bytes = hex.as_bytes();
+                return format!(
+                    "#{}{}{}{}{}{}",
+                    bytes[0] as char,
+                    bytes[0] as char,
+                    bytes[1] as char,
+                    bytes[1] as char,
+                    bytes[2] as char,
+                    bytes[2] as char
+                );
+            }
+        }
+    }
+    ACCENT_VALUE_DEFAULT.to_string()
+}
+
+fn srgb_channel_to_linear(channel: u8) -> f64 {
+    let c = channel as f64 / 255.0;
+    if c <= 0.04045 {
+        c / 12.92
+    } else {
+        ((c + 0.055) / 1.055).powf(2.4)
+    }
+}
+
+pub fn relative_luminance(r: u8, g: u8, b: u8) -> f64 {
+    0.2126 * srgb_channel_to_linear(r)
+        + 0.7152 * srgb_channel_to_linear(g)
+        + 0.0722 * srgb_channel_to_linear(b)
+}
+
+pub fn contrast_ratio(a: (u8, u8, u8), b: (u8, u8, u8)) -> f64 {
+    let la = relative_luminance(a.0, a.1, a.2);
+    let lb = relative_luminance(b.0, b.1, b.2);
+    let (lighter, darker) = if la >= lb { (la, lb) } else { (lb, la) };
+    (lighter + 0.05) / (darker + 0.05)
+}
+
+pub fn best_foreground_hex(rgb: (u8, u8, u8)) -> &'static str {
+    if contrast_ratio(rgb, (0, 0, 0)) >= contrast_ratio(rgb, (255, 255, 255)) {
+        "#000000"
+    } else {
+        "#ffffff"
+    }
+}
+
+pub fn resolve_accent_override(pref: &str, dark: bool) -> Option<ResolvedAccent> {
+    let clean = sanitize_accent_pref(pref);
+    if clean == ACCENT_VALUE_DEFAULT {
+        return None;
+    }
+    let hex = if let Some(preset) = ACCENT_PRESETS.iter().find(|p| p.id == clean) {
+        if dark {
+            preset.dark_hex
+        } else {
+            preset.light_hex
+        }
+    } else {
+        clean.as_str()
+    };
+    let (r, g, b) = parse_hex_rgb(hex)?;
+    let bg_active = if dark {
+        format!("rgba({r}, {g}, {b}, 0.24)")
+    } else {
+        format!("rgba({r}, {g}, {b}, 0.14)")
+    };
+    Some(ResolvedAccent {
+        accent: format!("#{r:02x}{g:02x}{b:02x}"),
+        accent_fg: best_foreground_hex((r, g, b)),
+        bg_active,
+    })
+}
+
+pub fn render_accent_override_css(accent_light: &str, accent_dark: &str) -> String {
+    let mut blocks = Vec::new();
+    if let Some(light) = resolve_accent_override(accent_light, false) {
+        blocks.push(format!(
+            "html[data-theme=\"light\"] {{\n  --accent: {};\n  --accent-fg: {};\n  --bg-active: {};\n}}",
+            light.accent, light.accent_fg, light.bg_active
+        ));
+    }
+    if let Some(dark) = resolve_accent_override(accent_dark, true) {
+        blocks.push(format!(
+            "html[data-theme=\"dark\"] {{\n  --accent: {};\n  --accent-fg: {};\n  --bg-active: {};\n}}",
+            dark.accent, dark.accent_fg, dark.bg_active
+        ));
+    }
+    blocks.join("\n")
+}
+
+/// Assembles theme CSS, optional per-mode accent overrides, and optional `custom.css` in strict
+/// precedence order (`theme CSS` -> `accent overrides` -> `custom.css`), neutralizing `</style`.
+pub fn render_theme_style_payload(
+    meta: &AppMeta,
+    color_theme: &str,
+    accent_light: &str,
+    accent_dark: &str,
+) -> String {
+    let theme_css = neutralize_style_close(&resolve_theme_css(meta, color_theme));
+    let accent_css = render_accent_override_css(accent_light, accent_dark);
+    let custom_css = neutralize_style_close(&load_custom_css(meta));
+    let mut out = theme_css;
+    if !accent_css.is_empty() {
+        out.push_str("\n/* accent overrides */\n");
+        out.push_str(&accent_css);
+    }
+    if !custom_css.trim().is_empty() {
+        out.push_str("\n/* custom.css */\n");
+        out.push_str(&custom_css);
+    }
+    out
+}
 
 const MAX_WARNING_FILE_LEN: usize = 128;
 
@@ -1076,5 +1275,118 @@ html[data-theme="dark"] {
         let out_path = tmp.path().join(&name);
         write_exported_theme_atomic(&out_path, &css).unwrap();
         assert_eq!(std::fs::read_to_string(&out_path).unwrap(), css);
+    }
+
+    #[test]
+    fn test_all_accent_presets_meet_wcag_aa_contrast() {
+        for preset in ACCENT_PRESETS {
+            let light_rgb = parse_hex_rgb(preset.light_hex)
+                .unwrap_or_else(|| panic!("invalid light hex for {}", preset.id));
+            let dark_rgb = parse_hex_rgb(preset.dark_hex)
+                .unwrap_or_else(|| panic!("invalid dark hex for {}", preset.id));
+
+            let light_vs_white = contrast_ratio(light_rgb, (255, 255, 255));
+            assert!(
+                light_vs_white >= 4.5,
+                "preset {} light {} contrast vs #fff = {:.2} (< 4.5)",
+                preset.id,
+                preset.light_hex,
+                light_vs_white
+            );
+
+            let dark_vs_black = contrast_ratio(dark_rgb, (0, 0, 0));
+            assert!(
+                dark_vs_black >= 4.5,
+                "preset {} dark {} contrast vs #000 = {:.2} (< 4.5)",
+                preset.id,
+                preset.dark_hex,
+                dark_vs_black
+            );
+
+            let light_fg = parse_hex_rgb(best_foreground_hex(light_rgb)).unwrap();
+            let light_fg_ratio = contrast_ratio(light_rgb, light_fg);
+            assert!(
+                light_fg_ratio >= 4.5,
+                "preset {} light {} contrast vs fg = {:.2} (< 4.5)",
+                preset.id,
+                preset.light_hex,
+                light_fg_ratio
+            );
+
+            let dark_fg = parse_hex_rgb(best_foreground_hex(dark_rgb)).unwrap();
+            let dark_fg_ratio = contrast_ratio(dark_rgb, dark_fg);
+            assert!(
+                dark_fg_ratio >= 4.5,
+                "preset {} dark {} contrast vs fg = {:.2} (< 4.5)",
+                preset.id,
+                preset.dark_hex,
+                dark_fg_ratio
+            );
+        }
+    }
+
+    #[test]
+    fn test_sanitize_accent_pref_hostile_and_valid_inputs() {
+        assert_eq!(sanitize_accent_pref(""), "default");
+        assert_eq!(sanitize_accent_pref("   "), "default");
+        assert_eq!(sanitize_accent_pref("default"), "default");
+        assert_eq!(sanitize_accent_pref("THEME"), "default");
+        assert_eq!(sanitize_accent_pref("  Emerald  "), "emerald");
+        assert_eq!(sanitize_accent_pref("VIOLET"), "violet");
+        assert_eq!(sanitize_accent_pref("#abc"), "#aabbcc");
+        assert_eq!(sanitize_accent_pref("  #1CC68C "), "#1cc68c");
+
+        let long_payload = "a".repeat(1000);
+        for hostile in [
+            "#ff0000; background:url(x)",
+            "</style><script>alert(1)</script>",
+            "#12345678",
+            "rgb(1,2,3)",
+            "var(--bg)",
+            "#12345\u{202E}",
+            "\u{202E}blue",
+            "not-a-color",
+            "#gggggg",
+            "#12",
+            "#1234",
+            "#12345",
+            "émerald",
+            long_payload.as_str(),
+        ] {
+            assert_eq!(
+                sanitize_accent_pref(hostile),
+                "default",
+                "expected hostile input {hostile:?} to sanitize to default"
+            );
+        }
+    }
+
+    #[test]
+    fn test_render_accent_override_css_emits_only_configured_modes() {
+        assert_eq!(render_accent_override_css("default", "default"), "");
+        assert_eq!(
+            render_accent_override_css("</style><script>", "rgb(0,0,0)"),
+            ""
+        );
+
+        let light_only = render_accent_override_css("emerald", "default");
+        assert!(light_only.contains("html[data-theme=\"light\"]"));
+        assert!(!light_only.contains("html[data-theme=\"dark\"]"));
+        assert!(light_only.contains("--accent: #0d7a52;"));
+        assert!(light_only.contains("--accent-fg: #ffffff;"));
+        assert!(light_only.contains("--bg-active: rgba(13, 122, 82, 0.14);"));
+
+        let dark_custom = render_accent_override_css("default", "#F5B83D");
+        assert!(!dark_custom.contains("html[data-theme=\"light\"]"));
+        assert!(dark_custom.contains("html[data-theme=\"dark\"]"));
+        assert!(dark_custom.contains("--accent: #f5b83d;"));
+        assert!(dark_custom.contains("--accent-fg: #000000;"));
+        assert!(dark_custom.contains("--bg-active: rgba(245, 184, 61, 0.24);"));
+
+        let both = render_accent_override_css("#abc", "rose");
+        assert!(both.contains("html[data-theme=\"light\"]"));
+        assert!(both.contains("--accent: #aabbcc;"));
+        assert!(both.contains("html[data-theme=\"dark\"]"));
+        assert!(both.contains("--accent: #f778ba;"));
     }
 }

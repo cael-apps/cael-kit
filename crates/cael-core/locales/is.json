@@ -125,6 +125,24 @@
     "common.prefs.theme.warnings_title": "Þemaviðvaranir",
     "common.dialog.external_link_copy": "Afrita tengil",
     "common.dialog.external_link_copied": "Tengill afritaður á klippiborð.",
-    "common.dialog.external_link_copy_failed": "Ekki tókst að afrita tengil."
+    "common.dialog.external_link_copy_failed": "Ekki tókst að afrita tengil.",
+    "common.prefs.accent.light": "Ljós áhersla",
+    "common.prefs.accent.dark": "Dökk áhersla",
+    "common.prefs.accent.default": "Sjálfgefið þema",
+    "common.prefs.accent.active": "Virkt",
+    "common.prefs.accent.custom_title": "Velja sérsniðna áherslu",
+    "common.prefs.accent.light_custom": "Sérsniðin ljós áhersla",
+    "common.prefs.accent.dark_custom": "Sérsniðin dökk áhersla",
+    "common.prefs.accent.light_hex": "Hex-kóði ljósrar áherslu",
+    "common.prefs.accent.dark_hex": "Hex-kóði dökkrar áherslu",
+    "common.prefs.accent.low_contrast": "Lítil birtuskil ({ratio}:1) við bakgrunn — gæti verið erfitt að lesa.",
+    "common.prefs.accent.blue": "Blár",
+    "common.prefs.accent.emerald": "Smaragður",
+    "common.prefs.accent.teal": "Blágrænn",
+    "common.prefs.accent.amber": "Raf",
+    "common.prefs.accent.coral": "Kórall",
+    "common.prefs.accent.rose": "Rós",
+    "common.prefs.accent.violet": "Fjólublár",
+    "common.prefs.accent.slate": "Skífusteinn"
   }
 }

@@ -123,6 +123,24 @@
     "common.prefs.theme.warnings_title": "主题警告",
     "common.dialog.external_link_copy": "复制链接",
     "common.dialog.external_link_copied": "链接已复制到剪贴板。",
-    "common.dialog.external_link_copy_failed": "无法复制链接。"
+    "common.dialog.external_link_copy_failed": "无法复制链接。",
+    "common.prefs.accent.light": "浅色强调色",
+    "common.prefs.accent.dark": "深色强调色",
+    "common.prefs.accent.default": "主题默认",
+    "common.prefs.accent.active": "当前",
+    "common.prefs.accent.custom_title": "选择自定义强调色",
+    "common.prefs.accent.light_custom": "自定义浅色强调色",
+    "common.prefs.accent.dark_custom": "自定义深色强调色",
+    "common.prefs.accent.light_hex": "浅色强调色十六进制代码",
+    "common.prefs.accent.dark_hex": "深色强调色十六进制代码",
+    "common.prefs.accent.low_contrast": "与背景对比度过低（{ratio}:1）— 可能难以阅读。",
+    "common.prefs.accent.blue": "蓝色",
+    "common.prefs.accent.emerald": "翠绿",
+    "common.prefs.accent.teal": "青色",
+    "common.prefs.accent.amber": "琥珀",
+    "common.prefs.accent.coral": "珊瑚",
+    "common.prefs.accent.rose": "玫瑰",
+    "common.prefs.accent.violet": "紫罗兰",
+    "common.prefs.accent.slate": "石板灰"
   }
 }

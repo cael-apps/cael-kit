@@ -125,6 +125,24 @@
     "common.prefs.theme.warnings_title": "ਥੀਮ ਚੇਤਾਵਨੀਆਂ",
     "common.dialog.external_link_copy": "ਲਿੰਕ ਕਾਪੀ ਕਰੋ",
     "common.dialog.external_link_copied": "ਲਿੰਕ ਕਲਿੱਪਬੋਰਡ ਵਿੱਚ ਕਾਪੀ ਹੋ ਗਿਆ।",
-    "common.dialog.external_link_copy_failed": "ਲਿੰਕ ਕਾਪੀ ਨਹੀਂ ਹੋ ਸਕਿਆ।"
+    "common.dialog.external_link_copy_failed": "ਲਿੰਕ ਕਾਪੀ ਨਹੀਂ ਹੋ ਸਕਿਆ।",
+    "common.prefs.accent.light": "ਹਲਕਾ ਐਕਸੈਂਟ",
+    "common.prefs.accent.dark": "ਗੂੜ੍ਹਾ ਐਕਸੈਂਟ",
+    "common.prefs.accent.default": "ਥੀਮ ਡਿਫਾਲਟ",
+    "common.prefs.accent.active": "ਸਰਗਰਮ",
+    "common.prefs.accent.custom_title": "ਪਸੰਦੀਦਾ ਐਕਸੈਂਟ ਚੁਣੋ",
+    "common.prefs.accent.light_custom": "ਪਸੰਦੀਦਾ ਹਲਕਾ ਐਕਸੈਂਟ",
+    "common.prefs.accent.dark_custom": "ਪਸੰਦੀਦਾ ਗੂੜ੍ਹਾ ਐਕਸੈਂਟ",
+    "common.prefs.accent.light_hex": "ਹਲਕੇ ਐਕਸੈਂਟ ਦਾ ਹੈਕਸ ਕੋਡ",
+    "common.prefs.accent.dark_hex": "ਗੂੜ੍ਹੇ ਐਕਸੈਂਟ ਦਾ ਹੈਕਸ ਕੋਡ",
+    "common.prefs.accent.low_contrast": "ਪਿਛੋਕੜ ਨਾਲ ਘੱਟ ਕੰਟਰਾਸਟ ({ratio}:1) — ਪੜ੍ਹਨਾ ਮੁਸ਼ਕਲ ਹੋ ਸਕਦਾ ਹੈ।",
+    "common.prefs.accent.blue": "ਨੀਲਾ",
+    "common.prefs.accent.emerald": "ਪੰਨਾ",
+    "common.prefs.accent.teal": "ਟੀਲ",
+    "common.prefs.accent.amber": "ਅੰਬਰ",
+    "common.prefs.accent.coral": "ਕੋਰਲ",
+    "common.prefs.accent.rose": "ਗੁਲਾਬੀ",
+    "common.prefs.accent.violet": "ਜਾਮਨੀ",
+    "common.prefs.accent.slate": "ਸਲੇਟ"
   }
 }

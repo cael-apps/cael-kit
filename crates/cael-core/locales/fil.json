@@ -125,6 +125,24 @@
     "common.prefs.theme.warnings_title": "Mga babala sa tema",
     "common.dialog.external_link_copy": "Kopyahin ang Link",
     "common.dialog.external_link_copied": "Nakopya ang link sa clipboard.",
-    "common.dialog.external_link_copy_failed": "Hindi makopya ang link."
+    "common.dialog.external_link_copy_failed": "Hindi makopya ang link.",
+    "common.prefs.accent.light": "Maliwanag na Accent",
+    "common.prefs.accent.dark": "Madilim na Accent",
+    "common.prefs.accent.default": "Default ng Tema",
+    "common.prefs.accent.active": "Aktibo",
+    "common.prefs.accent.custom_title": "Pumili ng custom na accent",
+    "common.prefs.accent.light_custom": "Custom na maliwanag na accent",
+    "common.prefs.accent.dark_custom": "Custom na madilim na accent",
+    "common.prefs.accent.light_hex": "Hex code ng maliwanag na accent",
+    "common.prefs.accent.dark_hex": "Hex code ng madilim na accent",
+    "common.prefs.accent.low_contrast": "Mababang contrast ({ratio}:1) sa background — maaaring mahirap basahin.",
+    "common.prefs.accent.blue": "Asul",
+    "common.prefs.accent.emerald": "Esmeralda",
+    "common.prefs.accent.teal": "Teal",
+    "common.prefs.accent.amber": "Amber",
+    "common.prefs.accent.coral": "Coral",
+    "common.prefs.accent.rose": "Rose",
+    "common.prefs.accent.violet": "Lila",
+    "common.prefs.accent.slate": "Slate"
   }
 }

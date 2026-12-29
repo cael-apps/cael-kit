@@ -125,6 +125,24 @@
     "common.prefs.theme.warnings_title": "Предупреждения за теми",
     "common.dialog.external_link_copy": "Копирай връзката",
     "common.dialog.external_link_copied": "Връзката е копирана в клипборда.",
-    "common.dialog.external_link_copy_failed": "Връзката не можа да бъде копирана."
+    "common.dialog.external_link_copy_failed": "Връзката не можа да бъде копирана.",
+    "common.prefs.accent.light": "Светъл акцент",
+    "common.prefs.accent.dark": "Тъмен акцент",
+    "common.prefs.accent.default": "По подразбиране за темата",
+    "common.prefs.accent.active": "Активен",
+    "common.prefs.accent.custom_title": "Изберете цвят за акцент",
+    "common.prefs.accent.light_custom": "Потребителски светъл акцент",
+    "common.prefs.accent.dark_custom": "Потребителски тъмен акцент",
+    "common.prefs.accent.light_hex": "Hex код за светъл акцент",
+    "common.prefs.accent.dark_hex": "Hex код за тъмен акцент",
+    "common.prefs.accent.low_contrast": "Нисък контраст ({ratio}:1) спрямо фона — може да е трудно за четене.",
+    "common.prefs.accent.blue": "Син",
+    "common.prefs.accent.emerald": "Изумруден",
+    "common.prefs.accent.teal": "Синьо-зелен",
+    "common.prefs.accent.amber": "Кехлибарен",
+    "common.prefs.accent.coral": "Коралов",
+    "common.prefs.accent.rose": "Розов",
+    "common.prefs.accent.violet": "Виолетов",
+    "common.prefs.accent.slate": "Шистов"
   }
 }

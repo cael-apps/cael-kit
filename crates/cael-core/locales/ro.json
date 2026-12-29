@@ -127,6 +127,24 @@
     "common.prefs.theme.warnings_title": "Avertismente pentru teme",
     "common.dialog.external_link_copy": "Copiază linkul",
     "common.dialog.external_link_copied": "Linkul a fost copiat în clipboard.",
-    "common.dialog.external_link_copy_failed": "Linkul nu a putut fi copiat."
+    "common.dialog.external_link_copy_failed": "Linkul nu a putut fi copiat.",
+    "common.prefs.accent.light": "Accent luminos",
+    "common.prefs.accent.dark": "Accent întunecat",
+    "common.prefs.accent.default": "Implicit pentru temă",
+    "common.prefs.accent.active": "Activ",
+    "common.prefs.accent.custom_title": "Alege un accent personalizat",
+    "common.prefs.accent.light_custom": "Accent luminos personalizat",
+    "common.prefs.accent.dark_custom": "Accent întunecat personalizat",
+    "common.prefs.accent.light_hex": "Cod hex pentru accent luminos",
+    "common.prefs.accent.dark_hex": "Cod hex pentru accent întunecat",
+    "common.prefs.accent.low_contrast": "Contrast scăzut ({ratio}:1) față de fundal — poate fi greu de citit.",
+    "common.prefs.accent.blue": "Albastru",
+    "common.prefs.accent.emerald": "Smarald",
+    "common.prefs.accent.teal": "Turcoaz",
+    "common.prefs.accent.amber": "Chihlimbar",
+    "common.prefs.accent.coral": "Coral",
+    "common.prefs.accent.rose": "Roz",
+    "common.prefs.accent.violet": "Violet",
+    "common.prefs.accent.slate": "Ardezie"
   }
 }

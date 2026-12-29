@@ -129,6 +129,24 @@
     "common.prefs.theme.warnings_title": "Upozornenia k témam",
     "common.dialog.external_link_copy": "Kopírovať odkaz",
     "common.dialog.external_link_copied": "Odkaz bol skopírovaný do schránky.",
-    "common.dialog.external_link_copy_failed": "Odkaz sa nepodarilo skopírovať."
+    "common.dialog.external_link_copy_failed": "Odkaz sa nepodarilo skopírovať.",
+    "common.prefs.accent.light": "Svetlý akcent",
+    "common.prefs.accent.dark": "Tmavý akcent",
+    "common.prefs.accent.default": "Predvolené pre motív",
+    "common.prefs.accent.active": "Aktívny",
+    "common.prefs.accent.custom_title": "Vybrať vlastný akcent",
+    "common.prefs.accent.light_custom": "Vlastný svetlý akcent",
+    "common.prefs.accent.dark_custom": "Vlastný tmavý akcent",
+    "common.prefs.accent.light_hex": "Hex kód svetlého akcentu",
+    "common.prefs.accent.dark_hex": "Hex kód tmavého akcentu",
+    "common.prefs.accent.low_contrast": "Nízky kontrast ({ratio}:1) voči pozadiu — môže byť horšie čitateľný.",
+    "common.prefs.accent.blue": "Modrá",
+    "common.prefs.accent.emerald": "Smaragdová",
+    "common.prefs.accent.teal": "Tyrkysová",
+    "common.prefs.accent.amber": "Jantárová",
+    "common.prefs.accent.coral": "Koralová",
+    "common.prefs.accent.rose": "Ružová",
+    "common.prefs.accent.violet": "Fialová",
+    "common.prefs.accent.slate": "Bridlicová"
   }
 }

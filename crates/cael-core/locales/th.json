@@ -123,6 +123,24 @@
     "common.prefs.theme.warnings_title": "คำเตือนธีม",
     "common.dialog.external_link_copy": "คัดลอกลิงก์",
     "common.dialog.external_link_copied": "คัดลอกลิงก์ไปยังคลิปบอร์ดแล้ว",
-    "common.dialog.external_link_copy_failed": "ไม่สามารถคัดลอกลิงก์ได้"
+    "common.dialog.external_link_copy_failed": "ไม่สามารถคัดลอกลิงก์ได้",
+    "common.prefs.accent.light": "สีเน้นโหมดสว่าง",
+    "common.prefs.accent.dark": "สีเน้นโหมดมืด",
+    "common.prefs.accent.default": "ค่าเริ่มต้นของธีม",
+    "common.prefs.accent.active": "ใช้งานอยู่",
+    "common.prefs.accent.custom_title": "เลือกสีเน้นที่กำหนดเอง",
+    "common.prefs.accent.light_custom": "สีเน้นโหมดสว่างแบบกำหนดเอง",
+    "common.prefs.accent.dark_custom": "สีเน้นโหมดมืดแบบกำหนดเอง",
+    "common.prefs.accent.light_hex": "รหัส hex สีเน้นโหมดสว่าง",
+    "common.prefs.accent.dark_hex": "รหัส hex สีเน้นโหมดมืด",
+    "common.prefs.accent.low_contrast": "คอนทราสต์ต่ำ ({ratio}:1) เทียบกับพื้นหลัง — อาจอ่านยาก",
+    "common.prefs.accent.blue": "น้ำเงิน",
+    "common.prefs.accent.emerald": "มรกต",
+    "common.prefs.accent.teal": "เขียวอมฟ้า",
+    "common.prefs.accent.amber": "อำพัน",
+    "common.prefs.accent.coral": "คอรัล",
+    "common.prefs.accent.rose": "ชมพูกุหลาบ",
+    "common.prefs.accent.violet": "ม่วง",
+    "common.prefs.accent.slate": "สเลต"
   }
 }

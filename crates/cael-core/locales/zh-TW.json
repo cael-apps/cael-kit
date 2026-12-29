@@ -123,6 +123,24 @@
     "common.prefs.theme.warnings_title": "主題警告",
     "common.dialog.external_link_copy": "複製連結",
     "common.dialog.external_link_copied": "連結已複製到剪貼簿。",
-    "common.dialog.external_link_copy_failed": "無法複製連結。"
+    "common.dialog.external_link_copy_failed": "無法複製連結。",
+    "common.prefs.accent.light": "淺色強調色",
+    "common.prefs.accent.dark": "深色強調色",
+    "common.prefs.accent.default": "主題預設",
+    "common.prefs.accent.active": "使用中",
+    "common.prefs.accent.custom_title": "選擇自訂強調色",
+    "common.prefs.accent.light_custom": "自訂淺色強調色",
+    "common.prefs.accent.dark_custom": "自訂深色強調色",
+    "common.prefs.accent.light_hex": "淺色強調色十六進位色碼",
+    "common.prefs.accent.dark_hex": "深色強調色十六進位色碼",
+    "common.prefs.accent.low_contrast": "與背景對比度過低（{ratio}:1）— 可能難以閱讀。",
+    "common.prefs.accent.blue": "藍色",
+    "common.prefs.accent.emerald": "翠綠",
+    "common.prefs.accent.teal": "青色",
+    "common.prefs.accent.amber": "琥珀",
+    "common.prefs.accent.coral": "珊瑚",
+    "common.prefs.accent.rose": "玫瑰",
+    "common.prefs.accent.violet": "紫羅蘭",
+    "common.prefs.accent.slate": "石板灰"
   }
 }

@@ -125,6 +125,24 @@
     "common.prefs.theme.warnings_title": "Témafigyelmeztetések",
     "common.dialog.external_link_copy": "Hivatkozás másolása",
     "common.dialog.external_link_copied": "Hivatkozás a vágólapra másolva.",
-    "common.dialog.external_link_copy_failed": "Nem sikerült másolni a hivatkozást."
+    "common.dialog.external_link_copy_failed": "Nem sikerült másolni a hivatkozást.",
+    "common.prefs.accent.light": "Világos kiemelés",
+    "common.prefs.accent.dark": "Sötét kiemelés",
+    "common.prefs.accent.default": "Téma alapértelmezett",
+    "common.prefs.accent.active": "Aktív",
+    "common.prefs.accent.custom_title": "Egyéni kiemelés választása",
+    "common.prefs.accent.light_custom": "Egyéni világos kiemelés",
+    "common.prefs.accent.dark_custom": "Egyéni sötét kiemelés",
+    "common.prefs.accent.light_hex": "Világos kiemelés hex kódja",
+    "common.prefs.accent.dark_hex": "Sötét kiemelés hex kódja",
+    "common.prefs.accent.low_contrast": "Alacsony kontraszt ({ratio}:1) a háttérhez képest — nehezen olvasható lehet.",
+    "common.prefs.accent.blue": "Kék",
+    "common.prefs.accent.emerald": "Smaragd",
+    "common.prefs.accent.teal": "Kékeszöld",
+    "common.prefs.accent.amber": "Borostyán",
+    "common.prefs.accent.coral": "Korall",
+    "common.prefs.accent.rose": "Rózsaszín",
+    "common.prefs.accent.violet": "Ibolya",
+    "common.prefs.accent.slate": "Palaszürke"
   }
 }

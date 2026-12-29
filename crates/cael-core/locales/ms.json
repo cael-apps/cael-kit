@@ -123,6 +123,24 @@
     "common.prefs.theme.warnings_title": "Amaran tema",
     "common.dialog.external_link_copy": "Salin Pautan",
     "common.dialog.external_link_copied": "Pautan disalin ke papan klip.",
-    "common.dialog.external_link_copy_failed": "Tidak dapat menyalin pautan."
+    "common.dialog.external_link_copy_failed": "Tidak dapat menyalin pautan.",
+    "common.prefs.accent.light": "Aksen Cerah",
+    "common.prefs.accent.dark": "Aksen Gelap",
+    "common.prefs.accent.default": "Lalai Tema",
+    "common.prefs.accent.active": "Aktif",
+    "common.prefs.accent.custom_title": "Pilih aksen tersuai",
+    "common.prefs.accent.light_custom": "Aksen cerah tersuai",
+    "common.prefs.accent.dark_custom": "Aksen gelap tersuai",
+    "common.prefs.accent.light_hex": "Kod hex aksen cerah",
+    "common.prefs.accent.dark_hex": "Kod hex aksen gelap",
+    "common.prefs.accent.low_contrast": "Kontras rendah ({ratio}:1) dengan latar belakang — mungkin sukar dibaca.",
+    "common.prefs.accent.blue": "Biru",
+    "common.prefs.accent.emerald": "Zamrud",
+    "common.prefs.accent.teal": "Teal",
+    "common.prefs.accent.amber": "Amber",
+    "common.prefs.accent.coral": "Karang",
+    "common.prefs.accent.rose": "Mawar",
+    "common.prefs.accent.violet": "Ungu",
+    "common.prefs.accent.slate": "Slat"
   }
 }

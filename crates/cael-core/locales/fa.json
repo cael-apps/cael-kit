@@ -125,6 +125,24 @@
     "common.prefs.theme.warnings_title": "هشدارهای پوسته",
     "common.dialog.external_link_copy": "کپی پیوند",
     "common.dialog.external_link_copied": "پیوند در کلیپ‌بورد کپی شد.",
-    "common.dialog.external_link_copy_failed": "کپی پیوند انجام نشد."
+    "common.dialog.external_link_copy_failed": "کپی پیوند انجام نشد.",
+    "common.prefs.accent.light": "رنگ تاکیدی روشن",
+    "common.prefs.accent.dark": "رنگ تاکیدی تیره",
+    "common.prefs.accent.default": "پیش‌فرض پوسته",
+    "common.prefs.accent.active": "فعال",
+    "common.prefs.accent.custom_title": "انتخاب رنگ تاکیدی سفارشی",
+    "common.prefs.accent.light_custom": "رنگ تاکیدی روشن سفارشی",
+    "common.prefs.accent.dark_custom": "رنگ تاکیدی تیره سفارشی",
+    "common.prefs.accent.light_hex": "کد hex رنگ تاکیدی روشن",
+    "common.prefs.accent.dark_hex": "کد hex رنگ تاکیدی تیره",
+    "common.prefs.accent.low_contrast": "کنتراست کم ({ratio}:1) با پس‌زمینه — ممکن است خواندن آن دشوار باشد.",
+    "common.prefs.accent.blue": "آبی",
+    "common.prefs.accent.emerald": "زمردی",
+    "common.prefs.accent.teal": "فیروزه‌ای",
+    "common.prefs.accent.amber": "کهربایی",
+    "common.prefs.accent.coral": "مرجانی",
+    "common.prefs.accent.rose": "رز",
+    "common.prefs.accent.violet": "بنفش",
+    "common.prefs.accent.slate": "سنگی"
   }
 }

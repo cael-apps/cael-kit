@@ -123,6 +123,24 @@
     "common.prefs.theme.warnings_title": "Cảnh báo chủ đề",
     "common.dialog.external_link_copy": "Sao chép liên kết",
     "common.dialog.external_link_copied": "Đã sao chép liên kết vào bảng nhớ tạm.",
-    "common.dialog.external_link_copy_failed": "Không thể sao chép liên kết."
+    "common.dialog.external_link_copy_failed": "Không thể sao chép liên kết.",
+    "common.prefs.accent.light": "Màu nhấn sáng",
+    "common.prefs.accent.dark": "Màu nhấn tối",
+    "common.prefs.accent.default": "Mặc định của giao diện",
+    "common.prefs.accent.active": "Đang dùng",
+    "common.prefs.accent.custom_title": "Chọn màu nhấn tùy chỉnh",
+    "common.prefs.accent.light_custom": "Màu nhấn sáng tùy chỉnh",
+    "common.prefs.accent.dark_custom": "Màu nhấn tối tùy chỉnh",
+    "common.prefs.accent.light_hex": "Mã hex màu nhấn sáng",
+    "common.prefs.accent.dark_hex": "Mã hex màu nhấn tối",
+    "common.prefs.accent.low_contrast": "Độ tương phản thấp ({ratio}:1) so với nền — có thể khó đọc.",
+    "common.prefs.accent.blue": "Xanh lam",
+    "common.prefs.accent.emerald": "Ngọc lục bảo",
+    "common.prefs.accent.teal": "Xanh mòng két",
+    "common.prefs.accent.amber": "Hổ phách",
+    "common.prefs.accent.coral": "San hô",
+    "common.prefs.accent.rose": "Hồng",
+    "common.prefs.accent.violet": "Tím",
+    "common.prefs.accent.slate": "Xám đá"
   }
 }

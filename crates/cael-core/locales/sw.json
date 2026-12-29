@@ -125,6 +125,24 @@
     "common.prefs.theme.warnings_title": "Maonyo ya mandhari",
     "common.dialog.external_link_copy": "Nakili kiungo",
     "common.dialog.external_link_copied": "Kiungo kimenakiliwa kwenye ubao wa kunakili.",
-    "common.dialog.external_link_copy_failed": "Imeshindwa kunakili kiungo."
+    "common.dialog.external_link_copy_failed": "Imeshindwa kunakili kiungo.",
+    "common.prefs.accent.light": "Lafudhi Angavu",
+    "common.prefs.accent.dark": "Lafudhi Nyeusi",
+    "common.prefs.accent.default": "Chaguo-msingi la Mandhari",
+    "common.prefs.accent.active": "Inatumika",
+    "common.prefs.accent.custom_title": "Chagua lafudhi maalum",
+    "common.prefs.accent.light_custom": "Lafudhi angavu maalum",
+    "common.prefs.accent.dark_custom": "Lafudhi nyeusi maalum",
+    "common.prefs.accent.light_hex": "Msimbo wa hex wa lafudhi angavu",
+    "common.prefs.accent.dark_hex": "Msimbo wa hex wa lafudhi nyeusi",
+    "common.prefs.accent.low_contrast": "Utofautishaji mdogo ({ratio}:1) na mandharinyuma — inaweza kuwa ngumu kusoma.",
+    "common.prefs.accent.blue": "Bluu",
+    "common.prefs.accent.emerald": "Zumaridi",
+    "common.prefs.accent.teal": "Kijani-bluu",
+    "common.prefs.accent.amber": "Kahawia-dhahabu",
+    "common.prefs.accent.coral": "Matumbawe",
+    "common.prefs.accent.rose": "Waridi",
+    "common.prefs.accent.violet": "Zambarau",
+    "common.prefs.accent.slate": "Slate"
   }
 }

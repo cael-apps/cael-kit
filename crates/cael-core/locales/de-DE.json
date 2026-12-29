@@ -125,6 +125,24 @@
     "common.prefs.theme.warnings_title": "Theme-Warnungen",
     "common.dialog.external_link_copy": "Link kopieren",
     "common.dialog.external_link_copied": "Link in die Zwischenablage kopiert.",
-    "common.dialog.external_link_copy_failed": "Link konnte nicht kopiert werden."
+    "common.dialog.external_link_copy_failed": "Link konnte nicht kopiert werden.",
+    "common.prefs.accent.light": "Heller Akzent",
+    "common.prefs.accent.dark": "Dunkler Akzent",
+    "common.prefs.accent.default": "Themenstandard",
+    "common.prefs.accent.active": "Aktiv",
+    "common.prefs.accent.custom_title": "Benutzerdefinierten Akzent wählen",
+    "common.prefs.accent.light_custom": "Benutzerdefinierter heller Akzent",
+    "common.prefs.accent.dark_custom": "Benutzerdefinierter dunkler Akzent",
+    "common.prefs.accent.light_hex": "Hex-Code für hellen Akzent",
+    "common.prefs.accent.dark_hex": "Hex-Code für dunklen Akzent",
+    "common.prefs.accent.low_contrast": "Niedriger Kontrast ({ratio}:1) zum Hintergrund — möglicherweise schwer lesbar.",
+    "common.prefs.accent.blue": "Blau",
+    "common.prefs.accent.emerald": "Smaragd",
+    "common.prefs.accent.teal": "Petrol",
+    "common.prefs.accent.amber": "Bernstein",
+    "common.prefs.accent.coral": "Koralle",
+    "common.prefs.accent.rose": "Rosa",
+    "common.prefs.accent.violet": "Violett",
+    "common.prefs.accent.slate": "Schiefer"
   }
 }

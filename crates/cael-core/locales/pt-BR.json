@@ -125,6 +125,24 @@
     "common.prefs.theme.warnings_title": "Avisos de tema",
     "common.dialog.external_link_copy": "Copiar link",
     "common.dialog.external_link_copied": "Link copiado para a área de transferência.",
-    "common.dialog.external_link_copy_failed": "Não foi possível copiar o link."
+    "common.dialog.external_link_copy_failed": "Não foi possível copiar o link.",
+    "common.prefs.accent.light": "Destaque claro",
+    "common.prefs.accent.dark": "Destaque escuro",
+    "common.prefs.accent.default": "Padrão do tema",
+    "common.prefs.accent.active": "Ativo",
+    "common.prefs.accent.custom_title": "Escolher um destaque personalizado",
+    "common.prefs.accent.light_custom": "Destaque claro personalizado",
+    "common.prefs.accent.dark_custom": "Destaque escuro personalizado",
+    "common.prefs.accent.light_hex": "Código hex do destaque claro",
+    "common.prefs.accent.dark_hex": "Código hex do destaque escuro",
+    "common.prefs.accent.low_contrast": "Baixo contraste ({ratio}:1) com o fundo — pode ser difícil de ler.",
+    "common.prefs.accent.blue": "Azul",
+    "common.prefs.accent.emerald": "Esmeralda",
+    "common.prefs.accent.teal": "Verde-azulado",
+    "common.prefs.accent.amber": "Âmbar",
+    "common.prefs.accent.coral": "Coral",
+    "common.prefs.accent.rose": "Rosa",
+    "common.prefs.accent.violet": "Violeta",
+    "common.prefs.accent.slate": "Ardósia"
   }
 }

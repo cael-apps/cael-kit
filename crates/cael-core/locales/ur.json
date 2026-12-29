@@ -125,6 +125,24 @@
     "common.prefs.theme.warnings_title": "تھیم تنبیہات",
     "common.dialog.external_link_copy": "ربط کاپی کریں",
     "common.dialog.external_link_copied": "ربط کلپ بورڈ میں کاپی ہو گیا۔",
-    "common.dialog.external_link_copy_failed": "ربط کاپی نہیں ہو سکا۔"
+    "common.dialog.external_link_copy_failed": "ربط کاپی نہیں ہو سکا۔",
+    "common.prefs.accent.light": "ہلکا نمایاں رنگ",
+    "common.prefs.accent.dark": "گہرا نمایاں رنگ",
+    "common.prefs.accent.default": "تھیم کی طے شدہ ترتیب",
+    "common.prefs.accent.active": "فعال",
+    "common.prefs.accent.custom_title": "اپنی مرضی کا نمایاں رنگ منتخب کریں",
+    "common.prefs.accent.light_custom": "اپنی مرضی کا ہلکا نمایاں رنگ",
+    "common.prefs.accent.dark_custom": "اپنی مرضی کا گہرا نمایاں رنگ",
+    "common.prefs.accent.light_hex": "ہلکے نمایاں رنگ کا hex کوڈ",
+    "common.prefs.accent.dark_hex": "گہرے نمایاں رنگ کا hex کوڈ",
+    "common.prefs.accent.low_contrast": "پس منظر کے ساتھ کم تضاد ({ratio}:1) — پڑھنا مشکل ہو سکتا ہے۔",
+    "common.prefs.accent.blue": "نیلا",
+    "common.prefs.accent.emerald": "زمردی",
+    "common.prefs.accent.teal": "نیلگوں سبز",
+    "common.prefs.accent.amber": "عنبری",
+    "common.prefs.accent.coral": "مرجانی",
+    "common.prefs.accent.rose": "گلابی",
+    "common.prefs.accent.violet": "جامنی",
+    "common.prefs.accent.slate": "سلیٹ"
   }
 }

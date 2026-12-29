@@ -125,6 +125,24 @@
     "common.prefs.theme.warnings_title": "தீம் எச்சரிக்கைகள்",
     "common.dialog.external_link_copy": "இணைப்பை நகலெடு",
     "common.dialog.external_link_copied": "இணைப்பு கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது.",
-    "common.dialog.external_link_copy_failed": "இணைப்பை நகலெடுக்க முடியவில்லை."
+    "common.dialog.external_link_copy_failed": "இணைப்பை நகலெடுக்க முடியவில்லை.",
+    "common.prefs.accent.light": "ஒளி உச்சரிப்பு",
+    "common.prefs.accent.dark": "இருள் உச்சரிப்பு",
+    "common.prefs.accent.default": "தீம் இயல்புநிலை",
+    "common.prefs.accent.active": "செயலில்",
+    "common.prefs.accent.custom_title": "தனிப்பயன் உச்சரிப்பைத் தேர்ந்தெடுக்கவும்",
+    "common.prefs.accent.light_custom": "தனிப்பயன் ஒளி உச்சரிப்பு",
+    "common.prefs.accent.dark_custom": "தனிப்பயன் இருள் உச்சரிப்பு",
+    "common.prefs.accent.light_hex": "ஒளி உச்சரிப்பு hex குறியீடு",
+    "common.prefs.accent.dark_hex": "இருள் உச்சரிப்பு hex குறியீடு",
+    "common.prefs.accent.low_contrast": "பின்னணியுடன் குறைந்த மாறுபாடு ({ratio}:1) — படிப்பது கடினமாக இருக்கலாம்.",
+    "common.prefs.accent.blue": "நீலம்",
+    "common.prefs.accent.emerald": "மரகதம்",
+    "common.prefs.accent.teal": "டீல்",
+    "common.prefs.accent.amber": "ஆம்பர்",
+    "common.prefs.accent.coral": "பவளம்",
+    "common.prefs.accent.rose": "ரோஜா",
+    "common.prefs.accent.violet": "ஊதா",
+    "common.prefs.accent.slate": "ஸ்லேட்"
   }
 }

@@ -133,6 +133,24 @@
     "common.prefs.theme.warnings_title": "تحذيرات السمات",
     "common.dialog.external_link_copy": "نسخ الرابط",
     "common.dialog.external_link_copied": "تم نسخ الرابط إلى الحافظة.",
-    "common.dialog.external_link_copy_failed": "تعذر نسخ الرابط."
+    "common.dialog.external_link_copy_failed": "تعذر نسخ الرابط.",
+    "common.prefs.accent.light": "لون التمييز الفاتح",
+    "common.prefs.accent.dark": "لون التمييز الداكن",
+    "common.prefs.accent.default": "افتراضي السمة",
+    "common.prefs.accent.active": "نشط",
+    "common.prefs.accent.custom_title": "اختر لون تمييز مخصصًا",
+    "common.prefs.accent.light_custom": "لون تمييز فاتح مخصص",
+    "common.prefs.accent.dark_custom": "لون تمييز داكن مخصص",
+    "common.prefs.accent.light_hex": "رمز hex للون التمييز الفاتح",
+    "common.prefs.accent.dark_hex": "رمز hex للون التمييز الداكن",
+    "common.prefs.accent.low_contrast": "تباين منخفض ({ratio}:1) مع الخلفية — قد يصعب قراءته.",
+    "common.prefs.accent.blue": "أزرق",
+    "common.prefs.accent.emerald": "زمردي",
+    "common.prefs.accent.teal": "أزرق مخضر",
+    "common.prefs.accent.amber": "كهرماني",
+    "common.prefs.accent.coral": "مرجاني",
+    "common.prefs.accent.rose": "وردي",
+    "common.prefs.accent.violet": "بنفسجي",
+    "common.prefs.accent.slate": "أردوازي"
   }
 }

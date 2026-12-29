@@ -129,6 +129,24 @@
     "common.prefs.theme.warnings_title": "Opozorila tem",
     "common.dialog.external_link_copy": "Kopiraj povezavo",
     "common.dialog.external_link_copied": "Povezava je kopirana v odložišče.",
-    "common.dialog.external_link_copy_failed": "Povezave ni bilo mogoče kopirati."
+    "common.dialog.external_link_copy_failed": "Povezave ni bilo mogoče kopirati.",
+    "common.prefs.accent.light": "Svetel poudarek",
+    "common.prefs.accent.dark": "Temen poudarek",
+    "common.prefs.accent.default": "Privzeto za temo",
+    "common.prefs.accent.active": "Aktivno",
+    "common.prefs.accent.custom_title": "Izberi barvo poudarka po meri",
+    "common.prefs.accent.light_custom": "Svetel poudarek po meri",
+    "common.prefs.accent.dark_custom": "Temen poudarek po meri",
+    "common.prefs.accent.light_hex": "Šestnajstiška koda svetlega poudarka",
+    "common.prefs.accent.dark_hex": "Šestnajstiška koda temnega poudarka",
+    "common.prefs.accent.low_contrast": "Nizek kontrast ({ratio}:1) glede na ozadje — morda težko berljivo.",
+    "common.prefs.accent.blue": "Modra",
+    "common.prefs.accent.emerald": "Smaragdna",
+    "common.prefs.accent.teal": "Modrozelena",
+    "common.prefs.accent.amber": "Jantarna",
+    "common.prefs.accent.coral": "Koralna",
+    "common.prefs.accent.rose": "Rožnata",
+    "common.prefs.accent.violet": "Vijolična",
+    "common.prefs.accent.slate": "Skrilavec"
   }
 }

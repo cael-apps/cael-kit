@@ -127,6 +127,24 @@
     "common.prefs.theme.warnings_title": "Упозорења тема",
     "common.dialog.external_link_copy": "Копирај везу",
     "common.dialog.external_link_copied": "Веза је копирана у привремену меморију.",
-    "common.dialog.external_link_copy_failed": "Није могуће копирати везу."
+    "common.dialog.external_link_copy_failed": "Није могуће копирати везу.",
+    "common.prefs.accent.light": "Светли акценат",
+    "common.prefs.accent.dark": "Тамни акценат",
+    "common.prefs.accent.default": "Подразумевано за тему",
+    "common.prefs.accent.active": "Активно",
+    "common.prefs.accent.custom_title": "Изабери прилагођени акценат",
+    "common.prefs.accent.light_custom": "Прилагођени светли акценат",
+    "common.prefs.accent.dark_custom": "Прилагођени тамни акценат",
+    "common.prefs.accent.light_hex": "Hex код светлог акцента",
+    "common.prefs.accent.dark_hex": "Hex код тамног акцента",
+    "common.prefs.accent.low_contrast": "Низак контраст ({ratio}:1) у односу на позадину — може бити тешко за читање.",
+    "common.prefs.accent.blue": "Плава",
+    "common.prefs.accent.emerald": "Смарагдна",
+    "common.prefs.accent.teal": "Тиркизна",
+    "common.prefs.accent.amber": "Ћилибарна",
+    "common.prefs.accent.coral": "Корална",
+    "common.prefs.accent.rose": "Ружичаста",
+    "common.prefs.accent.violet": "Љубичаста",
+    "common.prefs.accent.slate": "Шкриљац"
   }
 }

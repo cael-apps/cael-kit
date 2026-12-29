@@ -123,6 +123,24 @@
     "common.prefs.theme.warnings_title": "テーマの警告",
     "common.dialog.external_link_copy": "リンクをコピー",
     "common.dialog.external_link_copied": "リンクをクリップボードにコピーしました。",
-    "common.dialog.external_link_copy_failed": "リンクをコピーできませんでした。"
+    "common.dialog.external_link_copy_failed": "リンクをコピーできませんでした。",
+    "common.prefs.accent.light": "ライトのアクセント",
+    "common.prefs.accent.dark": "ダークのアクセント",
+    "common.prefs.accent.default": "テーマの既定",
+    "common.prefs.accent.active": "有効",
+    "common.prefs.accent.custom_title": "カスタムのアクセントを選択",
+    "common.prefs.accent.light_custom": "カスタムのライトアクセント",
+    "common.prefs.accent.dark_custom": "カスタムのダークアクセント",
+    "common.prefs.accent.light_hex": "ライトアクセントの16進コード",
+    "common.prefs.accent.dark_hex": "ダークアクセントの16進コード",
+    "common.prefs.accent.low_contrast": "背景とのコントラストが低いです ({ratio}:1) — 読みにくい可能性があります。",
+    "common.prefs.accent.blue": "ブルー",
+    "common.prefs.accent.emerald": "エメラルド",
+    "common.prefs.accent.teal": "ティール",
+    "common.prefs.accent.amber": "アンバー",
+    "common.prefs.accent.coral": "コーラル",
+    "common.prefs.accent.rose": "ローズ",
+    "common.prefs.accent.violet": "バイオレット",
+    "common.prefs.accent.slate": "スレート"
   }
 }

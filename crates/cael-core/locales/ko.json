@@ -123,6 +123,24 @@
     "common.prefs.theme.warnings_title": "테마 경고",
     "common.dialog.external_link_copy": "링크 복사",
     "common.dialog.external_link_copied": "링크가 클립보드에 복사되었습니다.",
-    "common.dialog.external_link_copy_failed": "링크를 복사할 수 없습니다."
+    "common.dialog.external_link_copy_failed": "링크를 복사할 수 없습니다.",
+    "common.prefs.accent.light": "라이트 강조색",
+    "common.prefs.accent.dark": "다크 강조색",
+    "common.prefs.accent.default": "테마 기본값",
+    "common.prefs.accent.active": "사용 중",
+    "common.prefs.accent.custom_title": "사용자 지정 강조색 선택",
+    "common.prefs.accent.light_custom": "사용자 지정 라이트 강조색",
+    "common.prefs.accent.dark_custom": "사용자 지정 다크 강조색",
+    "common.prefs.accent.light_hex": "라이트 강조색 16진 코드",
+    "common.prefs.accent.dark_hex": "다크 강조색 16진 코드",
+    "common.prefs.accent.low_contrast": "배경과의 대비가 낮습니다 ({ratio}:1) — 읽기 어려울 수 있습니다.",
+    "common.prefs.accent.blue": "파랑",
+    "common.prefs.accent.emerald": "에메랄드",
+    "common.prefs.accent.teal": "청록",
+    "common.prefs.accent.amber": "호박색",
+    "common.prefs.accent.coral": "산호색",
+    "common.prefs.accent.rose": "장미",
+    "common.prefs.accent.violet": "보라",
+    "common.prefs.accent.slate": "슬레이트"
   }
 }

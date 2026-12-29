@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-28
+
+### Added
+- **Standardized Light & Dark Accent Colors (`cael-core`, `cael-ui`):**
+  - Added `ACCENT_VALUE_DEFAULT`, `ACCENT_PRESETS` (8 WCAG 2.1 AA–tuned presets: `blue`, `emerald`, `teal`, `amber`, `coral`, `rose`, `violet`, `slate`), `AccentPreset`, `ResolvedAccent`, `sanitize_accent_pref`, `relative_luminance`, `contrast_ratio`, `best_foreground_hex`, `resolve_accent_override`, `render_accent_override_css`, and `render_theme_style_payload` to `cael_core::themes`.
+  - Added `ACCENT_PRESETS`, `normalizeAccentValue`, `resolveAccentHex`, `renderAccentOverrideCss`, `setAccentPreviewCss`, `clearAccentPreviewCss`, and `buildAccentPrefsSection` (supporting both live `onChange` and `controlled` draft modes with `getValues()`) to `window.CaelUI`, plus zero-hardcoded-hex `.accent-*` styles in `chrome.css` with High Contrast and Forced Colors support.
+  - Added 18 `common.prefs.accent.*` keys across all 59 full base locales (with sparse regional deltas inheriting cleanly).
+
 ## [0.8.0] - 2026-12-28
 
 ### Changed

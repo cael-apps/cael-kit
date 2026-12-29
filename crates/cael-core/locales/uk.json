@@ -129,6 +129,24 @@
     "common.prefs.theme.warnings_title": "Попередження тем",
     "common.dialog.external_link_copy": "Копіювати посилання",
     "common.dialog.external_link_copied": "Посилання скопійовано в буфер обміну.",
-    "common.dialog.external_link_copy_failed": "Не вдалося скопіювати посилання."
+    "common.dialog.external_link_copy_failed": "Не вдалося скопіювати посилання.",
+    "common.prefs.accent.light": "Світлий акцент",
+    "common.prefs.accent.dark": "Темний акцент",
+    "common.prefs.accent.default": "Типово для теми",
+    "common.prefs.accent.active": "Активний",
+    "common.prefs.accent.custom_title": "Вибрати власний акцент",
+    "common.prefs.accent.light_custom": "Власний світлий акцент",
+    "common.prefs.accent.dark_custom": "Власний темний акцент",
+    "common.prefs.accent.light_hex": "Hex-код світлого акценту",
+    "common.prefs.accent.dark_hex": "Hex-код темного акценту",
+    "common.prefs.accent.low_contrast": "Низький контраст ({ratio}:1) із фоном — може бути важко читати.",
+    "common.prefs.accent.blue": "Синій",
+    "common.prefs.accent.emerald": "Смарагдовий",
+    "common.prefs.accent.teal": "Бірюзовий",
+    "common.prefs.accent.amber": "Бурштиновий",
+    "common.prefs.accent.coral": "Кораловий",
+    "common.prefs.accent.rose": "Рожевий",
+    "common.prefs.accent.violet": "Фіолетовий",
+    "common.prefs.accent.slate": "Сланцевий"
   }
 }

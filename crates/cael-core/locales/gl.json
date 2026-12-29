@@ -125,6 +125,24 @@
     "common.prefs.theme.warnings_title": "Avisos de temas",
     "common.dialog.external_link_copy": "Copiar ligazón",
     "common.dialog.external_link_copied": "Ligazón copiada ao portapapeis.",
-    "common.dialog.external_link_copy_failed": "Non se puido copiar a ligazón."
+    "common.dialog.external_link_copy_failed": "Non se puido copiar a ligazón.",
+    "common.prefs.accent.light": "Acento claro",
+    "common.prefs.accent.dark": "Acento escuro",
+    "common.prefs.accent.default": "Predeterminado do tema",
+    "common.prefs.accent.active": "Activo",
+    "common.prefs.accent.custom_title": "Escoller un acento personalizado",
+    "common.prefs.accent.light_custom": "Acento claro personalizado",
+    "common.prefs.accent.dark_custom": "Acento escuro personalizado",
+    "common.prefs.accent.light_hex": "Código hex do acento claro",
+    "common.prefs.accent.dark_hex": "Código hex do acento escuro",
+    "common.prefs.accent.low_contrast": "Contraste baixo ({ratio}:1) co fondo — pode resultar difícil de ler.",
+    "common.prefs.accent.blue": "Azul",
+    "common.prefs.accent.emerald": "Esmeralda",
+    "common.prefs.accent.teal": "Verde azulado",
+    "common.prefs.accent.amber": "Ámbar",
+    "common.prefs.accent.coral": "Coral",
+    "common.prefs.accent.rose": "Rosa",
+    "common.prefs.accent.violet": "Violeta",
+    "common.prefs.accent.slate": "Lousa"
   }
 }
