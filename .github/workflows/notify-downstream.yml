@@ -37,7 +37,7 @@ jobs:
               );
               return;
             }
-            const repos = ['caelbit', 'caelcsv', 'caeldir', 'caeljson', 'caelmark'];
+            const repos = ['caelbit', 'caelcsv', 'caeldir', 'caeljson', 'caelmark', 'caelrename'];
             const errors = [];
             for (const repo of repos) {
               const res = await fetch(
