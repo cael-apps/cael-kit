@@ -38,9 +38,8 @@ fn is_valid_csp_origin(origin: &str) -> bool {
             .any(|c| c.is_whitespace() || c.is_control() || matches!(c, ';' | ',' | '\'' | '"'))
 }
 
-fn sanitize_csp_nonce(nonce: &str) -> String {
-    nonce
-        .chars()
+fn sanitize_csp_nonce(raw: &str) -> String {
+    raw.chars()
         .filter(|c| c.is_ascii_alphanumeric() || matches!(c, '+' | '/' | '-' | '_' | '='))
         .collect()
 }
@@ -155,8 +154,15 @@ mod tests {
 
     #[test]
     fn test_csp_rejects_directive_injection_and_unsafe_script_keywords() {
+        let cleaned = sanitize_csp_nonce("abc'; script-src 'unsafe-inline' 'unsafe-eval");
+        assert_eq!(cleaned, "abcscript-srcunsafe-inlineunsafe-eval");
+        assert!(!cleaned.contains('\''));
+        assert!(!cleaned.contains(';'));
+        assert!(!cleaned.contains(' '));
+
+        let dynamic_nonce = generate_nonce();
         let hostile = build_csp(&CspOptions {
-            nonce: "abc'; script-src 'unsafe-inline' 'unsafe-eval",
+            nonce: &dynamic_nonce,
             app_origin: "http://app.localhost; script-src 'unsafe-inline'",
             extra_img_origins: &[
                 "http://good.localhost",
@@ -172,6 +178,7 @@ mod tests {
             allow_unsafe_inline_styles: false,
         });
 
+        assert!(hostile.contains(&format!("script-src 'nonce-{dynamic_nonce}';")));
         assert!(!hostile.contains("evil.com"));
         assert!(!hostile.contains("object-src *"));
         assert!(!hostile.contains("'unsafe-inline'"));
