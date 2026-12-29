@@ -1,0 +1,70 @@
+name: Notify Downstream Repos
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "cael-kit release tag to dispatch (defaults to ref name)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch cael-kit-release to downstream apps
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          CAEL_KIT_SYNC_TOKEN: ${{ secrets.CAEL_KIT_SYNC_TOKEN }}
+          TAG_NAME: ${{ inputs.tag || github.ref_name }}
+        with:
+          script: |
+            const tag = (process.env.TAG_NAME || '').trim();
+            if (!/^v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?$/.test(tag)) {
+              core.setFailed(`Invalid cael-kit tag: ${tag}`);
+              return;
+            }
+            const token = process.env.CAEL_KIT_SYNC_TOKEN || '';
+            if (!token) {
+              core.warning(
+                `CAEL_KIT_SYNC_TOKEN secret is not configured; skipping downstream dispatch for ${tag}.`
+              );
+              return;
+            }
+            const repos = ['caelbit', 'caelcsv', 'caeldir', 'caeljson', 'caelmark'];
+            const errors = [];
+            for (const repo of repos) {
+              const res = await fetch(
+                `https://api.github.com/repos/cael-apps/${repo}/dispatches`,
+                {
+                  method: 'POST',
+                  headers: {
+                    Authorization: `Bearer ${token}`,
+                    Accept: 'application/vnd.github+json',
+                    'Content-Type': 'application/json',
+                    'X-GitHub-Api-Version': '2022-11-28',
+                    'User-Agent': 'cael-kit-notify-downstream',
+                  },
+                  body: JSON.stringify({
+                    event_type: 'cael-kit-release',
+                    client_payload: { tag },
+                  }),
+                }
+              );
+              if (res.ok) {
+                core.info(`Dispatched cael-kit-release (${tag}) to cael-apps/${repo}`);
+              } else {
+                const msg = `Failed to dispatch to cael-apps/${repo}: HTTP ${res.status}`;
+                core.error(msg);
+                errors.push(msg);
+              }
+            }
+            if (errors.length > 0) {
+              core.setFailed(errors.join('; '));
+            }

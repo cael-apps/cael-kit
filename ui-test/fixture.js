@@ -125,6 +125,36 @@
       },
       onCommands: openPalette,
       onAbout: openAbout,
+      standardActions: {
+        reload: {
+          id: "btn-reload",
+          title: "Reload",
+          ariaLabel: "Reload",
+          label: "SHOULD_STRIP",
+          onClick: () => {},
+        },
+        sidebar: {
+          id: "btn-sidebar",
+          title: "Sidebar",
+          ariaLabel: "Sidebar",
+          onClick: () => {},
+        },
+        find: {
+          id: "btn-find",
+          title: "Find",
+          ariaLabel: "Find",
+          onClick: () => {},
+        },
+      },
+      secondaryActions: [
+        {
+          id: "btn-up",
+          icon: "up",
+          title: "Up",
+          ariaLabel: "Up",
+          onClick: () => {},
+        },
+      ],
       zoom: {
         percent: state.zoomPercent,
         onIn: () => {

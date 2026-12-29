@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-29
+
+### Added
+- **Structured Toolbar Slots (`cael-ui`):** Added `standardActions` (`reload`, `sidebar`, `find`, enforced icon-only with canonical icons and auto `.tb-sep`) and `secondaryActions` (auto `.tb-sep`, icon-only by default unless `allowLabel: true`) to `CaelUI.renderStandardToolbar`, plus `activeMenuKind` / `onToggleMenu` / `onCloseMenu` hooks for apps managing custom popovers.
+- **Toolbar Conformance Helper (`scripts/ci/cael_ui_conformance.py`):** Added `assert_standard_toolbar()` to verify left/right groups, `Commands` and `About`, icon-only standard actions in canonical order, secondary action divider placement, absent toolbar `#btn-save`, trailing `.zoom-group` → `#btn-theme` → `#btn-pin`, and `#btn-theme` centering and width stability across theme cycles.
+- **Downstream Sync Dispatch (`.github/workflows/notify-downstream.yml`):** Added release-tag fan-out dispatching `cael-kit-release` to downstream CaelApps repositories when `CAEL_KIT_SYNC_TOKEN` is configured.
+
+### Changed
+- **Stable Theme & Zoom Controls (`cael-ui/assets/chrome.css`):** Standardized `#btn-theme` to `min-width: 84px; padding: 0 8px; justify-content: center;` and `#btn-zoom-reset` to `min-width: 44px; font-variant-numeric: tabular-nums; font-size: 12px;`.
+
 ## [0.9.0] - 2026-12-28
 
 ### Added

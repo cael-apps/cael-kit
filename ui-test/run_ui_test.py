@@ -83,6 +83,15 @@ def main() -> int:
                 assert "Atkinson Hyperlegible Next" in content_font, content_font
                 conf.assert_no_raw_i18n_leaks(page)
 
+                sess.step("standard toolbar slots, icon-only enforcement, and stable theme button")
+                conf.assert_standard_toolbar(
+                    page,
+                    expect_standard_actions=True,
+                    expect_secondary_ids=["btn-up"],
+                    expect_zoom=True,
+                    expect_save_absent=True,
+                )
+
                 sess.step("toolbar menu popover navigation and roving-tabindex tabs")
                 page.click("#btn-menu-file")
                 assert page.locator("#popover-root .cael-menu-popover").is_visible()

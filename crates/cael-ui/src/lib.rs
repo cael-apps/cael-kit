@@ -465,6 +465,23 @@ mod tests {
     }
 
     #[test]
+    fn test_chrome_css_stabilizes_theme_and_zoom_buttons() {
+        assert!(CHROME_CSS.contains("#btn-theme"));
+        assert!(CHROME_CSS.contains("min-width: 84px"));
+        assert!(CHROME_CSS.contains("justify-content: center"));
+        assert!(CHROME_CSS.contains("#btn-zoom-reset"));
+        assert!(CHROME_CSS.contains("min-width: 44px"));
+        assert!(CHROME_CSS.contains("tabular-nums"));
+    }
+
+    #[test]
+    fn test_chrome_js_supports_structured_toolbar_slots() {
+        assert!(CHROME_JS.contains("standardActions"));
+        assert!(CHROME_JS.contains("secondaryActions"));
+        assert!(CHROME_JS.contains("caelSlot"));
+    }
+
+    #[test]
     fn test_chrome_css_zero_hardcoded_hex_colors() {
         // Strip CSS /* ... */ comments, then verify no hex color (#RGB..#RRGGBBAA)
         // appears inside any declaration block `{ ... }`.
