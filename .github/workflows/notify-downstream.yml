@@ -18,11 +18,36 @@ jobs:
   dispatch:
     runs-on: ubuntu-latest
     steps:
-      - name: Dispatch cael-kit-release to downstream apps
+      - name: Check GitHub App secrets
+        id: check-creds
+        env:
+          APP_CLIENT_ID: ${{ secrets.CAEL_KIT_SYNC_APP_CLIENT_ID }}
+          APP_PRIVATE_KEY: ${{ secrets.CAEL_KIT_SYNC_APP_PRIVATE_KEY }}
+        run: |
+          if [ -n "$APP_CLIENT_ID" ] && [ -n "$APP_PRIVATE_KEY" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::CAEL_KIT_SYNC_APP_CLIENT_ID / CAEL_KIT_SYNC_APP_PRIVATE_KEY org secrets are not configured; skipping downstream dispatch."
+          fi
+
+      - name: Create GitHub App installation token
+        id: app-token
+        if: steps.check-creds.outputs.configured == 'true'
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ secrets.CAEL_KIT_SYNC_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CAEL_KIT_SYNC_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          permission-contents: write
+
+      - name: Discover and dispatch cael-kit-release to downstream apps
+        if: steps.check-creds.outputs.configured == 'true'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
-          CAEL_KIT_SYNC_TOKEN: ${{ secrets.CAEL_KIT_SYNC_TOKEN }}
+          APP_TOKEN: ${{ steps.app-token.outputs.token }}
           TAG_NAME: ${{ inputs.tag || github.ref_name }}
+          ORG_NAME: ${{ github.repository_owner }}
         with:
           script: |
             const tag = (process.env.TAG_NAME || '').trim();
@@ -30,41 +55,82 @@ jobs:
               core.setFailed(`Invalid cael-kit tag: ${tag}`);
               return;
             }
-            const token = process.env.CAEL_KIT_SYNC_TOKEN || '';
-            if (!token) {
-              core.warning(
-                `CAEL_KIT_SYNC_TOKEN secret is not configured; skipping downstream dispatch for ${tag}.`
-              );
-              return;
-            }
-            const repos = ['caelbit', 'caelcsv', 'caeldir', 'caeljson', 'caelmark', 'caelrename'];
-            const errors = [];
-            for (const repo of repos) {
+            const token = process.env.APP_TOKEN || '';
+            const org = (process.env.ORG_NAME || '').trim();
+            const headers = {
+              Authorization: `Bearer ${token}`,
+              Accept: 'application/vnd.github+json',
+              'X-GitHub-Api-Version': '2022-11-28',
+              'User-Agent': 'cael-kit-notify-downstream',
+            };
+
+            const repos = [];
+            for (let page = 1; page <= 20; page += 1) {
               const res = await fetch(
-                `https://api.github.com/repos/cael-apps/${repo}/dispatches`,
+                `https://api.github.com/installation/repositories?per_page=100&page=${page}`,
+                { headers }
+              );
+              if (!res.ok) {
+                core.setFailed(`Failed to list installation repositories (page ${page}): HTTP ${res.status}`);
+                return;
+              }
+              const data = await res.json();
+              const batch = Array.isArray(data.repositories) ? data.repositories : [];
+              repos.push(...batch);
+              if (batch.length < 100) break;
+            }
+
+            const candidates = repos
+              .filter(
+                (r) =>
+                  r &&
+                  r.owner?.login === org &&
+                  !r.archived &&
+                  r.name !== '.github' &&
+                  r.name !== 'cael-kit'
+              )
+              .sort((a, b) => a.name.localeCompare(b.name));
+
+            let dispatched = 0;
+            const errors = [];
+            for (const repo of candidates) {
+              const wfRes = await fetch(
+                `https://api.github.com/repos/${org}/${repo.name}/contents/.github/workflows/sync-cael-kit.yml`,
+                { method: 'HEAD', headers }
+              );
+              if (wfRes.status === 404) {
+                core.info(`Skipping ${org}/${repo.name} (no sync-cael-kit.yml)`);
+                continue;
+              }
+              if (wfRes.status !== 200) {
+                const msg = `Failed to inspect ${org}/${repo.name}: HTTP ${wfRes.status}`;
+                core.error(msg);
+                errors.push(msg);
+                continue;
+              }
+
+              const dispatchRes = await fetch(
+                `https://api.github.com/repos/${org}/${repo.name}/dispatches`,
                 {
                   method: 'POST',
-                  headers: {
-                    Authorization: `Bearer ${token}`,
-                    Accept: 'application/vnd.github+json',
-                    'Content-Type': 'application/json',
-                    'X-GitHub-Api-Version': '2022-11-28',
-                    'User-Agent': 'cael-kit-notify-downstream',
-                  },
+                  headers: { ...headers, 'Content-Type': 'application/json' },
                   body: JSON.stringify({
                     event_type: 'cael-kit-release',
                     client_payload: { tag },
                   }),
                 }
               );
-              if (res.ok) {
-                core.info(`Dispatched cael-kit-release (${tag}) to cael-apps/${repo}`);
+              if (dispatchRes.ok) {
+                dispatched += 1;
+                core.info(`Dispatched cael-kit-release (${tag}) to ${org}/${repo.name}`);
               } else {
-                const msg = `Failed to dispatch to cael-apps/${repo}: HTTP ${res.status}`;
+                const msg = `Failed to dispatch to ${org}/${repo.name}: HTTP ${dispatchRes.status}`;
                 core.error(msg);
                 errors.push(msg);
               }
             }
+
+            core.info(`Dispatched ${tag} to ${dispatched} downstream repo(s).`);
             if (errors.length > 0) {
               core.setFailed(errors.join('; '));
             }
