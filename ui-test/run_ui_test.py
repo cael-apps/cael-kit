@@ -301,6 +301,63 @@ def main() -> int:
                     press_escape_to_close=True,
                 )
 
+                sess.step("createVirtualGrid handles 1,000,000 rows with constant DOM pool")
+                vgrid_info = page.evaluate("""() => {
+                    const api = window.__FIXTURE.mountVirtualGrid(1_000_000);
+                    const poolTop = api.getPoolSize();
+                    const rTop = api.getVisibleRange();
+                    const spacerPx = parseFloat(getComputedStyle(document.querySelector('.cael-vgrid-spacer')).height);
+                    const scrollEl = document.querySelector('.cael-vgrid-scroll');
+                    scrollEl.scrollTop = scrollEl.scrollHeight;
+                    api.refresh();
+                    const rBot = api.getVisibleRange();
+                    const poolBot = api.getPoolSize();
+                    api.selectRow(999_999, true);
+                    const rowCountDom = document.querySelectorAll('.cael-vgrid-row').length;
+                    const selRow = document.querySelector('.cael-vgrid-row.is-selected');
+                    const selAttr = selRow?.getAttribute('data-row-index');
+                    const sr = scrollEl.getBoundingClientRect();
+                    const rr = selRow?.getBoundingClientRect();
+                    const intersectsBottom = Boolean(
+                        rr && rr.height > 0 && rr.bottom > sr.top && rr.top < sr.bottom
+                    );
+                    const sortBtn = document.querySelector('.cael-vgrid-colhead.is-sortable');
+                    const sortBefore = sortBtn?.getAttribute('aria-sort');
+                    sortBtn?.click();
+                    const sortAfter = sortBtn?.getAttribute('aria-sort');
+                    const sortState = window.__FIXTURE.state.lastVgridSort;
+                    scrollEl.focus();
+                    return {
+                        poolTop,
+                        poolBot,
+                        rTop,
+                        rBot,
+                        spacerPx,
+                        rowCountDom,
+                        selAttr,
+                        intersectsBottom,
+                        sortBefore,
+                        sortAfter,
+                        sortState,
+                        selected: window.__FIXTURE.state.lastVgridSelected,
+                    };
+                }""")
+                assert vgrid_info["spacerPx"] <= 8_000_000, vgrid_info
+                assert vgrid_info["poolTop"] < 60 and vgrid_info["poolBot"] < 60, vgrid_info
+                assert vgrid_info["rowCountDom"] < 60, vgrid_info
+                assert vgrid_info["rTop"]["start"] == 0, vgrid_info
+                assert vgrid_info["rBot"]["end"] == 999_999, vgrid_info
+                assert vgrid_info["selAttr"] == "999999" and vgrid_info["selected"] == 999_999, vgrid_info
+                assert vgrid_info["intersectsBottom"], vgrid_info
+                assert vgrid_info["sortBefore"] == "ascending" and vgrid_info["sortAfter"] == "descending", vgrid_info
+                assert vgrid_info["sortState"] == {"col": "idx", "asc": False}, vgrid_info
+                page.keyboard.press("Home")
+                sess.wait_js(
+                    page,
+                    "() => document.querySelector('.cael-vgrid-row.is-selected')?.getAttribute('data-row-index') === '0'",
+                )
+                page.evaluate("() => window.__VGRID && window.__VGRID.destroy()")
+
                 conf.assert_no_raw_i18n_leaks(page)
                 conf.assert_no_bidi_override_leaks(page)
                 conf.assert_zero_errors(sess, page)

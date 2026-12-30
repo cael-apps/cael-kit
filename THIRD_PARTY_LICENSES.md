@@ -21,6 +21,13 @@
 | `getrandom` | MIT OR Apache-2.0 | OS CSPRNG for CSP nonces and temp file names |
 | `base64` | MIT OR Apache-2.0 | CSP nonce encoding |
 | `percent-encoding` | MIT OR Apache-2.0 | Safe URL path encoding on Unix |
+| `regex` *(optional, `redactor`)* | MIT OR Apache-2.0 | Linear-time secret and PII redaction |
+| `zeroize` *(optional, `secrets`)* | MIT OR Apache-2.0 | Memory zeroization for sensitive keys and buffers |
+| `subtle` *(optional, `secrets`)* | BSD-3-Clause | Constant-time clipboard digest comparison |
+| `sha2` *(optional, `secrets`)* | MIT OR Apache-2.0 | SHA-256 hashing for clipboard ownership checks |
+| `chacha20poly1305` *(optional, `secrets`)* | MIT OR Apache-2.0 | XChaCha20-Poly1305 AEAD encryption for `EncryptedBlobStore` |
+| `hex` *(optional, `secrets`)* | MIT OR Apache-2.0 | Keyring master-key hex encoding |
+| `keyring` *(optional, `secrets`)* | MIT OR Apache-2.0 | OS keychain integration (fail-closed) |
 | `tao` | Apache-2.0 | Native windowing and event loop |
 | `wry` | Apache-2.0 OR MIT | WebView embedding and custom protocols |
 | `webview2-com` | MIT | Windows Edge WebView2 COM runtime tuning |

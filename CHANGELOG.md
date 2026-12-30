@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Wave 1 Graduated Primitives (`0.11.0`):**
+  - **`cael_core::chunked_reader` (always-on, zero new deps):** Extracted non-`mmap` shared file opening (`open_file_shared` with Windows `FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE` and Unix `O_NOFOLLOW`), offset reads (`read_at_offset`), `FileIdentity` header-prefix/inode rotation diffing (`sample_identity`, `inspect_path_identity`), and UTF-8-boundary-safe capped decoding (`decode_utf8_lossy_capped`).
+  - **`cael_core::redactor` (feature `redactor`):** Extracted linear-time secret and optional PII redaction (`RedactOptions`, `RedactionResult`, `RedactionPreviewItem`, `redact_text`) masking PEM blocks, JWTs (`.` / `%2E`), Bearer/Basic/Cookie headers, AWS/API key prefixes, key/value secrets (including `%3D`/`%3A`), and opt-in emails/IPs.
+  - **`cael_core::secrets` (feature `secrets`):** Extracted fail-closed OS keychain abstraction (`KeyStore`, `OsKeyringStore`), `XChaCha20-Poly1305` AEAD blob store (`EncryptedBlobStore` with 8-byte domain magic AAD binding, atomic write, and `0600` Unix perms), and auto-clearing clipboard helper (`ClipboardBackend`, `SecretClipboard` with Windows history/cloud exclusions, Wayland `--sensitive`, and constant-time SHA-256 ownership checks).
+  - **`window.CaelUI.createVirtualGrid` (`cael-ui`):** Added constant-DOM virtualized data grid (`MAX_SPACER_HEIGHT = 8_000_000`, `requestAnimationFrame` scroll coalescing, `ResizeObserver`, sortable columns, keyboard navigation, ARIA grid roles, and RTL logical CSS styling using theme tokens only).
+
 ## [0.10.0] - 2026-12-29
 
 ### Added

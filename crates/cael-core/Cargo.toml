@@ -6,6 +6,18 @@ license.workspace = true
 repository.workspace = true
 description = "Stack-agnostic Rust foundation for CaelApps desktop and CLI tools"
 
+[features]
+default = []
+redactor = ["dep:regex"]
+secrets = [
+    "dep:zeroize",
+    "dep:subtle",
+    "dep:sha2",
+    "dep:chacha20poly1305",
+    "dep:hex",
+    "dep:keyring",
+]
+
 [dependencies]
 cael-i18n = { path = "../cael-i18n" }
 serde = { workspace = true }
@@ -13,6 +25,13 @@ serde_json = { workspace = true }
 dirs = { workspace = true }
 notify = { workspace = true }
 getrandom = { workspace = true }
+regex = { workspace = true, optional = true }
+zeroize = { workspace = true, optional = true }
+subtle = { workspace = true, optional = true }
+sha2 = { workspace = true, optional = true }
+chacha20poly1305 = { workspace = true, optional = true }
+hex = { workspace = true, optional = true }
+keyring = { workspace = true, optional = true }
 
 [target.'cfg(not(target_os = "windows"))'.dependencies]
 percent-encoding = { workspace = true }
@@ -25,8 +44,10 @@ windows = { workspace = true, features = [
     "Win32_Networking_WinHttp",
     "Win32_Security",
     "Win32_Storage_FileSystem",
+    "Win32_System_DataExchange",
     "Win32_System_Diagnostics_ToolHelp",
     "Win32_System_IO",
+    "Win32_System_Memory",
     "Win32_System_Pipes",
     "Win32_System_ProcessStatus",
     "Win32_System_Registry",

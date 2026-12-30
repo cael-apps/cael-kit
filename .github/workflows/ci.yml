@@ -37,8 +37,14 @@ jobs:
       - name: Clippy
         run: cargo clippy --all-targets -- -D warnings
 
+      - name: Clippy (all features)
+        run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+
       - name: Test
         run: cargo test --workspace
+
+      - name: Test (all features)
+        run: cargo test --workspace --all-features
 
       - name: Setup Biome
         uses: biomejs/setup-biome@77af1e9ce0cc32955e83b0c3e30c28ae3b81cab7 # v2
@@ -77,8 +83,14 @@ jobs:
       - name: Clippy
         run: cargo clippy --all-targets -- -D warnings
 
+      - name: Clippy (all features)
+        run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+
       - name: Test
         run: cargo test --workspace
+
+      - name: Test (all features)
+        run: cargo test --workspace --all-features
 
       - name: Build workspace
         run: cargo build --workspace

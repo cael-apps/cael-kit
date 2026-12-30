@@ -258,6 +258,7 @@ mod tests {
             "getActivePopover",
             "renderStandardToolbar",
             "renderStandardStatusBar",
+            "createVirtualGrid",
             "spinIconButton",
             "buildLanguagePrefsCategory",
             "themeDisplayName",

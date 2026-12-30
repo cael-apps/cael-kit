@@ -555,6 +555,34 @@
     },
     openExternalLink: openExternalLinkDialog,
     getMergedStrings: () => mergeLocaleChain(I18n.getLocale()),
+    mountVirtualGrid: (rowCount = 1_000_000) => {
+      const host = document.getElementById("vgrid-host");
+      if (!host) return null;
+      const api = UI.createVirtualGrid(host, {
+        rowHeight: 28,
+        overscan: 4,
+        rowCount,
+        ariaLabel: "Conformance Virtual Grid",
+        columns: [
+          { key: "idx", label: "Index", width: "120px", align: "end", sortable: true },
+          { key: "name", label: "Name", sortable: true },
+        ],
+        sortCol: "idx",
+        sortAsc: true,
+        renderRow: (_rowEl, rowIndex, cells) => {
+          cells[0].textContent = String(rowIndex);
+          cells[1].textContent = `entry-${rowIndex}`;
+        },
+        onSelect: (idx) => {
+          state.lastVgridSelected = idx;
+        },
+        onSort: (col, asc) => {
+          state.lastVgridSort = { col, asc };
+        },
+      });
+      window.__VGRID = api;
+      return api;
+    },
   };
 
   I18n.init(buildI18nPayload("system"));

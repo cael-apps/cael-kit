@@ -81,9 +81,17 @@ jobs:
         if: env.ALREADY_PASSED != '1'
         run: cargo clippy --all-targets -- -D warnings
 
+      - name: Clippy (all features)
+        if: env.ALREADY_PASSED != '1'
+        run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+
       - name: Test
         if: env.ALREADY_PASSED != '1'
         run: cargo test --workspace
+
+      - name: Test (all features)
+        if: env.ALREADY_PASSED != '1'
+        run: cargo test --workspace --all-features
 
       - name: Build workspace
         if: env.ALREADY_PASSED != '1'
@@ -136,11 +144,11 @@ jobs:
 
       - name: Clippy (x86_64-pc-windows-gnu)
         if: env.ALREADY_PASSED != '1'
-        run: cargo clippy --workspace --all-targets --target x86_64-pc-windows-gnu -- -D warnings
+        run: cargo clippy --workspace --all-targets --all-features --target x86_64-pc-windows-gnu -- -D warnings
 
       - name: Build Windows tests (--no-run)
         if: env.ALREADY_PASSED != '1'
-        run: cargo test --workspace --target x86_64-pc-windows-gnu --no-run
+        run: cargo test --workspace --all-features --target x86_64-pc-windows-gnu --no-run
 
       - name: Run Windows tests under Wine
         if: env.ALREADY_PASSED != '1'
@@ -153,7 +161,7 @@ jobs:
           fi
           # Skip tests that fail only under Wine because Wine handles Windows symlinks
           # and very deep folders differently; these pass on real Windows on GitHub.
-          cargo test --workspace --target x86_64-pc-windows-gnu -- \
+          cargo test --workspace --all-features --target x86_64-pc-windows-gnu -- \
             --skip hostile_symlinks_and_unc_targets_blocked \
             --skip hostile_user_font_store_blocks_unc_ads_symlinks_and_bidi_warnings \
             --skip test_ensure_safe_dir_rejects_symlinks_in_tail_and_leaf
