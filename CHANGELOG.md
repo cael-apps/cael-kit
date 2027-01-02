@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0] - 2027-01-01
+
 ### Added
 - **Wave 1 Graduated Primitives (`0.11.0`):**
   - **`cael_core::chunked_reader` (always-on, zero new deps):** Extracted non-`mmap` shared file opening (`open_file_shared` with Windows `FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE` and Unix `O_NOFOLLOW`), offset reads (`read_at_offset`), `FileIdentity` header-prefix/inode rotation diffing (`sample_identity`, `inspect_path_identity`), and UTF-8-boundary-safe capped decoding (`decode_utf8_lossy_capped`).
